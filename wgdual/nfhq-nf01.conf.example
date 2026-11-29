@@ -1,0 +1,13 @@
+# sv2 (HQ side) — /etc/wgdual/nfhq-nf01.conf   (chmod 600)
+# Two WireGuard tunnels, one per line. Each tunnel has its own keys/PSK and its own FwMark
+# with an ip rule that sends the tunnel's UDP out of its line (see README).
+key-file    = /etc/wgdual/nfhq-nf01.key
+# managed routes: branch-side subnets reached through the tunnels (never 0.0.0.0/0, never the endpoint)
+route       = 10.7.0.0/24   # (replace with the branch LAN)
+#           name dev          local(tunnel IP)  peer(HQ tunnel IP)  underlay check
+path = A    dev NFHQ-NF01-A local 10.7.1.1 peer 10.7.1.2
+path = B    dev NFHQ-NF01-B local 10.7.2.1 peer 10.7.2.2
+exclude-dev = sv2-nf01        # management tunnel: never touched
+interval-ms = 100
+down-ms     = 600
+up-ms       = 3000

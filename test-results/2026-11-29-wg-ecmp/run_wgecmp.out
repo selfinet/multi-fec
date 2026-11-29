@@ -1,0 +1,95 @@
+== lib.sh a94713a07676  RUN=we1 RAW=rawwe1
+== setup 15:21:43
+client92 mf=0+0 iperf=0 hash=1 1795933297 1795933181 now=1795933303
+server93 mf=0+0 iperf=0 hash=1 1795933298 1795933181 now=1795933303
+client92 WGE 준비(비어 있음)
+== A (dev wgp1) 15:21:46
+5 packets transmitted, 5 received, 0% packet loss, time 1204ms rtt min/avg/max/mdev = 60.482/60.528/60.642/0.058 ms
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+  A_up recv 482 | retr 17801 | ping p50 63 p99 139 n=150 | idle c/s 39 54 55 51 / 42 46 43 46 / | rcvbuf c/s 0/0/ | q(A100/B50) c drop 0/0 MB 0/0  s drop 0/0 MB 0/0
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+  A_dn recv 425 | retr 8847 | ping p50 64 p99 140 n=150 | idle c/s 45 50 44 52 / 47 60 61 57 / | rcvbuf c/s 0/0/ | q(A100/B50) c drop 0/0 MB 0/0  s drop 0/0 MB 0/0
+  .92 wgp1/wgp2 송신 MB 2000 / 0 · 수신 MB 1760 / 0
+== B (dev wgp2) 15:23:12
+5 packets transmitted, 5 received, 0% packet loss, time 1203ms rtt min/avg/max/mdev = 108.547/108.620/108.781/0.084 ms
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+  B_up recv 328 | retr 17796 | ping p50 110 p99 168 n=146 | idle c/s 65 56 64 65 / 62 59 62 58 / | rcvbuf c/s 0/0/ | q(A100/B50) c drop 0/0 MB 0/0  s drop 0/0 MB 0/0
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+  B_dn recv 762 | retr 4981 | ping p50 268 p99 389 n=150 | idle c/s 33 28 43 14 / 43 36 42 43 / | rcvbuf c/s 0/0/ | q(A100/B50) c drop 0/0 MB 0/0  s drop 0/0 MB 0/0
+  .92 wgp1/wgp2 송신 MB 0 / 1371 · 수신 MB 0 / 3173
+== E (nexthop dev wgp1 nexthop dev wgp2) 15:24:41
+5 packets transmitted, 5 received, 0% packet loss, time 1204ms rtt min/avg/max/mdev = 60.483/60.544/60.701/0.080 ms
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+  E_up recv 1170 | retr 6509 | ping p50 66 p99 96 n=149 | idle c/s 18 22 23 23 / 18 18 18 18 / | rcvbuf c/s 0/0/ | q(A100/B50) c drop 0/0 MB 0/0  s drop 0/0 MB 0/0
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+Cannot find device "ifb4"
+Cannot find device "ifb1"
+  E_dn recv 1160 | retr 18771 | ping p50 72 p99 189 n=149 | idle c/s 17 17 16 20 / 25 26 25 26 / | rcvbuf c/s 0/0/ | q(A100/B50) c drop 0/0 MB 0/0  s drop 0/0 MB 0/0
+  .92 wgp1/wgp2 송신 MB 2318 / 2473 · 수신 MB 2753 / 2009
+== 단절 시험 (ECMP 하향 60 s, 20 s 차단 → 25 s A 제거 → 45 s 해제 → 50 s ECMP) 15:26:09
+client92 15:26:32.333 A 차단
+  15:26:37 라우트 A 제거
+client92 15:26:57.142 A 차단 해제
+  15:27:02 ECMP 복귀
+15:26:16 78.2 MBytes 15:26:17 163 MBytes 15:26:18 151 MBytes 15:26:19 155 MBytes 15:26:20 152 MBytes 15:26:21 155 MBytes 15:26:22 151 MBytes 15:26:23 155 MBytes 15:26:24 153 MBytes 15:26:25 149 MBytes
+ 15:26:26 148 MBytes 15:26:27 154 MBytes 15:26:28 144 MBytes 15:26:29 149 MBytes 15:26:30 143 MBytes 15:26:31 142 MBytes 15:26:32 131 MBytes 15:26:33 74.4 MBytes 15:26:34 77.9 MBytes 15:26:35 83.5 MBy
+tes 15:26:36 89.1 MBytes 15:26:37 94.5 MBytes 15:26:38 103 MBytes 15:26:39 104 MBytes 15:26:40 105 MBytes 15:26:41 100 MBytes 15:26:42 93.0 MBytes 15:26:43 83.2 MBytes 15:26:44 103 MBytes 15:26:45 99.
+1 MBytes 15:26:46 101 MBytes 15:26:47 86.6 MBytes 15:26:48 104 MBytes 15:26:49 99.0 MBytes 15:26:50 106 MBytes 15:26:51 99.6 MBytes 15:26:52 94.6 MBytes 15:26:53 93.9 MBytes 15:26:54 94.1 MBytes 15:26
+:55 90.4 MBytes 15:26:56 94.8 MBytes 15:26:57 94.4 MBytes 15:26:58 95.0 MBytes 15:26:59 94.8 MBytes 15:27:00 93.9 MBytes 15:27:01 96.9 MBytes 15:27:02 107 MBytes 15:27:03 144 MBytes 15:27:04 148 MByte
+s 15:27:05 148 MBytes 15:27:06 145 MBytes 15:27:07 142 MBytes 15:27:08 150 MBytes 15:27:09 147 MBytes 15:27:10 142 MBytes 15:27:11 143 MBytes 15:27:12 146 MBytes 15:27:13 142 MBytes 15:27:14 142 MByte
+s 15:27:15 138 MBytes
+15:27:15 [SUM]   0.00-60.06  sec  7.13 GBytes  1.02 Gbits/sec  19521             sender
+15:27:15 [SUM]   0.00-60.00  sec  7.04 GBytes  1.01 Gbits/sec                  receiver
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+done 15:27:28
+client92 WGE 줄 0
+== restore 15:27:28
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+client92 rps=0 4/1 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+server93 rps=0 1/4 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
