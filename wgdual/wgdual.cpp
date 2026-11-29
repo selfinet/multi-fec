@@ -34,6 +34,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <ifaddrs.h>
+#include <linux/fib_rules.h>
 #include <linux/netlink.h>
 #include <linux/rtnetlink.h>
 #include <net/if.h>
@@ -55,7 +56,7 @@
 #include <string>
 #include <vector>
 
-#define WGDUAL_VERSION "0.1.0"
+#define WGDUAL_VERSION "0.2.0"
 #define RTPROT_WGDUAL  244          /* our routes; `ip route show proto 244` */
 #define PROBE_MAGIC    0x57474431u  /* "WGD1" */
 #define PROBE_LEN      40
@@ -90,8 +91,22 @@ static std::string ip4s(struct in_addr a) { char b[INET_ADDRSTRLEN]; inet_ntop(A
 
 /* ── configuration ──────────────────────────────────────────────── */
 
+/* An underlay line (internet connection). wgdual owns its routing table: a default route out of the
+ * line (gateway/source auto, PPPoE = no gateway) plus a last-resort blackhole, and `ip rule fwmark M
+ * lookup T`. Tunnels using the line carry the same WG FwMark, so their UDP can only leave on it. */
+struct Line {
+    std::string    name, dev, kind = "auto";          /* kind: auto | ether | ppp */
+    unsigned       table = 0, pref = 0;
+    uint32_t       fwmark = 0;
+    struct in_addr gw{}, src{};
+    bool           has_gw = false, has_src = false;
+    /* runtime */
+    std::string    state;                             /* last reported state, to log changes only */
+};
+
 struct Path {
-    std::string    name, dev, egress;
+    std::string    name, dev, egress, line;
+    int            line_idx = -1;
     unsigned       ifindex = 0, egress_ifindex = 0;
     struct in_addr local{}, peer{}, endpoint{};
     bool           has_endpoint = false;
@@ -112,6 +127,7 @@ struct Prefix { struct in_addr net; int len; };
 struct Config {
     std::string              file, name, key_file, status_dir;   /* status_dir default: $RUNTIME_DIRECTORY or /run/wgdual/<name> */
     uint8_t                  key[16]{};
+    std::vector<Line>        lines;
     std::vector<Path>        paths;
     std::vector<Prefix>      routes;
     std::vector<std::string> exclude_dev;
@@ -166,6 +182,7 @@ static bool parse_path(const std::string &v, Path &p, std::string &err)
         else if (k == "endpoint") { if (!parse_ip(x, p.endpoint)) { err = "path " + p.name + ": bad endpoint " + x; return false; } p.has_endpoint = true; }
         else if (k == "egress") p.egress = x;
         else if (k == "fwmark") { unsigned m; if (!parse_u(x, 0, 0xffffffffu, m, 0)) { err = "path " + p.name + ": bad fwmark " + x; return false; } p.fwmark = m; }
+        else if (k == "line") p.line = x;
         else { err = "path " + p.name + ": unknown word '" + k + "'"; return false; }
     }
     if (!safe_name(p.name)) { err = "path name must be letters, digits, . _ -"; return false; }
@@ -173,6 +190,31 @@ static bool parse_path(const std::string &v, Path &p, std::string &err)
     if (!safe_name(p.dev)) { err = "path " + p.name + ": bad dev name"; return false; }
     if (p.dev.size() >= IFNAMSIZ) { err = "path " + p.name + ": dev name too long"; return false; }
     if (!p.egress.empty() && !p.has_endpoint) { err = "path " + p.name + ": egress needs endpoint"; return false; }
+    if (!p.line.empty() && (!p.egress.empty() || p.fwmark)) { err = "path " + p.name + ": give either line or egress/fwmark, not both"; return false; }
+    return true;
+}
+
+static bool parse_line(const std::string &v, Line &l, std::string &err)
+{
+    std::vector<std::string> w = words(v);
+    if (w.empty()) { err = "line: empty"; return false; }
+    l.name = w[0];
+    for (size_t i = 1; i < w.size(); i += 2) {
+        if (i + 1 >= w.size()) { err = "line " + l.name + ": '" + w[i] + "' needs a value"; return false; }
+        const std::string &k = w[i], &x = w[i + 1];
+        if (k == "dev") l.dev = x;
+        else if (k == "table") { if (!parse_u(x, 1, 0xfffffffeu, l.table)) { err = "line " + l.name + ": bad table " + x; return false; } }
+        else if (k == "pref")  { if (!parse_u(x, 1, 32765, l.pref)) { err = "line " + l.name + ": pref must be 1..32765 (before main)"; return false; } }
+        else if (k == "fwmark") { unsigned m; if (!parse_u(x, 1, 0xffffffffu, m, 0)) { err = "line " + l.name + ": bad fwmark " + x; return false; } l.fwmark = m; }
+        else if (k == "kind") { if (x != "auto" && x != "ether" && x != "ppp") { err = "line " + l.name + ": kind = auto|ether|ppp"; return false; } l.kind = x; }
+        else if (k == "gw")  { if (!parse_ip(x, l.gw))  { err = "line " + l.name + ": bad gw " + x;  return false; } l.has_gw = true; }
+        else if (k == "src") { if (!parse_ip(x, l.src)) { err = "line " + l.name + ": bad src " + x; return false; } l.has_src = true; }
+        else { err = "line " + l.name + ": unknown word '" + k + "'"; return false; }
+    }
+    if (!safe_name(l.name) || !safe_name(l.dev) || l.dev.size() >= IFNAMSIZ) { err = "line " + l.name + ": needs a valid name and dev"; return false; }
+    if (!l.table || !l.fwmark) { err = "line " + l.name + ": needs table and fwmark"; return false; }
+    if (l.table == RT_TABLE_MAIN || l.table == RT_TABLE_DEFAULT || l.table == RT_TABLE_LOCAL) { err = "line " + l.name + ": table must not be main/default/local (253-255)"; return false; }
+    if (l.kind == "ppp" && l.has_gw) { err = "line " + l.name + ": PPP lines take no gw"; return false; }
     return true;
 }
 
@@ -206,7 +248,7 @@ static bool load_config(Config &c, std::string &err)
         if (eq == std::string::npos) { err = "line " + std::to_string(ln) + ": expected name = value"; ok = false; break; }
         std::string k = trim(s.substr(0, eq)), v = trim(s.substr(eq + 1));
         std::string where = "line " + std::to_string(ln) + ": ";
-        if (k != "path" && k != "route" && k != "exclude-dev") {               /* scalars: once only */
+        if (k != "path" && k != "route" && k != "exclude-dev" && k != "line") {               /* scalars: once only */
             for (const std::string &x : seen) if (x == k) { err = where + "'" + k + "' given twice"; ok = false; }
             if (!ok) break;
             seen.push_back(k);
@@ -215,6 +257,7 @@ static bool load_config(Config &c, std::string &err)
         else if (k == "key-file") c.key_file = v;
         else if (k == "status-dir") c.status_dir = v;
         else if (k == "path") { Path p; std::string e; if (!parse_path(v, p, e)) { err = where + e; ok = false; } else c.paths.push_back(p); }
+        else if (k == "line") { Line l; std::string e; if (!parse_line(v, l, e)) { err = where + e; ok = false; } else c.lines.push_back(l); }
         else if (k == "route") {
             Prefix p; size_t sl = v.find('/');
             unsigned len;
@@ -249,6 +292,23 @@ static bool load_config(Config &c, std::string &err)
     for (size_t i = 0; i < c.paths.size(); i++)
         for (size_t j = i + 1; j < c.paths.size(); j++)
             if (c.paths[i].dev == c.paths[j].dev || c.paths[i].name == c.paths[j].name) { err = "paths must use distinct names and devices"; return false; }
+    for (size_t i = 0; i < c.lines.size(); i++) {
+        Line &l = c.lines[i];
+        if (!l.pref) l.pref = 1000 + 10 * (unsigned)i;
+        if (l.table == c.table) { err = "line " + l.name + ": table equals the managed-route table"; return false; }
+        for (size_t j = i + 1; j < c.lines.size(); j++) {
+            const Line &m = c.lines[j];
+            if (l.name == m.name || l.dev == m.dev || l.table == m.table || l.fwmark == m.fwmark || (m.pref && l.pref == m.pref))
+                { err = "lines " + l.name + " and " + m.name + " share a name, dev, table, fwmark or pref"; return false; }
+        }
+    }
+    for (Path &p : c.paths) {
+        if (p.line.empty()) continue;
+        for (size_t i = 0; i < c.lines.size(); i++) if (c.lines[i].name == p.line) p.line_idx = (int)i;
+        if (p.line_idx < 0) { err = "path " + p.name + ": no line named " + p.line; return false; }
+        for (const Path &q : c.paths) if (&q != &p && q.line == p.line) { err = "paths " + p.name + " and " + q.name + " use the same line"; return false; }
+        p.egress = c.lines[p.line_idx].dev; p.fwmark = c.lines[p.line_idx].fwmark;
+    }
     return load_key(c, err);
 }
 
@@ -420,6 +480,245 @@ static int route_replace(const Prefix &p, unsigned table, const std::vector<unsi
     close(fd); return rc;
 }
 
+/* ── line tables and rules ─────────────────────────────────────── */
+
+struct TblRoute { unsigned type = 0, proto = 0, oif = 0, metric = 0; struct in_addr gw{}, src{}; bool has_gw = false; };
+
+static void parse_route_attrs(struct nlmsghdr *h, unsigned &tbl, TblRoute &t, struct in_addr &dst)
+{
+    struct rtmsg *rt = (struct rtmsg *)NLMSG_DATA(h);
+    tbl = rt->rtm_table; t.type = rt->rtm_type; t.proto = rt->rtm_protocol;
+    int len = RTM_PAYLOAD(h);
+    for (struct rtattr *a = RTM_RTA(rt); RTA_OK(a, len); a = RTA_NEXT(a, len)) {
+        if (RTA_PAYLOAD(a) < 4) continue;
+        if (a->rta_type == RTA_TABLE) tbl = *(unsigned *)RTA_DATA(a);
+        else if (a->rta_type == RTA_DST) memcpy(&dst, RTA_DATA(a), 4);
+        else if (a->rta_type == RTA_OIF) t.oif = *(unsigned *)RTA_DATA(a);
+        else if (a->rta_type == RTA_GATEWAY) { memcpy(&t.gw, RTA_DATA(a), 4); t.has_gw = true; }
+        else if (a->rta_type == RTA_PREFSRC) memcpy(&t.src, RTA_DATA(a), 4);
+        else if (a->rta_type == RTA_PRIORITY) t.metric = *(unsigned *)RTA_DATA(a);
+    }
+}
+
+/* Default routes (0.0.0.0/0) of one table. status -1 = lookup failed. */
+static int table_defaults(unsigned table, std::vector<TblRoute> &out)
+{
+    out.clear();
+    int fd = nl_open(); if (fd < 0) return -1;
+    int one = 1; setsockopt(fd, SOL_NETLINK, NETLINK_GET_STRICT_CHK, &one, sizeof one);
+    NlReq r; memset(&r, 0, sizeof r);
+    r.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg)); r.nh.nlmsg_type = RTM_GETROUTE;
+    r.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_DUMP; r.rt.rtm_family = AF_INET;
+    r.rt.rtm_table = table < 256 ? table : RT_TABLE_UNSPEC;
+    nl_add(&r.nh, RTA_TABLE, &table, 4);
+    if (send(fd, &r, r.nh.nlmsg_len, 0) < 0) { close(fd); return -1; }
+    std::vector<char> buf(65536); bool done = false, failed = false;
+    while (!done && !failed) {
+        int n = recv(fd, buf.data(), buf.size(), 0);
+        if (n <= 0) { failed = true; break; }
+        for (struct nlmsghdr *h = (struct nlmsghdr *)buf.data(); NLMSG_OK(h, (unsigned)n); h = NLMSG_NEXT(h, n)) {
+            if (h->nlmsg_flags & NLM_F_DUMP_INTR) { failed = true; break; }
+            if (h->nlmsg_type == NLMSG_DONE) { done = true; break; }
+            if (h->nlmsg_type == NLMSG_ERROR) { if (((struct nlmsgerr *)NLMSG_DATA(h))->error) failed = true; else done = true; break; }
+            if (h->nlmsg_type != RTM_NEWROUTE) continue;
+            struct rtmsg *rt = (struct rtmsg *)NLMSG_DATA(h);
+            if (rt->rtm_family != AF_INET || rt->rtm_dst_len != 0) continue;
+            unsigned tbl; TblRoute t; struct in_addr d{}; parse_route_attrs(h, tbl, t, d);
+            if (tbl == table) out.push_back(t);
+        }
+    }
+    close(fd); return failed ? -1 : 0;
+}
+
+/* Lowest-metric default gateway out of oif in the main table (the line's own DHCP/static route). */
+static bool main_default_gw(unsigned oif, struct in_addr &gw)
+{
+    std::vector<TblRoute> v; if (table_defaults(RT_TABLE_MAIN, v) < 0) return false;
+    bool found = false; unsigned best = 0;
+    for (const TblRoute &t : v)
+        if (t.type == RTN_UNICAST && t.oif == oif && t.has_gw && (!found || t.metric < best)) { gw = t.gw; best = t.metric; found = true; }
+    return found;
+}
+
+static bool dev_first_ip(const std::string &dev, struct in_addr &a)
+{
+    struct ifaddrs *ifa, *i; bool found = false;
+    if (getifaddrs(&ifa) != 0) return false;
+    for (i = ifa; i && !found; i = i->ifa_next)
+        if (i->ifa_addr && i->ifa_addr->sa_family == AF_INET && dev == i->ifa_name) { a = ((struct sockaddr_in *)i->ifa_addr)->sin_addr; found = true; }
+    freeifaddrs(ifa); return found;
+}
+
+/* administratively up and carrier present (a down/unplugged line is not usable even if the device exists) */
+static bool dev_is_up(const std::string &dev)
+{
+    unsigned flags = 0; int carrier = 0;
+    FILE *f = fopen(("/sys/class/net/" + dev + "/flags").c_str(), "r");
+    if (f) { if (fscanf(f, "%x", &flags) != 1) flags = 0; fclose(f); }
+    f = fopen(("/sys/class/net/" + dev + "/carrier").c_str(), "r");
+    if (f) { if (fscanf(f, "%d", &carrier) != 1) carrier = 0; fclose(f); }
+    return (flags & IFF_UP) && carrier == 1;
+}
+
+/* ppp when configured, or the device's ARP type is PPP (512), or (absent and) named ppp*. */
+static bool line_is_ppp(const Line &l)
+{
+    if (l.kind != "auto") return l.kind == "ppp";
+    std::string p = "/sys/class/net/" + l.dev + "/type";
+    FILE *f = fopen(p.c_str(), "r");
+    if (f) { int t = 0; if (fscanf(f, "%d", &t) != 1) t = 0; fclose(f); return t == 512; }
+    return l.dev.compare(0, 3, "ppp") == 0;
+}
+
+/* Add or replace (or delete) one default route in a line table. */
+static int line_route(bool del, unsigned table, unsigned type, unsigned metric, unsigned oif, const struct in_addr *gw, const struct in_addr *src)
+{
+    int fd = nl_open(); if (fd < 0) return -1;
+    NlReq r; memset(&r, 0, sizeof r);
+    r.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct rtmsg)); r.nh.nlmsg_type = del ? RTM_DELROUTE : RTM_NEWROUTE;
+    r.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | (del ? 0 : NLM_F_CREATE | NLM_F_REPLACE);
+    r.rt.rtm_family = AF_INET; r.rt.rtm_dst_len = 0; r.rt.rtm_protocol = RTPROT_WGDUAL; r.rt.rtm_type = type;
+    r.rt.rtm_scope = type == RTN_UNICAST && !gw ? RT_SCOPE_LINK : RT_SCOPE_UNIVERSE;
+    r.rt.rtm_table = table < 256 ? table : RT_TABLE_UNSPEC;
+    nl_add(&r.nh, RTA_TABLE, &table, 4);
+    nl_add(&r.nh, RTA_PRIORITY, &metric, 4);
+    if (oif) nl_add(&r.nh, RTA_OIF, &oif, 4);
+    if (gw)  nl_add(&r.nh, RTA_GATEWAY, gw, 4);
+    if (src) nl_add(&r.nh, RTA_PREFSRC, src, 4);
+    int rc = -1;
+    if (send(fd, &r, r.nh.nlmsg_len, 0) >= 0) {
+        char buf[4096]; int n = recv(fd, buf, sizeof buf, 0);
+        struct nlmsghdr *h = (struct nlmsghdr *)buf;
+        if (n > 0 && NLMSG_OK(h, (unsigned)n) && h->nlmsg_type == NLMSG_ERROR) { int e = ((struct nlmsgerr *)NLMSG_DATA(h))->error; if (!e) rc = 0; else errno = -e; }
+    }
+    close(fd); return rc;
+}
+
+struct RuleInfo { unsigned pref = 0, table = 0, proto = 0; uint32_t fwmark = 0, mask = 0; bool has_mark = false; unsigned action = 0; };
+
+static int rule_list(std::vector<RuleInfo> &out)
+{
+    out.clear();
+    int fd = nl_open(); if (fd < 0) return -1;
+    struct { struct nlmsghdr nh; struct fib_rule_hdr fr; } r; memset(&r, 0, sizeof r);
+    r.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct fib_rule_hdr)); r.nh.nlmsg_type = RTM_GETRULE;
+    r.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_DUMP; r.fr.family = AF_INET;
+    if (send(fd, &r, r.nh.nlmsg_len, 0) < 0) { close(fd); return -1; }
+    std::vector<char> buf(65536); bool done = false, failed = false;
+    while (!done && !failed) {
+        int n = recv(fd, buf.data(), buf.size(), 0);
+        if (n <= 0) { failed = true; break; }
+        for (struct nlmsghdr *h = (struct nlmsghdr *)buf.data(); NLMSG_OK(h, (unsigned)n); h = NLMSG_NEXT(h, n)) {
+            if (h->nlmsg_flags & NLM_F_DUMP_INTR) { failed = true; break; }
+            if (h->nlmsg_type == NLMSG_DONE) { done = true; break; }
+            if (h->nlmsg_type == NLMSG_ERROR) { if (((struct nlmsgerr *)NLMSG_DATA(h))->error) failed = true; else done = true; break; }
+            if (h->nlmsg_type != RTM_NEWRULE) continue;
+            struct fib_rule_hdr *fr = (struct fib_rule_hdr *)NLMSG_DATA(h);
+            RuleInfo ri; ri.table = fr->table; ri.action = fr->action;
+            int len = h->nlmsg_len - NLMSG_LENGTH(sizeof(*fr));
+            for (struct rtattr *a = (struct rtattr *)((char *)fr + NLMSG_ALIGN(sizeof(*fr))); RTA_OK(a, len); a = RTA_NEXT(a, len)) {
+                if (a->rta_type == FRA_PRIORITY && RTA_PAYLOAD(a) >= 4) ri.pref = *(unsigned *)RTA_DATA(a);
+                else if (a->rta_type == FRA_TABLE && RTA_PAYLOAD(a) >= 4) ri.table = *(unsigned *)RTA_DATA(a);
+                else if (a->rta_type == FRA_FWMARK && RTA_PAYLOAD(a) >= 4) { ri.fwmark = *(uint32_t *)RTA_DATA(a); ri.has_mark = true; }
+                else if (a->rta_type == FRA_FWMASK && RTA_PAYLOAD(a) >= 4) ri.mask = *(uint32_t *)RTA_DATA(a);
+                else if (a->rta_type == FRA_PROTOCOL && RTA_PAYLOAD(a) >= 1) ri.proto = *(uint8_t *)RTA_DATA(a);
+            }
+            out.push_back(ri);
+        }
+    }
+    close(fd); return failed ? -1 : 0;
+}
+
+static int rule_add(const Line &l)
+{
+    int fd = nl_open(); if (fd < 0) return -1;
+    struct { struct nlmsghdr nh; struct fib_rule_hdr fr; char buf[256]; } r; memset(&r, 0, sizeof r);
+    r.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct fib_rule_hdr)); r.nh.nlmsg_type = RTM_NEWRULE;
+    r.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | NLM_F_CREATE | NLM_F_EXCL;
+    r.fr.family = AF_INET; r.fr.action = FR_ACT_TO_TBL; r.fr.table = l.table < 256 ? l.table : RT_TABLE_UNSPEC;
+    uint32_t mask = 0xffffffffu; uint8_t proto = RTPROT_WGDUAL;
+    nl_add(&r.nh, FRA_PRIORITY, &l.pref, 4);
+    nl_add(&r.nh, FRA_FWMARK, &l.fwmark, 4);
+    nl_add(&r.nh, FRA_FWMASK, &mask, 4);
+    nl_add(&r.nh, FRA_TABLE, &l.table, 4);
+    nl_add(&r.nh, FRA_PROTOCOL, &proto, 1);
+    int rc = -1;
+    if (send(fd, &r, r.nh.nlmsg_len, 0) >= 0) {
+        char buf[4096]; int n = recv(fd, buf, sizeof buf, 0);
+        struct nlmsghdr *h = (struct nlmsghdr *)buf;
+        if (n > 0 && NLMSG_OK(h, (unsigned)n) && h->nlmsg_type == NLMSG_ERROR) { int e = ((struct nlmsgerr *)NLMSG_DATA(h))->error; if (!e) rc = 0; else errno = -e; }
+    }
+    close(fd); return rc;
+}
+
+#define LINE_METRIC_UP    100u
+#define LINE_METRIC_HOLE  4294967295u
+
+/* Inspect (and unless check_only, fix) one line's rule and table.
+ * Returns 0 ok, 1 line down (no usable default; blackhole holds), -1 conflict/error (left alone). */
+static int reconcile_line(Line &l, bool check_only, bool dry, std::string &msg)
+{
+    msg.clear();
+    std::vector<RuleInfo> rules;
+    if (rule_list(rules) < 0) { msg = "rule lookup failed"; return -1; }
+    bool have_rule = false;
+    for (const RuleInfo &ri : rules) {
+        if (ri.has_mark && ri.fwmark == l.fwmark && ri.mask == 0xffffffffu && ri.table == l.table && ri.action == FR_ACT_TO_TBL) { have_rule = true; continue; }
+        if (ri.has_mark && ri.fwmark == l.fwmark) { msg = "another rule already matches fwmark " + std::to_string(l.fwmark) + " (pref " + std::to_string(ri.pref) + ", table " + std::to_string(ri.table) + ")"; return -1; }
+        if (ri.pref == l.pref) { msg = "rule priority " + std::to_string(l.pref) + " is already used by another rule — set pref"; return -1; }
+    }
+    std::vector<TblRoute> tr;
+    if (table_defaults(l.table, tr) < 0) { msg = "table lookup failed"; return -1; }
+    bool have_hole = false; const TblRoute *up = NULL;
+    for (const TblRoute &t : tr) {
+        if (t.proto != RTPROT_WGDUAL) { msg = "table " + std::to_string(l.table) + " already has a default route that is not wgdual's (proto " + std::to_string(t.proto) + ")"; return -1; }
+        if (t.type == RTN_BLACKHOLE && t.metric == LINE_METRIC_HOLE) have_hole = true;
+        else if (t.type == RTN_UNICAST && t.metric == LINE_METRIC_UP) up = &t;
+    }
+    /* what the line should look like now */
+    bool ppp = line_is_ppp(l);
+    unsigned oif = if_nametoindex(l.dev.c_str());
+    struct in_addr gw{}, src{}; bool has_gw = false, has_src = false, usable = false;
+    bool link_up = oif && dev_is_up(l.dev);
+    if (link_up) {
+        has_src = l.has_src ? (src = l.src, true) : dev_first_ip(l.dev, src);
+        if (ppp) usable = has_src;                                   /* PPP: up once it has an address */
+        else { has_gw = l.has_gw ? (gw = l.gw, true) : main_default_gw(oif, gw); usable = has_gw && has_src; }
+    }
+    bool want_up = usable;
+    bool up_ok = up && want_up && up->oif == oif && up->has_gw == has_gw && (!has_gw || up->gw.s_addr == gw.s_addr) && up->src.s_addr == src.s_addr;
+    std::string desc = l.dev + (ppp ? " (ppp)" : "") + (has_gw ? " via " + ip4s(gw) : "") + (has_src ? " src " + ip4s(src) : "");
+    if (check_only || dry) {
+        msg = std::string(have_rule ? "rule present" : "rule will be added") + ", " + (have_hole ? "blackhole present" : "blackhole will be added") + ", " +
+              (want_up ? (up_ok ? "default " + desc + " present" : "default will be set to " + desc)
+                       : (!oif ? l.dev + " is absent (line down) — tunnel starts dead" : !link_up ? l.dev + " is down / no carrier — tunnel starts dead"
+                          : ppp ? l.dev + " has no address yet" : "no gateway known for " + l.dev + " — add gw or a default route"));
+        return want_up ? 0 : 1;
+    }
+    std::vector<std::string> did;
+    if (!have_rule) { if (rule_add(l) != 0) { msg = std::string("rule add failed: ") + strerror(errno); return -1; } did.push_back("rule fwmark " + std::to_string(l.fwmark) + " -> table " + std::to_string(l.table)); }
+    if (!have_hole) { if (line_route(false, l.table, RTN_BLACKHOLE, LINE_METRIC_HOLE, 0, NULL, NULL) != 0) { msg = std::string("blackhole failed: ") + strerror(errno); return -1; } did.push_back("blackhole"); }
+    if (want_up && !up_ok) {
+        if (line_route(false, l.table, RTN_UNICAST, LINE_METRIC_UP, oif, has_gw ? &gw : NULL, has_src ? &src : NULL) != 0) { msg = std::string("default route failed: ") + strerror(errno); return -1; }
+        did.push_back("default " + desc);
+    } else if (!want_up && up) {
+        line_route(true, l.table, RTN_UNICAST, LINE_METRIC_UP, 0, NULL, NULL);
+        did.push_back("default removed (line down)");
+    }
+    for (size_t i = 0; i < did.size(); i++) msg += (i ? ", " : "") + did[i];
+    return want_up ? 0 : 1;
+}
+
+/* Does WireGuard device <dev> carry fwmark <m>? (`wg show <dev> fwmark`; "off" = 0). -1 = unknown. */
+static long wg_fwmark(const std::string &dev)
+{
+    std::string cmd = "wg show '" + dev + "' fwmark 2>/dev/null";
+    FILE *pp = popen(cmd.c_str(), "r"); if (!pp) return -1;
+    char l[64] = ""; long v = -1;
+    if (fgets(l, sizeof l, pp)) { std::string t = trim(l); v = t == "off" ? 0 : strtol(t.c_str(), NULL, 0); }
+    pclose(pp); return v;
+}
+
 /* ── probes ─────────────────────────────────────────────────────── */
 /* [0]magic u32 [4]type u8 (1 req, 2 resp) [5]path idx u8 [6]rsv u16 [8]seq u64 [16]t_send u64
  * [24]sender id u64 [32]mac u64 = siphash24(key, bytes 0..31). Big-endian ints. */
@@ -469,12 +768,27 @@ static int run_checks(Config &c, bool verbose)
     auto warn = [&](const std::string &m) { warns++; if (verbose) printf("  [WARN] %s\n", m.c_str()); else LOGW("%s", m.c_str()); };
     auto bad  = [&](const std::string &m) { errs++;  if (verbose) printf("  [ERR]  %s\n", m.c_str()); else LOGE("%s", m.c_str()); };
 
+    std::vector<bool> line_ready(c.lines.size(), false);   /* our rule already in place → egress can be verified now */
+    for (size_t i = 0; i < c.lines.size(); i++) {
+        Line &l = c.lines[i]; std::string m;
+        int rc = reconcile_line(l, true, false, m);
+        std::string head = "line " + l.name + " (" + l.dev + ", table " + std::to_string(l.table) + ", fwmark " + std::to_string(l.fwmark) + ", pref " + std::to_string(l.pref) + "): ";
+        if (rc < 0) bad(head + m); else if (rc > 0) warn(head + m); else ok(head + m);
+        line_ready[i] = rc >= 0 && m.compare(0, 12, "rule present") == 0;
+    }
+
     for (Path &p : c.paths) {
         p.ifindex = if_nametoindex(p.dev.c_str());
         if (!p.ifindex) { bad("path " + p.name + ": no interface " + p.dev); continue; }
         if (!dev_is_wireguard(p.dev)) bad("path " + p.name + ": " + p.dev + " is not a WireGuard interface");
         else ok("path " + p.name + ": " + p.dev + " is WireGuard");
         if (!dev_has_ip(p.dev, p.local)) bad("path " + p.name + ": " + ip4s(p.local) + " is not on " + p.dev);
+        if (p.fwmark) {                                   /* the tunnel's own UDP must carry the line's mark */
+            long m = wg_fwmark(p.dev);
+            if (m < 0) warn("path " + p.name + ": cannot read the fwmark of " + p.dev + " (wg show) — make sure FwMark = " + std::to_string(p.fwmark));
+            else if ((uint32_t)m != p.fwmark) bad("path " + p.name + ": " + p.dev + " has fwmark " + std::to_string(m) + ", needs " + std::to_string(p.fwmark) + " (WG FwMark) — its UDP would not use its line");
+            else ok("path " + p.name + ": " + p.dev + " fwmark " + std::to_string(p.fwmark));
+        }
         for (const std::string &x : c.exclude_dev)
             if (x == p.dev) bad("path " + p.name + ": " + p.dev + " is in exclude-dev");
         for (const Prefix &r : c.routes) if (in_prefix(p.peer, r))
@@ -486,9 +800,14 @@ static int run_checks(Config &c, bool verbose)
             char nm[IFNAMSIZ] = "?"; if (oif) if_indextoname(oif, nm);
             for (const Path &q : c.paths) if (oif && oif == if_nametoindex(q.dev.c_str()))
                 bad("path " + p.name + ": endpoint " + ip4s(p.endpoint) + " routes into tunnel " + q.dev + " — routing loop");
-            if (!p.egress.empty()) {
+            bool via_line = p.line_idx >= 0;
+            if (via_line && !line_ready[p.line_idx]) {
                 p.egress_ifindex = if_nametoindex(p.egress.c_str());
-                if (!p.egress_ifindex) bad("path " + p.name + ": no egress interface " + p.egress);
+                ok("path " + p.name + ": egress " + p.egress + " is checked after wgdual installs line " + p.line + "'s rule");
+            } else if (!p.egress.empty()) {
+                p.egress_ifindex = if_nametoindex(p.egress.c_str());
+                if (!p.egress_ifindex && via_line) warn("path " + p.name + ": line " + p.line + " (" + p.egress + ") is down — cannot verify egress now");
+                else if (!p.egress_ifindex) bad("path " + p.name + ": no egress interface " + p.egress);
                 else if (oif != p.egress_ifindex)
                     bad("path " + p.name + ": endpoint " + ip4s(p.endpoint) + (p.fwmark ? " with fwmark " + std::to_string(p.fwmark) : "") +
                         " leaves via " + nm + ", not " + p.egress + " — both tunnels may share one line (no redundancy)");
@@ -610,6 +929,7 @@ static void drain_route_monitor(const Config &c, int fd)
             for (struct rtattr *a = RTM_RTA(rt); RTA_OK(a, len); a = RTA_NEXT(a, len))
                 if (a->rta_type == RTA_DST && RTA_PAYLOAD(a) >= 4) memcpy(&dst, RTA_DATA(a), 4);
             for (const Prefix &r : c.routes) if (rt->rtm_dst_len == r.len && dst.s_addr == r.net.s_addr) g_pending = true;
+            if (rt->rtm_dst_len == 0) g_pending = true;              /* a default route changed: line tables may need it */
         }
     }
 }
@@ -654,6 +974,33 @@ static void handle_rx(Config &c, Path &p, uint8_t idx, uint64_t now)
     }
 }
 
+/* Keep every line's rule/table right; log only changes. Returns false if something is owed again. */
+static bool reconcile_lines(Config &c, bool dry)
+{
+    bool ok = true;
+    for (Line &l : c.lines) {
+        std::string m; int rc = reconcile_line(l, false, dry, m);
+        std::string st = (rc < 0 ? "error: " : rc > 0 ? "down: " : "up: ") + m;
+        if (rc < 0) ok = false;
+        bool changed_something = rc >= 0 && !m.empty();
+        if (st != l.state || (changed_something && !dry)) {
+            if (rc < 0) LOGE("line %s (%s): %s", l.name.c_str(), l.dev.c_str(), m.c_str());
+            else if (rc > 0) { if (!m.empty() || l.state.compare(0, 5, "down:") != 0) LOGW("line %s (%s) down%s%s", l.name.c_str(), l.dev.c_str(), m.empty() ? "" : ": ", m.c_str()); }
+            else { if (!m.empty() || l.state.compare(0, 3, "up:") != 0) LOGI("line %s (%s) up%s%s", l.name.c_str(), l.dev.c_str(), m.empty() ? "" : ": ", m.c_str()); }
+            l.state = st;
+        }
+    }
+    /* now that rules exist, check each tunnel really leaves on its line */
+    for (Path &p : c.paths) {
+        if (p.line_idx < 0 || !p.has_endpoint) continue;
+        unsigned want = if_nametoindex(p.egress.c_str()); if (!want) continue;
+        unsigned oif = route_get_oif(p.endpoint, p.fwmark);
+        if (oif && oif != want) { char nm[IFNAMSIZ] = "?"; if_indextoname(oif, nm);
+            LOGE("path %s: endpoint %s with fwmark %u leaves via %s, not %s — check FwMark / rules", p.name.c_str(), ip4s(p.endpoint).c_str(), p.fwmark, nm, p.egress.c_str()); }
+    }
+    return ok;
+}
+
 static int run(Config &c, bool dry)
 {
     if (run_checks(c, false) > 0) { LOGE("startup checks failed — run --check for details"); return 2; }
@@ -672,10 +1019,11 @@ static int run(Config &c, bool dry)
          c.status_dir.c_str(), dry ? " (dry-run)" : "");
 
     uint64_t start = now_ms();
+    bool lines_ok = reconcile_lines(c, dry);
     for (Path &p : c.paths) { p.alive = true; p.last_ok = start + 2000; }   /* grace: start with every tunnel in */
-    g_pending = !apply_routes(c, dry);
+    g_pending = !apply_routes(c, dry) || !lines_ok;
 
-    uint64_t next_tick = start, next_status = start, next_recheck = start + 30000;
+    uint64_t next_tick = start, next_status = start, next_recheck = start + 30000, next_retry = start;
     std::vector<struct pollfd> pfd(c.paths.size() + 1);
     while (!g_stop) {
         uint64_t now = now_ms();
@@ -714,7 +1062,8 @@ static int run(Config &c, bool dry)
             }
         }
         if (now >= next_recheck) { g_pending = true; next_recheck = now + 30000; }
-        if (changed || g_pending) g_pending = !apply_routes(c, dry);
+        if (g_pending && (changed || now >= next_retry)) { bool lo = reconcile_lines(c, dry); g_pending = !apply_routes(c, dry) || !lo; next_retry = now + 1000; }
+        else if (changed) g_pending = !apply_routes(c, dry);
         if (now >= next_status) { write_status(c, now); next_status = now + 1000; }
     }
     LOGI("stopping — routes left as they are (%zu tunnel(s))", g_applied.size());

@@ -1,0 +1,112 @@
+== lib.sh a94713a07676  RUN=wl1 RAW=rawwl1
+== setup 22:42:11 wgdual 88b05d61
+client92 기존 wgdA/B: 0
+  rule 0x51/0x52·table 101/102: 0
+  table101: 0
+  table102: 0
+server93 기존 wgdA/B: 0
+  rule 0x51/0x52·table 101/102: 0
+  table101: 0
+  table102: 0
+client92 psk 45/45
+server93 psk 45/45
+server93 wgdA/B 2
+client92 wgdA/B 2
+== ① --check 22:42:13
+checks:
+  [OK]   line L1 (enp4s0, table 101, fwmark 81, pref 1000): rule will be added, blackhole will be added, default will be set to enp4s0 via 172.31.10.1 src 172.31.10.2
+  [OK]   line L2 (enp1s0, table 102, fwmark 82, pref 1010): rule will be added, blackhole will be added, default will be set to enp1s0 via 172.31.20.1 src 172.31.20.2
+  [OK]   path A: wgdA is WireGuard
+  [OK]   path A: wgdA fwmark 81
+  [OK]   path A: egress enp4s0 is checked after wgdual installs line L1's rule
+  [OK]   path B: wgdB is WireGuard
+  [OK]   path B: wgdB fwmark 82
+  [OK]   path B: egress enp1s0 is checked after wgdual installs line L2's rule
+  [WARN] route 10.90.0.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+
+result: 0 error(s), 1 warning(s)
+checks:
+  [OK]   path A: wgdA is WireGuard
+  [OK]   path A: 1 live peer endpoint(s) checked for loops
+  [OK]   path B: wgdB is WireGuard
+  [OK]   path B: 1 live peer endpoint(s) checked for loops
+  [WARN] route 10.88.1.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+
+result: 0 error(s), 1 warning(s)
+client92 WGL 카운터 4줄
+== ② 기동 22:42:18
+1000:	from all fwmark 0x51 lookup 101 proto 244
+1010:	from all fwmark 0x52 lookup 102 proto 244
+  table 101:
+    default via 172.31.10.1 dev enp4s0 proto 244 src 172.31.10.2 metric 100 
+    blackhole default proto 244 metric 4294967295 
+  table 102:
+    default via 172.31.20.1 dev enp1s0 proto 244 src 172.31.20.2 metric 100 
+    blackhole default proto 244 metric 4294967295 
+  route get 172.31.10.1 mark 0x51: 172.31.10.1 via 172.31.10.1 dev enp4s0 table 101 src 172.31.10.2 mark 0x51 uid 0 
+  route get 172.31.10.1 mark 0x52: 172.31.10.1 via 172.31.20.1 dev enp1s0 table 102 src 172.31.20.2 mark 0x52 uid 0 
+  managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+{"name":"wl-c","version":"0.2.0","paths":[{"name":"A","dev":"wgdA","alive":true,"rtt_ms":60.7,"last_ok_ms_ago":39,"tx":83,"rx":81,"bad":0,"downs":0,"ups":0},{"name":"B","dev":"wgdB","alive":true,"rtt_ms":108.8,"last_ok_ms_ago":91,"tx":83,"r
+
+  wgdA hs 1795959733
+  wgdB hs 1795959733
+1795959747
+  server managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+BCF36To6o+UKp7MzAyZh3DPSUp75bVm8w46adENYyRU=	172.31.20.2:56977
+5 packets transmitted, 5 received, 0% packet loss, time 1203ms rtt min/avg/max/mdev = 60.456/60.488/60.545/0.030 ms
+== ③ 회선 B 단절 (ECMP 하향 60 s, 20 s 에 .92 enp1s0 down, 30 s 에 up) 22:42:28
+  19 s 카운터(대상/포트:패킷) enp4s0/dpt:51911:5560896 enp4s0/dpt:51912:0 enp1s0/dpt:51911:0 enp1s0/dpt:51912:6903148 
+client92 22:42:47.504 enp1s0 down
+  client92 22:42:53 table102: blackhole default proto 244 metric 4294967295  | managed: 10.90.0.0/24 dev wgdA proto 244 scope link 
+  20~30 s(단절 중) 카운터 enp4s0/dpt:51911:19069740 enp4s0/dpt:51912:0 enp1s0/dpt:51911:0 enp1s0/dpt:51912:31140 
+client92 22:42:58.430 enp1s0 up
+  client92 22:43:08 table102: default via 172.31.20.1 dev enp1s0 proto 244 src 172.31.20.2 metric 100 blackhole default proto 244 metric 4294967295  | managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  30~40 s 카운터 enp4s0/dpt:51911:14679564 enp4s0/dpt:51912:0 enp1s0/dpt:51911:0 enp1s0/dpt:51912:2155764 
+22:42:32 78.4M  22:42:33 172M  22:42:34 161M  22:42:35 157M  22:42:36 155M  22:42:37 148M  
+22:42:38 148M  22:42:39 153M  22:42:40 157M  22:42:41 134M  22:42:42 139M  22:42:43 130M  
+22:42:44 135M  22:42:45 128M  22:42:46 128M  22:42:47 115M  22:42:48 52.5M  22:42:49 100M  
+22:42:50 101M  22:42:51 86.6M  22:42:52 106M  22:42:53 85.8M  22:42:54 95.8M  22:42:55 90.9M  
+22:42:56 87.4M  22:42:57 84.8M  22:42:58 84.2M  22:42:59 88.6M  22:43:00 66.4M  22:43:01 70.9M  
+22:43:02 76.2M  22:43:03 80.4M  22:43:04 81.5M  22:43:05 57.9M  22:43:06 59.2M  22:43:07 64.8M  
+22:43:08 66.4M  22:43:09 66.9M  22:43:10 68.9M  22:43:11 71.0M  22:43:12 72.8M  22:43:13 77.4M  
+22:43:14 82.4M  22:43:15 92.8M  22:43:16 107M  22:43:17 124M  22:43:18 122M  22:43:19 124M  
+22:43:20 134M  22:43:21 138M  22:43:22 122M  22:43:23 97.1M  22:43:24 65.8M  22:43:25 119M  
+22:43:26 92.8M  22:43:27 93.9M  22:43:28 95.0M  22:43:29 62.8M  22:43:30 125M  22:43:32 97.8M  
+
+22:43:32 [SUM]   0.00-60.09  sec  6.12 GBytes   875 Mbits/sec  31978             sender
+22:43:32 [SUM]   0.00-60.00  sec  6.03 GBytes   864 Mbits/sec                  receiver
+-- ping(0.1 s) loss: 650 packets transmitted, 645 received, 0.769231% packet loss, time 65972ms
+-- client92 wgdual log
+[2026-11-29 22:42:18.948][WARN] route 10.90.0.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+[2026-11-29 22:42:18.949][INFO] wgdual 0.2.0 wl-c: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, status /root/rq/wgl/st
+[2026-11-29 22:42:18.949][INFO] line L1 (enp4s0) up: rule fwmark 81 -> table 101, blackhole, default enp4s0 via 172.31.10.1 src 172.31.10.2
+[2026-11-29 22:42:18.950][INFO] line L2 (enp1s0) up: rule fwmark 82 -> table 102, blackhole, default enp1s0 via 172.31.20.1 src 172.31.20.2
+[2026-11-29 22:42:18.951][INFO] route 10.90.0.0/24 -> A,B
+[2026-11-29 22:42:47.650][WARN] line L2 (enp1s0) down
+[2026-11-29 22:42:48.149][WARN] path B (wgdB) DOWN — no reply for 676 ms
+[2026-11-29 22:42:48.149][INFO] route 10.90.0.0/24 -> A
+[2026-11-29 22:43:01.359][INFO] line L2 (enp1s0) up: default enp1s0 via 172.31.20.1 src 172.31.20.2
+[2026-11-29 22:43:05.455][INFO] path B (wgdB) UP — replies for 3089 ms, rtt 117.3 ms
+[2026-11-29 22:43:05.455][INFO] route 10.90.0.0/24 -> A,B
+-- server93 wgdual log
+[2026-11-29 22:42:19.016][WARN] route 10.88.1.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+[2026-11-29 22:42:19.017][INFO] wgdual 0.2.0 wl-s: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, status /root/rq/wgl/st
+[2026-11-29 22:42:19.017][INFO] route 10.88.1.0/24 -> A,B
+[2026-11-29 22:42:48.117][WARN] path B (wgdB) DOWN — no reply for 680 ms
+[2026-11-29 22:42:48.117][INFO] route 10.88.1.0/24 -> A
+[2026-11-29 22:43:05.318][INFO] path B (wgdB) UP — replies for 3011 ms, rtt 118.3 ms
+[2026-11-29 22:43:05.319][INFO] route 10.88.1.0/24 -> A,B
+cat: '*_P?.pid': No such file or directory
+cat: '*_P?.pid': No such file or directory
+done 22:43:46
+client92 정리: wgdual 0 wgdA/B 0 rule 0 t101 0 t102 0 WGL 0 enp1s0 up 55.254/24 172.31.20.2/24 
+bash: line 5: iptables: command not found
+server93 정리: wgdual 0 wgdA/B 0 rule 0 t101 0 t102 0 WGL 0 enp1s0 up 20.1/24 
+== restore 22:43:49
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+client92 rps=0 4/1 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+server93 rps=0 1/4 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+2 packets transmitted, 2 received, 0% packet loss, time 1000ms

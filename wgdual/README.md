@@ -10,8 +10,13 @@ Both ends run it (symmetric). Background: `test-results/2026-11-29-wg-ecmp`.
 ## Per host
 1. Two WG interfaces (one per line), **separate keys and PSK per tunnel**, `Table = off`,
    AllowedIPs = only the real subnets (never `0.0.0.0/0`).
-2. Branch side: `FwMark` per tunnel + `ip rule fwmark <m> lookup <table>` with that line's
-   default route, so each tunnel's UDP leaves on its own line (`--check` verifies with `egress`).
+2. Branch side: one `line =` per internet line and `FwMark = <line fwmark>` in each tunnel's WG config.
+   wgdual then keeps, per line, `ip rule fwmark <m> lookup <table>` and in that table a default route out
+   of the line (Ethernet: gateway from the main table; PPPoE: none) plus a `blackhole default` at the
+   lowest priority — when the line is down (e.g. PPPoE reconnecting, `ppp0` gone) the tunnel's UDP is
+   dropped instead of leaking onto the other line, the probes fail and the tunnel leaves the ECMP set.
+   After a PPPoE reconnect the default route is put back automatically (link/route events). Rules and
+   routes carry protocol 244; a foreign rule on the same fwmark/pref or a foreign route in the table stops it.
 3. `sysctl net.ipv4.fib_multipath_hash_policy=1` (flows spread by ports).
 4. `useradd --system --no-create-home wgdual`; key: `wgdual --genkey > /etc/wgdual/<inst>.key`
    (same key on both ends), `chown wgdual:wgdual` for both the key and the conf, `chmod 600`.
@@ -25,4 +30,6 @@ Both ends run it (symmetric). Background: `test-results/2026-11-29-wg-ecmp`.
 - Probes: MAC over the whole packet, replies only for a sequence we sent, socket bound to the tunnel device and address,
   replies rate-limited. Flap damping: `up-ms` doubles per recent down (max ×16).
 - If every tunnel looks dead the routes keep every tunnel (fail open, no self-made blackhole).
+- PPPoE: keep the tunnel MTU at or below 1420 - 8 (1300 is used); `PersistentKeepalive = 25` on the branch side so a
+  new PPPoE address is learned by the HQ peer at once (wgdual probes every interval do the same while it runs).
 - Plain WireGuard is easy to fingerprint (DPI). Do not use where WG is blocked.

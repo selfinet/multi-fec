@@ -1,0 +1,104 @@
+== lib.sh a94713a07676  RUN=wd2 RAW=rawwd2
+== setup 21:23:28 wgdual 7e5d3250
+  [OK]   path B: endpoint 172.31.20.1 leaves via enp1s0
+  [WARN] route 10.90.0.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+
+result: 0 error(s), 1 warning(s)
+  [OK]   path B: endpoint 172.31.20.2 leaves via enp1s0
+  [WARN] route 10.88.1.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+
+result: 0 error(s), 1 warning(s)
+client92 WGE 준비
+client92 wgp1 설정 저장 2 절, wgp1             UNKNOWN        10.91.1.2 peer 10.91.1.1/32 
+  client92 10.90.0.0/24 scope link 	nexthop dev wgp1 weight 1 	nexthop dev wgp2 weight 1 
+{"name":"wd-c","version":"0.1.0","paths":[{"name":"A","dev":"wgp1","alive":true,"rtt_ms":61.1,"last_ok_ms_ago":39,"tx":61,"rx":59,"bad":0,"downs":0,"ups":0},{"name":"B","dev":"wgp2","alive":true,"rtt_ms":109.0,"last_ok_ms_ago":91,"tx":61,"rx":58,"bad":0,"downs
+  server93 10.88.1.0/24 scope link 	nexthop dev wgp1 weight 1 	nexthop dev wgp2 weight 1 
+{"name":"wd-s","version":"0.1.0","paths":[{"name":"A","dev":"wgp1","alive":true,"rtt_ms":60.5,"last_ok_ms_ago":40,"tx":62,"rx":61,"bad":0,"downs":0,"ups":0},{"name":"B","dev":"wgp2","alive":true,"rtt_ms":108.3,"last_ok_ms_ago":92,"tx":62,"rx":60,"bad":0,"downs
+5 packets transmitted, 5 received, 0% packet loss, time 1203ms rtt min/avg/max/mdev = 60.442/60.472/60.509/0.022 ms
+== 단절 시험 (ECMP 하향 60 s, 20 s 에 A 차단, 40 s 해제 — 라우트는 wgdual 이 바꾼다) 21:23:39
+client92 21:23:59.452 A 차단
+  client92 21:24:09 10.90.0.0/24 dev wgp2 scope link 
+  server93 21:24:09 10.88.1.0/24 dev wgp2 scope link 
+client92 21:24:19.230 A 차단 해제
+  client92 21:24:29 10.90.0.0/24 scope link 	nexthop dev wgp1 weight 1 	nexthop dev wgp2 weight 1 
+  server93 21:24:29 10.88.1.0/24 scope link 	nexthop dev wgp1 weight 1 	nexthop dev wgp2 weight 1 
+21:23:43 96.5M  21:23:44 154M  21:23:45 157M  21:23:46 156M  21:23:47 138M  21:23:48 165M  
+21:23:49 155M  21:23:50 154M  21:23:51 152M  21:23:52 150M  21:23:53 153M  21:23:54 152M  
+21:23:55 148M  21:23:56 157M  21:23:57 139M  21:23:58 131M  21:23:59 141M  21:24:00 7.38M  
+21:24:01 68.5M  21:24:02 102M  21:24:03 102M  21:24:04 99.0M  21:24:05 99.8M  21:24:06 101M  
+21:24:07 99.9M  21:24:08 72.6M  21:24:09 124M  21:24:10 106M  21:24:11 105M  21:24:12 105M  
+21:24:13 105M  21:24:14 99.5M  21:24:15 105M  21:24:16 106M  21:24:17 105M  21:24:18 106M  
+21:24:19 104M  21:24:20 106M  21:24:21 105M  21:24:22 105M  21:24:23 121M  21:24:24 147M  
+21:24:25 146M  21:24:26 146M  21:24:27 148M  21:24:28 145M  21:24:29 140M  21:24:30 135M  
+21:24:31 153M  21:24:32 153M  21:24:33 150M  21:24:34 149M  21:24:35 147M  21:24:36 154M  
+21:24:37 143M  21:24:38 144M  21:24:39 137M  21:24:40 146M  21:24:41 134M  21:24:42 129M  
+
+21:24:42 [SUM]   0.00-60.09  sec  7.51 GBytes  1.07 Gbits/sec  39260             sender
+21:24:42 [SUM]   0.00-60.00  sec  7.43 GBytes  1.06 Gbits/sec                  receiver
+-- ping(0.1 s) loss: 650 packets transmitted, 643 received, 1.07692% packet loss, time 66332ms
+== 재생성 시험 (ECMP 하향 60 s, 20 s 에 .92 wgp1 삭제, 30 s 에 같은 설정으로 재생성) 21:24:47
+client92 21:25:15.343 wgp1 삭제 (ifindex 10)
+  route: 
+  client92 21:25:17 10.90.0.0/24 dev wgp2 proto 244 scope link 
+client92 21:25:25.394 wgp1 재생성 (ifindex 74)
+  client92 21:25:35 10.90.0.0/24 scope link 	nexthop dev wgp1 weight 1 	nexthop dev wgp2 weight 1 
+  server93 21:25:35 10.88.1.0/24 scope link 	nexthop dev wgp1 weight 1 	nexthop dev wgp2 weight 1 
+21:24:59 76.9M  21:25:00 153M  21:25:01 149M  21:25:02 142M  21:25:03 143M  21:25:04 151M  
+21:25:05 155M  21:25:06 148M  21:25:07 154M  21:25:08 148M  21:25:09 147M  21:25:10 148M  
+21:25:11 148M  21:25:12 148M  21:25:13 156M  21:25:14 151M  21:25:15 145M  21:25:16 53.1M  
+21:25:17 74.9M  21:25:18 102M  21:25:19 90.8M  21:25:20 89.6M  21:25:21 89.8M  21:25:22 89.9M  
+21:25:23 89.2M  21:25:24 82.4M  21:25:25 97.5M  21:25:26 91.5M  21:25:27 90.5M  21:25:28 91.6M  
+21:25:29 107M  21:25:30 134M  21:25:31 133M  21:25:32 133M  21:25:33 130M  21:25:34 131M  
+21:25:35 134M  21:25:36 134M  21:25:37 132M  21:25:38 136M  21:25:39 137M  21:25:40 139M  
+21:25:41 140M  21:25:42 141M  21:25:43 138M  21:25:44 143M  21:25:45 146M  21:25:46 150M  
+21:25:47 145M  21:25:48 148M  21:25:49 146M  21:25:50 150M  21:25:51 141M  21:25:52 143M  
+21:25:53 144M  21:25:54 145M  21:25:55 145M  21:25:56 146M  21:25:57 145M  21:25:59 145M  
+
+21:25:59 [SUM]   0.00-60.10  sec  7.68 GBytes  1.10 Gbits/sec  20991             sender
+21:25:59 [SUM]   0.00-60.01  sec  7.59 GBytes  1.09 Gbits/sec                  receiver
+-- ping(0.1 s) loss: 650 packets transmitted, 643 received, 1.07692% packet loss, time 66344ms
+-- client92 wgdual log
+[2026-11-29 21:23:32.006][WARN] route 10.90.0.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+[2026-11-29 21:23:32.007][INFO] wgdual 0.1.0 wd-c: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, status /root/rq/wgd-st
+[2026-11-29 21:23:32.007][INFO] route 10.90.0.0/24 -> A,B
+[2026-11-29 21:24:00.007][WARN] path A (wgp1) DOWN — no reply for 617 ms
+[2026-11-29 21:24:00.007][INFO] route 10.90.0.0/24 -> B
+[2026-11-29 21:24:22.408][INFO] path A (wgp1) UP — replies for 3039 ms, rtt 63.9 ms
+[2026-11-29 21:24:22.409][INFO] route 10.90.0.0/24 -> A,B
+[2026-11-29 21:25:15.526][WARN] path A: wgp1 ifindex 10 -> 0 (interface gone)
+[2026-11-29 21:25:15.526][WARN] path A (wgp1) DOWN — interface changed
+[2026-11-29 21:25:15.527][INFO] route 10.90.0.0/24 -> B
+[2026-11-29 21:25:25.307][WARN] path A: wgp1 ifindex 0 -> 74
+[2026-11-29 21:25:25.307][ERROR] path A: bind 10.91.1.2:51999: Cannot assign requested address (retrying)
+[2026-11-29 21:25:28.507][INFO] path A (wgp1) UP — replies for 3004 ms, rtt 62.8 ms
+[2026-11-29 21:25:28.509][INFO] route 10.90.0.0/24 -> A,B
+-- server93 wgdual log
+[2026-11-29 21:23:32.071][WARN] route 10.88.1.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+[2026-11-29 21:23:32.072][INFO] wgdual 0.1.0 wd-s: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, status /root/rq/wgd-st
+[2026-11-29 21:23:32.072][INFO] route 10.88.1.0/24 -> A,B
+[2026-11-29 21:23:59.972][WARN] path A (wgp1) DOWN — no reply for 611 ms
+[2026-11-29 21:23:59.973][INFO] route 10.88.1.0/24 -> B
+[2026-11-29 21:24:22.373][INFO] path A (wgp1) UP — replies for 3036 ms, rtt 68.4 ms
+[2026-11-29 21:24:22.378][INFO] route 10.88.1.0/24 -> A,B
+[2026-11-29 21:25:16.072][WARN] path A (wgp1) DOWN — no reply for 627 ms
+[2026-11-29 21:25:16.073][INFO] route 10.88.1.0/24 -> B
+[2026-11-29 21:25:28.574][INFO] path A (wgp1) UP — replies for 3038 ms, rtt 64.6 ms
+[2026-11-29 21:25:28.574][INFO] route 10.88.1.0/24 -> A,B
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+done 21:26:13
+client92 wgp1 unknown 172.31.10.1:51901 saved=0
+client92 wgdual 0
+  client92 route: 3 proto244
+server93 wgdual 0
+  server93 route: 3 proto244
+client92 WGE 줄 0
+== restore 21:26:15
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+client92 rps=0 4/1 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+server93 rps=0 1/4 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue

@@ -1,12 +1,16 @@
-# NF01M (branch side) — /etc/wgdual/nf01-nfhq.conf   (chmod 600)
-# Two WireGuard tunnels, one per line. Each tunnel has its own keys/PSK and its own FwMark
-# with an ip rule that sends the tunnel's UDP out of its line (see README).
+# NF01M (branch side) — /etc/wgdual/nf01-nfhq.conf   (chown wgdual:wgdual, chmod 600)
+# wgdual owns one routing table per line: default out of the line (gateway/source found automatically,
+# PPPoE = no gateway) + a last-resort blackhole, and `ip rule fwmark <m> lookup <table>`.
+# Each tunnel's WireGuard config must carry the same FwMark as its line (wgdual --check verifies it).
 key-file    = /etc/wgdual/nf01-nfhq.key
 # managed routes: HQ-side subnets reached through the tunnels (never 0.0.0.0/0, never the endpoint)
 route       = 10.7.0.0/24
-#           name dev          local(tunnel IP)  peer(HQ tunnel IP)  underlay check
-path = A    dev NF01-NFHQ-A local 10.7.1.2 peer 10.7.1.1 endpoint 203.0.113.10 egress enp1s0 fwmark 0x51
-path = B    dev NF01-NFHQ-B local 10.7.2.2 peer 10.7.2.1 endpoint 203.0.113.10 egress enp3s0 fwmark 0x52
+#      name dev     table fwmark  (kind auto|ether|ppp, gw, src, pref: optional)
+line = L1  dev enp1s0  table 101  fwmark 0x51              # Ethernet: gateway taken from the main-table default via enp1s0
+line = L2  dev ppp0    table 102  fwmark 0x52              # PPPoE: detected (ppp*/ARP type 512); re-added after every reconnect
+#      name dev          local(tunnel IP)  peer(HQ tunnel IP)  line  endpoint(HQ public IP, loop/egress check)
+path = A    dev NF01-NFHQ-A local 10.7.1.2 peer 10.7.1.1 line L1 endpoint 203.0.113.10
+path = B    dev NF01-NFHQ-B local 10.7.2.2 peer 10.7.2.1 line L2 endpoint 203.0.113.10
 exclude-dev = nf01-sv2        # management tunnel: never touched
 interval-ms = 100
 down-ms     = 600
