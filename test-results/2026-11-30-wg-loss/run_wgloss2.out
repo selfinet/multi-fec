@@ -1,0 +1,184 @@
+== lib.sh a94713a07676  RUN=wl2 RAW=rawwl2
+== setup 07:35:24 wgdual 0.3.0 1dd90328 / wgdual 0.3.1 2175007c
+  업로드 030 1dd90328
+  업로드 031 2175007c
+client92 기존 wgdA/B 0 wgdual 0 iperf 0 mf 0 hash_policy 1
+  tc 스냅샷 줄 8
+server93 기존 wgdA/B 0 wgdual 0 iperf 0 mf 0 hash_policy 1
+  tc 스냅샷 줄 8
+== check 07:35:29
+  client92 wgdual 0.3.1 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  loss demotion at 10 %, back at 1 % · window 10000 ms · hold 10000 ms · queue 20 ms · grace 1000 ms
+5 packets transmitted, 5 received, 0% packet loss, time 1204ms rtt min/avg/max/mdev = 60.456/60.496/60.538/0.029 ms
+== .91 br-loss  enp1s0 oper=up master=br-loss gro=off speed=1000 | qdisc netem 1: root refcnt 9 limit 20000 Sent 654268067384 bytes 633982543 pkt (dropped 16736776, overlimits 0 requeues 16247755) enp2s0 oper=up mas
+  br-loss UP
+######## wgdual 031 07:35:46
+  client92 wgdual 0.3.1 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+== T1_031 07:36:10
+  07:36:31 A 손실 25 %
+  07:37:01 A 손실 0
+  초별 합계: 64 42 52 60 47 50 49 48 56 43 56 45 50 51 44 59 44 43 32 27 24 34 44 47 51 47 50 49 51 54 48 50 46 54 49 49 51 45 52 50 50 51 45 50 49 54 49 46 50 51 52 47 50 52 49 54 46 49 47 54 51 46 52 47 50 54 47 54 49 49 50 50 52 47 48 56 44 50 56 44 
+  평균 Mbps: 손실 전 48.2 · 손실 중(20~50 s) 48.2 · 손실 뒤(50~80 s) 50.0
+  [SUM] 0.00-80.01 sec 466 MBytes 48.9 Mbits/sec 502 sender|[SUM] 0.00-80.09 sec 463 MBytes 48.5 Mbits/sec receiver
+  클라 송신 A 99 MB · B 421 MB (B 몫 81 %)
+    client92 07:36:34.297][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 60.6 ms (path B 0.0 %) — out of the routes
+    client92 07:36:34.298][INFO] route 10.90.0.0/24 -> B
+    client92 07:37:21.397][INFO] path A (wgdA) loss cleared — 0.0 % for 10000 ms — back in the routes
+    client92 07:37:21.397][INFO] route 10.90.0.0/24 -> A*2,B
+    server93 07:36:34.245][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 60.5 ms (path B 0.0 %) — out of the routes
+    server93 07:36:34.246][INFO] route 10.88.1.0/24 -> B
+    server93 07:36:57.545][WARN] path A (wgdA) DOWN — no reply for 639 ms
+    server93 07:37:04.345][INFO] path A (wgdA) UP — replies for 3040 ms, rtt 60.8 ms
+    server93 07:37:04.346][INFO] route 10.88.1.0/24 -> A*2,B
+== T1d_031 07:37:40
+  07:38:01 A 손실 25 %
+  07:38:31 A 손실 0
+  초별 합계: 64 38 58 52 45 62 45 51 58 39 58 43 51 51 44 61 37 28 25 20 36 36 48 49 47 54 48 50 47 52 52 45 52 49 48 54 45 35 35 29 43 39 45 52 47 56 47 49 51 49 54 46 47 54 48 52 50 44 54 48 54 50 46 54 49 49 51 47 51 49 49 51 48 49 54 46 54 48 52 51 
+  평균 Mbps: 손실 전 46.5 · 손실 중(20~50 s) 46.4 · 손실 뒤(50~80 s) 50.1
+  [SUM] 0.00-80.01 sec 456 MBytes 47.8 Mbits/sec 1004 sender|[SUM] 0.00-80.11 sec 452 MBytes 47.4 Mbits/sec receiver
+  서버 송신 A 82 MB · B 427 MB (B 몫 84 %)
+    client92 07:38:04.197][WARN] path A (wgdA) DOWN — no reply for 639 ms
+    client92 07:38:04.198][INFO] route 10.90.0.0/24 -> B
+    client92 07:38:20.697][INFO] path A (wgdA) UP — replies for 3040 ms, rtt 62.5 ms
+    client92 07:38:20.698][INFO] route 10.90.0.0/24 -> A*2,B
+    client92 07:38:23.697][WARN] path A (wgdA) LOSSY — 40.0 % probe loss over 10.0 s, rtt 61.2 ms (path B 0.0 %) — out of the routes
+    client92 07:38:23.697][INFO] route 10.90.0.0/24 -> B
+    client92 07:39:01.997][INFO] path A (wgdA) loss cleared — 0.0 % for 20000 ms — back in the routes
+    client92 07:39:01.997][INFO] route 10.90.0.0/24 -> A*2,B
+    server93 07:38:03.845][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 60.8 ms (path B 0.0 %) — out of the routes
+    server93 07:38:03.846][INFO] route 10.88.1.0/24 -> B
+    server93 07:38:08.445][WARN] path A (wgdA) DOWN — no reply for 639 ms
+    server93 07:38:21.145][INFO] path A (wgdA) UP — replies for 3039 ms, rtt 60.9 ms
+    server93 07:38:21.146][INFO] route 10.88.1.0/24 -> A*2,B
+    server93 07:38:24.145][WARN] path A (wgdA) LOSSY — 34.0 % probe loss over 10.0 s, rtt 60.9 ms (path B 0.0 %) — out of the routes
+    server93 07:38:24.145][INFO] route 10.88.1.0/24 -> B
+DEG D0_031    기준(포화)         989 Mbits/sec 재전송 5618 | A 50% B 50% | ping 0% packet loss = 60.431/67.814/114.863/7.679 
+    server93 07:39:22.045][INFO] path A (wgdA) loss cleared — 0.0 % for 40000 ms — back in the routes
+    server93 07:39:22.045][INFO] route 10.88.1.0/24 -> A*2,B
+DEG BL1_031   B 손실 1 %       836 Mbits/sec 재전송 23401 | A 99% B 1% | ping 0.588235% packet loss = 60.428/166.708/292.222/59.322 
+    client92 07:40:16.597][WARN] path B (wgdB) DOWN — no reply for 662 ms
+    client92 07:40:16.597][INFO] route 10.90.0.0/24 -> A*2
+    client92 07:40:24.097][INFO] path B (wgdB) UP — replies for 3048 ms, rtt 1480.9 ms
+    client92 07:40:24.097][INFO] route 10.90.0.0/24 -> A*2,B
+    client92 07:40:25.198][WARN] path B (wgdB) DOWN — no reply for 683 ms
+    client92 07:40:25.199][INFO] route 10.90.0.0/24 -> A*2
+    client92 07:40:33.297][INFO] path B (wgdB) UP — replies for 6033 ms, rtt 123.2 ms
+    client92 07:40:33.297][INFO] route 10.90.0.0/24 -> A*2,B
+    client92 07:40:38.297][WARN] path B (wgdB) DOWN — no reply for 660 ms
+    client92 07:40:38.297][INFO] route 10.90.0.0/24 -> A*2
+    server93 07:40:16.546][WARN] path B (wgdB) DOWN — no reply for 666 ms
+    server93 07:40:16.546][INFO] route 10.88.1.0/24 -> A*2
+    server93 07:40:24.046][INFO] path B (wgdB) UP — replies for 3039 ms, rtt 1539.8 ms
+    server93 07:40:24.047][INFO] route 10.88.1.0/24 -> A*2,B
+    server93 07:40:25.246][WARN] path B (wgdB) DOWN — no reply for 673 ms
+    server93 07:40:25.246][INFO] route 10.88.1.0/24 -> A*2
+    server93 07:40:33.254][INFO] path B (wgdB) UP — replies for 6044 ms, rtt 130.2 ms
+    server93 07:40:33.255][INFO] route 10.88.1.0/24 -> A*2,B
+    server93 07:40:38.245][WARN] path B (wgdB) DOWN — no reply for 662 ms
+    server93 07:40:38.248][INFO] route 10.88.1.0/24 -> A*2
+DEG BL3_031   B 손실 3 %       892 Mbits/sec 재전송 14902 | A 99% B 1% | ping 0.588235% packet loss = 60.436/169.087/259.017/53.800 
+    client92 07:41:11.897][WARN] path B (wgdB) LOSSY — 10.0 % probe loss over 10.0 s, rtt 123.1 ms (path A 0.0 %) — out of the routes
+    client92 07:41:11.898][INFO] route 10.90.0.0/24 -> A*2
+    server93 07:41:40.945][WARN] path B (wgdB) LOSSY — 10.0 % probe loss over 10.0 s, rtt 135.6 ms (path A 0.0 %) — out of the routes
+    server93 07:41:40.945][INFO] route 10.88.1.0/24 -> A*2
+DEG BL10_031  B 손실 10 %      527 Mbits/sec 재전송 4131 | A 100% B 0% | ping 0.588235% packet loss = 60.414/66.584/166.836/13.786 
+DEG BL30_031  B 손실 30 %      753 Mbits/sec 재전송 16889 | A 100% B 0% | ping 0.588235% packet loss = 60.437/202.208/318.637/57.806 
+    client92 07:43:08.997][WARN] path B (wgdB) DOWN — no reply for 679 ms
+    server93 07:42:48.446][WARN] path B (wgdB) DOWN — no reply for 681 ms
+DEG AL3_031   A 손실 3 %       905 Mbits/sec 재전송 2119 | A 2% B 98% | ping 3.52941% packet loss = 60.384/64.474/243.606/23.381 
+    server93 07:44:00.145][INFO] path B (wgdB) loss cleared — 0.0 % for 20000 ms — back in the routes
+    server93 07:44:00.145][INFO] route 10.88.1.0/24 -> A*2,B
+    server93 07:44:34.345][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 61.6 ms (path B 0.0 %) — out of the routes
+    server93 07:44:34.346][INFO] route 10.88.1.0/24 -> B
+DEG AL25_031  A 손실 25 %      699 Mbits/sec 재전송 22846 | A 2% B 98% | ping 0% packet loss = 84.481/275.167/411.031/82.277 
+    client92 07:45:12.497][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 61.3 ms (path B 0.0 %) — out of the routes
+    client92 07:45:12.498][INFO] route 10.90.0.0/24 -> B
+    client92 07:45:40.997][WARN] path A (wgdA) DOWN — no reply for 635 ms
+    server93 07:45:13.845][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 60.7 ms (path B 0.0 %) — out of the routes
+    server93 07:45:13.846][INFO] route 10.88.1.0/24 -> B
+    server93 07:45:33.346][WARN] path A (wgdA) DOWN — no reply for 631 ms
+    server93 07:45:49.345][INFO] path A (wgdA) UP — replies for 3034 ms, rtt 63.9 ms
+    server93 07:45:49.346][INFO] route 10.88.1.0/24 -> A*2,B
+    server93 07:45:52.349][WARN] path A (wgdA) LOSSY — 44.0 % probe loss over 10.0 s, rtt 66.4 ms (path B 1.0 %) — out of the routes
+    server93 07:45:52.350][INFO] route 10.88.1.0/24 -> B
+DEG D0b_031   기준(복귀)         909 Mbits/sec 재전송 23175 | A 27% B 73% | ping 0.588235% packet loss = 61.529/195.977/416.981/116.636 
+    server93 07:46:48.845][INFO] path A (wgdA) loss cleared — 0.0 % for 40000 ms — back in the routes
+    server93 07:46:48.847][INFO] route 10.88.1.0/24 -> A*2,B
+{"name":"wl-c","version":"0.3.1","paths":[{"name":"A","dev":"wgdA","alive":true,"rtt_ms":60.4,"last_ok_ms_ago":40,"tx":6786,"rx":6251,"bad":0,"downs":3,"ups":3,"loss_pct":0.0,"lossy":false,"demotes":3},{"name":"B","dev":"wgdB","alive":true,"rtt_ms":108.9,"last_ok_ms_ago":92,"tx":6786,"rx":6380,"bad":0,"downs":5,"ups":5,"loss_pct":0.0,"lossy":false,"demotes":1}]}
+
+-- client92 wgdual log
+=== start 031
+=== start 031
+[2026-11-30 07:35:52.397][WARN] path A (wgdA) DOWN — no reply for 638 ms
+[2026-11-30 07:35:52.497][WARN] path B (wgdB) DOWN — no reply for 690 ms
+[2026-11-30 07:35:55.996][INFO] path A (wgdA) UP — replies for 3039 ms, rtt 60.8 ms
+[2026-11-30 07:35:55.997][INFO] path B (wgdB) UP — replies for 3091 ms, rtt 108.9 ms
+[2026-11-30 07:36:34.297][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 60.6 ms (path B 0.0 %) — out of the routes
+[2026-11-30 07:37:21.397][INFO] path A (wgdA) loss cleared — 0.0 % for 10000 ms — back in the routes
+[2026-11-30 07:38:04.197][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-11-30 07:38:20.697][INFO] path A (wgdA) UP — replies for 3040 ms, rtt 62.5 ms
+[2026-11-30 07:38:23.697][WARN] path A (wgdA) LOSSY — 40.0 % probe loss over 10.0 s, rtt 61.2 ms (path B 0.0 %) — out of the routes
+[2026-11-30 07:39:01.997][INFO] path A (wgdA) loss cleared — 0.0 % for 20000 ms — back in the routes
+[2026-11-30 07:40:16.597][WARN] path B (wgdB) DOWN — no reply for 662 ms
+[2026-11-30 07:40:24.097][INFO] path B (wgdB) UP — replies for 3048 ms, rtt 1480.9 ms
+[2026-11-30 07:40:25.198][WARN] path B (wgdB) DOWN — no reply for 683 ms
+[2026-11-30 07:40:33.297][INFO] path B (wgdB) UP — replies for 6033 ms, rtt 123.2 ms
+[2026-11-30 07:40:38.297][WARN] path B (wgdB) DOWN — no reply for 660 ms
+[2026-11-30 07:40:53.397][INFO] path B (wgdB) UP — replies for 12083 ms, rtt 108.8 ms
+[2026-11-30 07:41:11.897][WARN] path B (wgdB) LOSSY — 10.0 % probe loss over 10.0 s, rtt 123.1 ms (path A 0.0 %) — out of the routes
+[2026-11-30 07:43:08.997][WARN] path B (wgdB) DOWN — no reply for 679 ms
+[2026-11-30 07:43:32.597][INFO] path B (wgdB) UP — replies for 3091 ms, rtt 108.9 ms
+[2026-11-30 07:45:12.497][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 61.3 ms (path B 0.0 %) — out of the routes
+[2026-11-30 07:45:40.997][WARN] path A (wgdA) DOWN — no reply for 635 ms
+[2026-11-30 07:46:01.397][INFO] path A (wgdA) UP — replies for 3039 ms, rtt 62.8 ms
+-- server93 wgdual log
+=== start 031
+[2026-11-30 07:35:51.319][WARN] path A (wgdA) DOWN — no reply for 637 ms
+[2026-11-30 07:35:51.319][WARN] path B (wgdB) DOWN — no reply for 691 ms
+=== start 031
+[2026-11-30 07:36:34.245][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 60.5 ms (path B 0.0 %) — out of the routes
+[2026-11-30 07:36:57.545][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-11-30 07:37:04.345][INFO] path A (wgdA) UP — replies for 3040 ms, rtt 60.8 ms
+[2026-11-30 07:38:03.845][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 60.8 ms (path B 0.0 %) — out of the routes
+[2026-11-30 07:38:08.445][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-11-30 07:38:21.145][INFO] path A (wgdA) UP — replies for 3039 ms, rtt 60.9 ms
+[2026-11-30 07:38:24.145][WARN] path A (wgdA) LOSSY — 34.0 % probe loss over 10.0 s, rtt 60.9 ms (path B 0.0 %) — out of the routes
+[2026-11-30 07:39:22.045][INFO] path A (wgdA) loss cleared — 0.0 % for 40000 ms — back in the routes
+[2026-11-30 07:40:16.546][WARN] path B (wgdB) DOWN — no reply for 666 ms
+[2026-11-30 07:40:24.046][INFO] path B (wgdB) UP — replies for 3039 ms, rtt 1539.8 ms
+[2026-11-30 07:40:25.246][WARN] path B (wgdB) DOWN — no reply for 673 ms
+[2026-11-30 07:40:33.254][INFO] path B (wgdB) UP — replies for 6044 ms, rtt 130.2 ms
+[2026-11-30 07:40:38.245][WARN] path B (wgdB) DOWN — no reply for 662 ms
+[2026-11-30 07:40:53.345][INFO] path B (wgdB) UP — replies for 12069 ms, rtt 109.2 ms
+[2026-11-30 07:41:40.945][WARN] path B (wgdB) LOSSY — 10.0 % probe loss over 10.0 s, rtt 135.6 ms (path A 0.0 %) — out of the routes
+[2026-11-30 07:42:48.446][WARN] path B (wgdB) DOWN — no reply for 681 ms
+[2026-11-30 07:43:27.445][INFO] path B (wgdB) UP — replies for 3091 ms, rtt 109.2 ms
+[2026-11-30 07:43:30.446][WARN] path B (wgdB) LOSSY — 28.0 % probe loss over 10.0 s, rtt 108.9 ms (path A 0.0 %) — out of the routes
+[2026-11-30 07:44:00.145][INFO] path B (wgdB) loss cleared — 0.0 % for 20000 ms — back in the routes
+[2026-11-30 07:44:34.345][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 61.6 ms (path B 0.0 %) — out of the routes
+[2026-11-30 07:45:05.045][INFO] path A (wgdA) loss cleared — 0.0 % for 10000 ms — back in the routes
+[2026-11-30 07:45:13.845][WARN] path A (wgdA) LOSSY — 10.0 % probe loss over 10.0 s, rtt 60.7 ms (path B 0.0 %) — out of the routes
+[2026-11-30 07:45:33.346][WARN] path A (wgdA) DOWN — no reply for 631 ms
+[2026-11-30 07:45:49.345][INFO] path A (wgdA) UP — replies for 3034 ms, rtt 63.9 ms
+[2026-11-30 07:45:52.349][WARN] path A (wgdA) LOSSY — 44.0 % probe loss over 10.0 s, rtt 66.4 ms (path B 1.0 %) — out of the routes
+[2026-11-30 07:46:48.845][INFO] path A (wgdA) loss cleared — 0.0 % for 40000 ms — back in the routes
+done 07:47:10
+== fin 07:47:10
+  enp1s0 oper=up master=br-loss gro=off speed=1000 | qdisc netem 1: root refcnt 9 limit 20000 Sent 667907175956 bytes 644026021 pkt (dropped 16739199, overlimits 0 requeues 18642598) 
+  enp2s0 oper=up master=br-loss gro=off speed=1000 | qdisc netem 1: root refcnt 9 limit 20000 Sent 837686636835 bytes 816166301 pkt (dropped 22606747, overlimits 0 requeues 568311) 
+  br-loss UP
+client92 정리: wgdual 0 wgdA/B 0 rule244 0
+client92 netem 복원 일치
+client92 시험 전 스냅샷과 일치
+server93 정리: wgdual 0 wgdA/B 0 rule244 0
+server93 netem 복원 일치
+server93 시험 전 스냅샷과 일치
+== restore 07:47:36
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+client92 rps=0 4/1 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+server93 rps=0 1/4 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue

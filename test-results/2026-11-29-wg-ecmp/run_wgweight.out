@@ -1,0 +1,217 @@
+== lib.sh a94713a07676  RUN=ww1 RAW=rawww1
+== setup 01:06:49 wgdual wgdual 0.3.0 1dd90328
+client92 기존 wgdA/B 0 wgdual 0 iperf 0 mf 0 hash_policy 1
+  tc 스냅샷 줄 8
+server93 기존 wgdA/B 0 wgdual 0 iperf 0 mf 0 hash_policy 1
+  tc 스냅샷 줄 8
+== check 01:06:53
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+== shape 01:07:02
+client92 A: limit 2500 delay 30ms rate 300Mbit / B: 9 limit 2000 delay 54ms rate 150Mbit
+server93 A: limit 2500 delay 30ms rate 300Mbit / B: 9 limit 2000 delay 54ms rate 150Mbit
+5 packets transmitted, 5 received, 0% packet loss, time 1203ms rtt min/avg/max/mdev = 60.459/60.505/60.569/0.040 ms
+== 단독 확인 (가중치 1:0 / 0:1 대신 경로 하나만 살린 ECMP 대신: 1:1 로 시작)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r1 w11 01:07:46 410 Mbits/sec | A 67% B 33% (A 1100 MB B 550 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r1 w21 01:08:31 409 Mbits/sec | A 67% B 33% (A 1095 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r2 w21 01:09:17 408 Mbits/sec | A 67% B 33% (A 1095 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r2 w11 01:10:03 409 Mbits/sec | A 67% B 33% (A 1100 MB B 550 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r3 w11 01:10:50 409 Mbits/sec | A 67% B 33% (A 1098 MB B 550 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r3 w21 01:11:36 409 Mbits/sec | A 67% B 33% (A 1096 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r4 w21 01:12:22 409 Mbits/sec | A 67% B 33% (A 1097 MB B 548 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r4 w11 01:13:08 409 Mbits/sec | A 67% B 33% (A 1097 MB B 549 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r5 w11 01:13:56 409 Mbits/sec | A 67% B 33% (A 1100 MB B 551 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r5 w21 01:14:43 409 Mbits/sec | A 67% B 33% (A 1094 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r6 w21 01:15:29 409 Mbits/sec | A 67% B 33% (A 1096 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r6 w11 01:16:16 408 Mbits/sec | A 67% B 33% (A 1098 MB B 549 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r7 w11 01:17:04 409 Mbits/sec | A 67% B 33% (A 1095 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r7 w21 01:17:50 409 Mbits/sec | A 67% B 33% (A 1096 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r8 w21 01:18:36 409 Mbits/sec | A 67% B 33% (A 1101 MB B 549 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r8 w11 01:19:22 409 Mbits/sec | A 67% B 33% (A 1100 MB B 551 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r9 w11 01:20:09 408 Mbits/sec | A 67% B 33% (A 1096 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r9 w21 01:20:56 409 Mbits/sec | A 67% B 33% (A 1096 MB B 547 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r10 w21 01:21:43 409 Mbits/sec | A 67% B 33% (A 1095 MB B 547 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r10 w11 01:22:31 409 Mbits/sec | A 67% B 33% (A 1098 MB B 550 MB)
+-- client92 wgdual log (요약)
+  DOWN 수 40
+[2026-11-30 01:21:48.856][INFO] route 10.90.0.0/24 -> A,B
+[2026-11-30 01:21:53.256][INFO] route 10.90.0.0/24 -> A
+[2026-11-30 01:21:53.355][INFO] route 10.90.0.0/24 -> A,B
+-- server93 wgdual log (요약)
+  DOWN 수 40
+[2026-11-30 01:21:48.460][INFO] route 10.88.1.0/24 -> B
+[2026-11-30 01:21:48.560][INFO] route 10.88.1.0/24 -> A*2,B
+[2026-11-30 01:21:50.124][INFO] route 10.88.1.0/24 -> A,B
+done 01:22:36
+== fin 01:22:36
+client92 정리: wgdual 0 wgdA/B 0 rule244 0
+client92 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 1)
+client92 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 2)
+client92 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 3)
+client92 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 4)
+client92 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 5)
+client92 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 6)
+!! ssh 6회 실패
+server93 정리: wgdual 0 wgdA/B 0 rule244 0
+server93 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 1)
+server93 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 2)
+server93 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 3)
+server93 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 4)
+server93 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 5)
+server93 netem 복원 불일치
+2c2
+< qdisc netem 10: parent 1:1 limit 20000 delay 30ms
+---
+> qdisc netem 10: parent 1:1 limit 20000 delay 30ms rate 300Mbit
+4c4
+< qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms
+---
+> qdisc netem 8003: root refcnt 9 limit 20000 delay 54ms rate 150Mbit
+  (ssh 재시도 6)
+!! ssh 6회 실패
+== restore 01:23:29
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+client92 rps=0 4/1 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+server93 rps=0 1/4 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue

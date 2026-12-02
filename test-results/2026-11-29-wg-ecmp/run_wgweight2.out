@@ -1,0 +1,99 @@
+== lib.sh a94713a07676  RUN=ww2 RAW=rawww2
+== setup 01:24:14 wgdual wgdual 0.3.0 1dd90328
+client92 기존 wgdA/B 0 wgdual 0 iperf 0 mf 0 hash_policy 1
+  tc 스냅샷 줄 8
+server93 기존 wgdA/B 0 wgdual 0 iperf 0 mf 0 hash_policy 1
+  tc 스냅샷 줄 8
+== check 01:24:19
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+== shape 01:24:28
+client92 A: limit 2500 delay 30ms loss 0.05% rate 300Mbit / B: 9 limit 2000 delay 54ms rate 150Mbit
+server93 A: limit 2500 delay 30ms loss 0.05% rate 300Mbit / B: 9 limit 2000 delay 54ms rate 150Mbit
+5 packets transmitted, 5 received, 0% packet loss, time 1203ms rtt min/avg/max/mdev = 60.440/60.484/60.571/0.045 ms
+== 단독 확인 (가중치 1:0 / 0:1 대신 경로 하나만 살린 ECMP 대신: 1:1 로 시작)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r1 w11 01:25:11 308 Mbits/sec | A 59% B 41% (A 789 MB B 544 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r1 w21 01:25:57 239 Mbits/sec | A 48% B 52% (A 514 MB B 547 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r2 w21 01:26:42 332 Mbits/sec | A 61% B 39% (A 864 MB B 545 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r2 w11 01:27:29 240 Mbits/sec | A 49% B 51% (A 531 MB B 550 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r3 w11 01:28:15 279 Mbits/sec | A 56% B 44% (A 684 MB B 547 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r3 w21 01:29:01 312 Mbits/sec | A 60% B 40% (A 821 MB B 549 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r4 w21 01:29:46 347 Mbits/sec | A 62% B 38% (A 905 MB B 544 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r4 w11 01:30:33 263 Mbits/sec | A 52% B 48% (A 594 MB B 550 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r5 w11 01:31:20 234 Mbits/sec | A 48% B 52% (A 499 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r5 w21 01:32:07 315 Mbits/sec | A 59% B 41% (A 793 MB B 548 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r6 w21 01:32:53 353 Mbits/sec | A 63% B 37% (A 941 MB B 545 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r6 w11 01:33:39 268 Mbits/sec | A 53% B 47% (A 619 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r7 w11 01:34:25 269 Mbits/sec | A 53% B 47% (A 616 MB B 545 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r7 w21 01:35:11 312 Mbits/sec | A 59% B 41% (A 790 MB B 545 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r8 w21 01:35:56 343 Mbits/sec | A 62% B 38% (A 904 MB B 544 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r8 w11 01:36:43 265 Mbits/sec | A 54% B 46% (A 630 MB B 546 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r9 w11 01:37:29 222 Mbits/sec | A 44% B 56% (A 433 MB B 547 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r9 w21 01:38:15 279 Mbits/sec | A 55% B 45% (A 662 MB B 549 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 2 	nexthop dev wgdB weight 1 
+RES r10 w21 01:39:03 312 Mbits/sec | A 59% B 41% (A 802 MB B 548 MB)
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+RES r10 w11 01:39:49 264 Mbits/sec | A 53% B 47% (A 613 MB B 547 MB)
+-- client92 wgdual log (요약)
+  DOWN 수 40
+[2026-11-30 01:39:09.141][INFO] route 10.90.0.0/24 -> A,B
+[2026-11-30 01:39:12.540][INFO] route 10.90.0.0/24 -> A
+[2026-11-30 01:39:12.641][INFO] route 10.90.0.0/24 -> A,B
+-- server93 wgdual log (요약)
+  DOWN 수 40
+[2026-11-30 01:39:07.887][INFO] route 10.88.1.0/24 -> B
+[2026-11-30 01:39:07.987][INFO] route 10.88.1.0/24 -> A*2,B
+[2026-11-30 01:39:09.469][INFO] route 10.88.1.0/24 -> A,B
+done 01:39:54
+== fin 01:39:54
+client92 정리: wgdual 0 wgdA/B 0 rule244 0
+client92 netem 복원 일치
+client92 시험 전 스냅샷과 일치
+server93 정리: wgdual 0 wgdA/B 0 rule244 0
+server93 netem 복원 일치
+server93 시험 전 스냅샷과 일치
+== restore 01:39:58
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+client92 rps=0 4/1 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+server93 rps=0 1/4 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue

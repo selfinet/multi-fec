@@ -1,0 +1,2018 @@
+22:42:28 Connecting to host 10.90.0.10, port 5201
+22:42:28 Reverse mode, remote host 10.90.0.10 is sending
+22:42:29 [  5] local 10.88.1.10 port 48830 connected to 10.90.0.10 port 5201
+22:42:29 [  7] local 10.88.1.10 port 48834 connected to 10.90.0.10 port 5201
+22:42:29 [  9] local 10.88.1.10 port 48848 connected to 10.90.0.10 port 5201
+22:42:29 [ 11] local 10.88.1.10 port 48864 connected to 10.90.0.10 port 5201
+22:42:29 [ 13] local 10.88.1.10 port 48868 connected to 10.90.0.10 port 5201
+22:42:29 [ 15] local 10.88.1.10 port 48882 connected to 10.90.0.10 port 5201
+22:42:29 [ 17] local 10.88.1.10 port 48896 connected to 10.90.0.10 port 5201
+22:42:29 [ 19] local 10.88.1.10 port 48902 connected to 10.90.0.10 port 5201
+22:42:29 [ 21] local 10.88.1.10 port 48908 connected to 10.90.0.10 port 5201
+22:42:29 [ 23] local 10.88.1.10 port 48924 connected to 10.90.0.10 port 5201
+22:42:29 [ 25] local 10.88.1.10 port 48940 connected to 10.90.0.10 port 5201
+22:42:30 [ 27] local 10.88.1.10 port 48954 connected to 10.90.0.10 port 5201
+22:42:30 [ 29] local 10.88.1.10 port 48966 connected to 10.90.0.10 port 5201
+22:42:30 [ 31] local 10.88.1.10 port 48976 connected to 10.90.0.10 port 5201
+22:42:30 [ 33] local 10.88.1.10 port 48986 connected to 10.90.0.10 port 5201
+22:42:30 [ 35] local 10.88.1.10 port 48990 connected to 10.90.0.10 port 5201
+22:42:30 [ 37] local 10.88.1.10 port 49004 connected to 10.90.0.10 port 5201
+22:42:30 [ 39] local 10.88.1.10 port 49006 connected to 10.90.0.10 port 5201
+22:42:30 [ 41] local 10.88.1.10 port 49020 connected to 10.90.0.10 port 5201
+22:42:30 [ 43] local 10.88.1.10 port 49030 connected to 10.90.0.10 port 5201
+22:42:30 [ 45] local 10.88.1.10 port 49034 connected to 10.90.0.10 port 5201
+22:42:30 [ 47] local 10.88.1.10 port 49044 connected to 10.90.0.10 port 5201
+22:42:31 [ 49] local 10.88.1.10 port 49052 connected to 10.90.0.10 port 5201
+22:42:31 [ 51] local 10.88.1.10 port 49068 connected to 10.90.0.10 port 5201
+22:42:31 [ 53] local 10.88.1.10 port 49076 connected to 10.90.0.10 port 5201
+22:42:31 [ 55] local 10.88.1.10 port 49092 connected to 10.90.0.10 port 5201
+22:42:31 [ 57] local 10.88.1.10 port 49096 connected to 10.90.0.10 port 5201
+22:42:31 [ 59] local 10.88.1.10 port 49100 connected to 10.90.0.10 port 5201
+22:42:31 [ 61] local 10.88.1.10 port 49114 connected to 10.90.0.10 port 5201
+22:42:31 [ 63] local 10.88.1.10 port 49118 connected to 10.90.0.10 port 5201
+22:42:32 [ ID] Interval           Transfer     Bitrate
+22:42:32 [  5]   0.00-1.00   sec  4.38 MBytes  36.6 Mbits/sec                  
+22:42:32 [  7]   0.00-1.00   sec  2.25 MBytes  18.8 Mbits/sec                  
+22:42:32 [  9]   0.00-1.00   sec  5.38 MBytes  45.0 Mbits/sec                  
+22:42:32 [ 11]   0.00-1.00   sec  8.75 MBytes  73.3 Mbits/sec                  
+22:42:32 [ 13]   0.00-1.00   sec  3.50 MBytes  29.3 Mbits/sec                  
+22:42:32 [ 15]   0.00-1.00   sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:32 [ 17]   0.00-1.00   sec  2.75 MBytes  23.0 Mbits/sec                  
+22:42:32 [ 19]   0.00-1.00   sec  5.38 MBytes  45.0 Mbits/sec                  
+22:42:32 [ 21]   0.00-1.00   sec  3.12 MBytes  26.2 Mbits/sec                  
+22:42:32 [ 23]   0.00-1.00   sec   768 KBytes  6.28 Mbits/sec                  
+22:42:32 [ 25]   0.00-1.00   sec   768 KBytes  6.28 Mbits/sec                  
+22:42:32 [ 27]   0.00-1.00   sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:32 [ 29]   0.00-1.00   sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:32 [ 31]   0.00-1.00   sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:32 [ 33]   0.00-1.00   sec  4.50 MBytes  37.7 Mbits/sec                  
+22:42:32 [ 35]   0.00-1.00   sec  5.25 MBytes  44.0 Mbits/sec                  
+22:42:32 [ 37]   0.00-1.00   sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:32 [ 39]   0.00-1.00   sec  5.25 MBytes  44.0 Mbits/sec                  
+22:42:32 [ 41]   0.00-1.00   sec   768 KBytes  6.28 Mbits/sec                  
+22:42:32 [ 43]   0.00-1.00   sec   896 KBytes  7.33 Mbits/sec                  
+22:42:32 [ 45]   0.00-1.00   sec   896 KBytes  7.33 Mbits/sec                  
+22:42:32 [ 47]   0.00-1.00   sec   768 KBytes  6.28 Mbits/sec                  
+22:42:32 [ 49]   0.00-1.00   sec   768 KBytes  6.28 Mbits/sec                  
+22:42:32 [ 51]   0.00-1.00   sec  5.38 MBytes  45.0 Mbits/sec                  
+22:42:32 [ 53]   0.00-1.00   sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:32 [ 55]   0.00-1.00   sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:32 [ 57]   0.00-1.00   sec  1.00 MBytes  8.37 Mbits/sec                  
+22:42:32 [ 59]   0.00-1.00   sec  4.00 MBytes  33.5 Mbits/sec                  
+22:42:32 [ 61]   0.00-1.00   sec   768 KBytes  6.28 Mbits/sec                  
+22:42:32 [ 63]   0.00-1.00   sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:32 [SUM]   0.00-1.00   sec  78.4 MBytes   656 Mbits/sec                  
+22:42:33 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:33 [  5]   1.00-2.00   sec  14.9 MBytes   124 Mbits/sec                  
+22:42:33 [  7]   1.00-2.00   sec  6.12 MBytes  51.2 Mbits/sec                  
+22:42:33 [  9]   1.00-2.00   sec  6.38 MBytes  53.3 Mbits/sec                  
+22:42:33 [ 11]   1.00-2.00   sec  16.5 MBytes   138 Mbits/sec                  
+22:42:33 [ 13]   1.00-2.00   sec  6.00 MBytes  50.2 Mbits/sec                  
+22:42:33 [ 15]   1.00-2.01   sec  8.62 MBytes  71.9 Mbits/sec                  
+22:42:33 [ 17]   1.00-2.01   sec  4.75 MBytes  39.6 Mbits/sec                  
+22:42:33 [ 19]   1.00-2.01   sec  7.38 MBytes  61.5 Mbits/sec                  
+22:42:33 [ 21]   1.00-2.01   sec  9.75 MBytes  81.3 Mbits/sec                  
+22:42:33 [ 23]   1.00-2.01   sec   896 KBytes  7.30 Mbits/sec                  
+22:42:33 [ 25]   1.00-2.01   sec  1.00 MBytes  8.34 Mbits/sec                  
+22:42:33 [ 27]   1.00-2.01   sec  7.50 MBytes  62.5 Mbits/sec                  
+22:42:33 [ 29]   1.00-2.01   sec  6.25 MBytes  52.1 Mbits/sec                  
+22:42:33 [ 31]   1.00-2.01   sec  7.62 MBytes  63.6 Mbits/sec                  
+22:42:33 [ 33]   1.00-2.01   sec  7.75 MBytes  64.6 Mbits/sec                  
+22:42:33 [ 35]   1.00-2.01   sec  5.88 MBytes  49.0 Mbits/sec                  
+22:42:33 [ 37]   1.00-2.01   sec  7.12 MBytes  59.4 Mbits/sec                  
+22:42:33 [ 39]   1.00-2.01   sec  7.62 MBytes  63.6 Mbits/sec                  
+22:42:33 [ 41]   1.00-2.01   sec  1.25 MBytes  10.4 Mbits/sec                  
+22:42:33 [ 43]   1.00-2.01   sec  1.00 MBytes  8.34 Mbits/sec                  
+22:42:33 [ 45]   1.00-2.01   sec  1.50 MBytes  12.5 Mbits/sec                  
+22:42:33 [ 47]   1.00-2.01   sec  1.25 MBytes  10.4 Mbits/sec                  
+22:42:33 [ 49]   1.00-2.01   sec   896 KBytes  7.30 Mbits/sec                  
+22:42:33 [ 51]   1.00-2.01   sec  7.12 MBytes  59.4 Mbits/sec                  
+22:42:33 [ 53]   1.00-2.01   sec  5.50 MBytes  45.9 Mbits/sec                  
+22:42:33 [ 55]   1.00-2.01   sec  5.38 MBytes  44.8 Mbits/sec                  
+22:42:33 [ 57]   1.00-2.01   sec  1.50 MBytes  12.5 Mbits/sec                  
+22:42:33 [ 59]   1.00-2.01   sec  8.25 MBytes  68.8 Mbits/sec                  
+22:42:33 [ 61]   1.00-2.01   sec  1.25 MBytes  10.4 Mbits/sec                  
+22:42:33 [ 63]   1.00-2.01   sec  5.25 MBytes  43.8 Mbits/sec                  
+22:42:33 [SUM]   1.00-2.00   sec   172 MBytes  1.44 Gbits/sec                  
+22:42:34 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:34 [  5]   2.00-3.00   sec  12.5 MBytes   105 Mbits/sec                  
+22:42:34 [  7]   2.00-3.00   sec  4.00 MBytes  33.7 Mbits/sec                  
+22:42:34 [  9]   2.00-3.00   sec  6.50 MBytes  54.7 Mbits/sec                  
+22:42:34 [ 11]   2.00-3.00   sec  22.5 MBytes   190 Mbits/sec                  
+22:42:34 [ 13]   2.00-3.00   sec  5.25 MBytes  44.2 Mbits/sec                  
+22:42:34 [ 15]   2.01-3.00   sec  5.38 MBytes  45.4 Mbits/sec                  
+22:42:34 [ 17]   2.01-3.00   sec  4.50 MBytes  38.0 Mbits/sec                  
+22:42:34 [ 19]   2.01-3.00   sec  7.25 MBytes  61.2 Mbits/sec                  
+22:42:34 [ 21]   2.01-3.00   sec  7.88 MBytes  66.5 Mbits/sec                  
+22:42:34 [ 23]   2.01-3.00   sec  1.00 MBytes  8.45 Mbits/sec                  
+22:42:34 [ 25]   2.01-3.00   sec   896 KBytes  7.39 Mbits/sec                  
+22:42:34 [ 27]   2.01-3.00   sec  4.88 MBytes  41.2 Mbits/sec                  
+22:42:34 [ 29]   2.01-3.00   sec  3.25 MBytes  27.5 Mbits/sec                  
+22:42:34 [ 31]   2.01-3.00   sec  5.00 MBytes  42.2 Mbits/sec                  
+22:42:34 [ 33]   2.01-3.00   sec  11.5 MBytes  97.2 Mbits/sec                  
+22:42:34 [ 35]   2.01-3.00   sec  5.88 MBytes  49.6 Mbits/sec                  
+22:42:34 [ 37]   2.01-3.00   sec  4.62 MBytes  39.1 Mbits/sec                  
+22:42:34 [ 39]   2.01-3.00   sec  7.00 MBytes  59.1 Mbits/sec                  
+22:42:34 [ 41]   2.01-3.00   sec  1.75 MBytes  14.8 Mbits/sec                  
+22:42:34 [ 43]   2.01-3.00   sec  1.12 MBytes  9.50 Mbits/sec                  
+22:42:34 [ 45]   2.01-3.00   sec  1.75 MBytes  14.8 Mbits/sec                  
+22:42:34 [ 47]   2.01-3.00   sec  1.50 MBytes  12.7 Mbits/sec                  
+22:42:34 [ 49]   2.01-3.00   sec  1.00 MBytes  8.45 Mbits/sec                  
+22:42:34 [ 51]   2.01-3.00   sec  7.38 MBytes  62.3 Mbits/sec                  
+22:42:34 [ 53]   2.01-3.00   sec  4.62 MBytes  39.1 Mbits/sec                  
+22:42:34 [ 55]   2.01-3.00   sec  3.12 MBytes  26.4 Mbits/sec                  
+22:42:34 [ 57]   2.01-3.00   sec  2.25 MBytes  19.0 Mbits/sec                  
+22:42:34 [ 59]   2.01-3.00   sec  11.9 MBytes   100 Mbits/sec                  
+22:42:34 [ 61]   2.01-3.00   sec  1.50 MBytes  12.7 Mbits/sec                  
+22:42:34 [ 63]   2.01-3.00   sec  3.12 MBytes  26.4 Mbits/sec                  
+22:42:34 [SUM]   2.00-3.00   sec   161 MBytes  1.35 Gbits/sec                  
+22:42:35 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:35 [  5]   3.00-4.00   sec  12.4 MBytes   104 Mbits/sec                  
+22:42:35 [  7]   3.00-4.00   sec  4.00 MBytes  33.6 Mbits/sec                  
+22:42:35 [  9]   3.00-4.00   sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:35 [ 11]   3.00-4.00   sec  18.1 MBytes   152 Mbits/sec                  
+22:42:35 [ 13]   3.00-4.00   sec  5.00 MBytes  41.9 Mbits/sec                  
+22:42:35 [ 15]   3.00-4.00   sec  4.88 MBytes  40.9 Mbits/sec                  
+22:42:35 [ 17]   3.00-4.01   sec  4.38 MBytes  36.5 Mbits/sec                  
+22:42:35 [ 19]   3.00-4.01   sec  7.00 MBytes  58.4 Mbits/sec                  
+22:42:35 [ 21]   3.00-4.01   sec  8.62 MBytes  72.0 Mbits/sec                  
+22:42:35 [ 23]   3.00-4.01   sec   896 KBytes  7.30 Mbits/sec                  
+22:42:35 [ 25]   3.00-4.01   sec   896 KBytes  7.30 Mbits/sec                  
+22:42:35 [ 27]   3.00-4.01   sec  4.75 MBytes  39.6 Mbits/sec                  
+22:42:35 [ 29]   3.00-4.01   sec  3.50 MBytes  29.2 Mbits/sec                  
+22:42:35 [ 31]   3.00-4.01   sec  5.00 MBytes  41.7 Mbits/sec                  
+22:42:35 [ 33]   3.00-4.01   sec  13.9 MBytes   116 Mbits/sec                  
+22:42:35 [ 35]   3.00-4.01   sec  5.62 MBytes  46.9 Mbits/sec                  
+22:42:35 [ 37]   3.00-4.01   sec  4.50 MBytes  37.6 Mbits/sec                  
+22:42:35 [ 39]   3.00-4.01   sec  5.00 MBytes  41.7 Mbits/sec                  
+22:42:35 [ 41]   3.00-4.01   sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:35 [ 43]   3.00-4.01   sec  1.12 MBytes  9.39 Mbits/sec                  
+22:42:35 [ 45]   3.00-4.01   sec  2.38 MBytes  19.8 Mbits/sec                  
+22:42:35 [ 47]   3.00-4.01   sec  2.00 MBytes  16.7 Mbits/sec                  
+22:42:35 [ 49]   3.00-4.01   sec   896 KBytes  7.30 Mbits/sec                  
+22:42:35 [ 51]   3.00-4.01   sec  6.25 MBytes  52.2 Mbits/sec                  
+22:42:35 [ 53]   3.00-4.01   sec  4.75 MBytes  39.6 Mbits/sec                  
+22:42:35 [ 55]   3.00-4.01   sec  3.50 MBytes  29.2 Mbits/sec                  
+22:42:35 [ 57]   3.00-4.01   sec  2.12 MBytes  17.7 Mbits/sec                  
+22:42:35 [ 59]   3.00-4.01   sec  13.6 MBytes   114 Mbits/sec                  
+22:42:35 [ 61]   3.00-4.01   sec  1.62 MBytes  13.6 Mbits/sec                  
+22:42:35 [ 63]   3.00-4.01   sec  3.25 MBytes  27.1 Mbits/sec                  
+22:42:35 [SUM]   3.00-4.00   sec   157 MBytes  1.31 Gbits/sec                  
+22:42:36 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:36 [  5]   4.00-5.00   sec  10.9 MBytes  91.2 Mbits/sec                  
+22:42:36 [  7]   4.00-5.00   sec  3.12 MBytes  26.2 Mbits/sec                  
+22:42:36 [  9]   4.00-5.00   sec  5.12 MBytes  43.0 Mbits/sec                  
+22:42:36 [ 11]   4.00-5.00   sec  19.2 MBytes   162 Mbits/sec                  
+22:42:36 [ 13]   4.00-5.00   sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:36 [ 15]   4.00-5.00   sec  5.75 MBytes  48.2 Mbits/sec                  
+22:42:36 [ 17]   4.01-5.00   sec  4.75 MBytes  40.1 Mbits/sec                  
+22:42:36 [ 19]   4.01-5.00   sec  7.50 MBytes  63.3 Mbits/sec                  
+22:42:36 [ 21]   4.01-5.00   sec  7.50 MBytes  63.3 Mbits/sec                  
+22:42:36 [ 23]   4.01-5.00   sec  1.00 MBytes  8.43 Mbits/sec                  
+22:42:36 [ 25]   4.01-5.00   sec  1.00 MBytes  8.43 Mbits/sec                  
+22:42:36 [ 27]   4.01-5.00   sec  4.00 MBytes  33.7 Mbits/sec                  
+22:42:36 [ 29]   4.01-5.00   sec  2.88 MBytes  24.2 Mbits/sec                  
+22:42:36 [ 31]   4.01-5.00   sec  4.00 MBytes  33.7 Mbits/sec                  
+22:42:36 [ 33]   4.01-5.00   sec  13.5 MBytes   114 Mbits/sec                  
+22:42:36 [ 35]   4.01-5.00   sec  5.88 MBytes  49.6 Mbits/sec                  
+22:42:36 [ 37]   4.01-5.00   sec  3.88 MBytes  32.7 Mbits/sec                  
+22:42:36 [ 39]   4.01-5.00   sec  4.25 MBytes  35.8 Mbits/sec                  
+22:42:36 [ 41]   4.01-5.00   sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:36 [ 43]   4.01-5.00   sec  1.12 MBytes  9.49 Mbits/sec                  
+22:42:36 [ 45]   4.01-5.00   sec  3.38 MBytes  28.5 Mbits/sec                  
+22:42:36 [ 47]   4.01-5.00   sec  2.88 MBytes  24.3 Mbits/sec                  
+22:42:36 [ 49]   4.01-5.00   sec  1.12 MBytes  9.49 Mbits/sec                  
+22:42:36 [ 51]   4.01-5.00   sec  6.25 MBytes  52.7 Mbits/sec                  
+22:42:36 [ 53]   4.01-5.00   sec  4.00 MBytes  33.7 Mbits/sec                  
+22:42:36 [ 55]   4.01-5.00   sec  3.75 MBytes  31.6 Mbits/sec                  
+22:42:36 [ 57]   4.01-5.00   sec  2.00 MBytes  16.9 Mbits/sec                  
+22:42:36 [ 59]   4.01-5.00   sec  15.4 MBytes   130 Mbits/sec                  
+22:42:36 [ 61]   4.01-5.00   sec  1.62 MBytes  13.7 Mbits/sec                  
+22:42:36 [ 63]   4.01-5.00   sec  2.88 MBytes  24.3 Mbits/sec                  
+22:42:36 [SUM]   4.00-5.00   sec   155 MBytes  1.30 Gbits/sec                  
+22:42:37 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:37 [  5]   5.00-6.01   sec  9.25 MBytes  77.1 Mbits/sec                  
+22:42:37 [  7]   5.00-6.01   sec  3.00 MBytes  25.0 Mbits/sec                  
+22:42:37 [  9]   5.00-6.01   sec  4.75 MBytes  39.6 Mbits/sec                  
+22:42:37 [ 11]   5.00-6.01   sec  16.2 MBytes   135 Mbits/sec                  
+22:42:37 [ 13]   5.00-6.01   sec  5.50 MBytes  45.8 Mbits/sec                  
+22:42:37 [ 15]   5.00-6.01   sec  5.75 MBytes  47.9 Mbits/sec                  
+22:42:37 [ 17]   5.00-6.01   sec  5.50 MBytes  45.8 Mbits/sec                  
+22:42:37 [ 19]   5.00-6.01   sec  7.25 MBytes  60.4 Mbits/sec                  
+22:42:37 [ 21]   5.00-6.01   sec  6.25 MBytes  52.1 Mbits/sec                  
+22:42:37 [ 23]   5.00-6.01   sec  1.00 MBytes  8.33 Mbits/sec                  
+22:42:37 [ 25]   5.00-6.01   sec  1.25 MBytes  10.4 Mbits/sec                  
+22:42:37 [ 27]   5.00-6.01   sec  3.75 MBytes  31.2 Mbits/sec                  
+22:42:37 [ 29]   5.00-6.01   sec  2.75 MBytes  22.9 Mbits/sec                  
+22:42:37 [ 31]   5.00-6.01   sec  3.88 MBytes  32.3 Mbits/sec                  
+22:42:37 [ 33]   5.00-6.01   sec  13.8 MBytes   115 Mbits/sec                  
+22:42:37 [ 35]   5.00-6.01   sec  6.00 MBytes  50.0 Mbits/sec                  
+22:42:37 [ 37]   5.00-6.01   sec  3.62 MBytes  30.2 Mbits/sec                  
+22:42:37 [ 39]   5.00-6.01   sec  3.62 MBytes  30.2 Mbits/sec                  
+22:42:37 [ 41]   5.00-6.01   sec  1.12 MBytes  9.37 Mbits/sec                  
+22:42:37 [ 43]   5.00-6.01   sec  1.25 MBytes  10.4 Mbits/sec                  
+22:42:37 [ 45]   5.00-6.01   sec  5.00 MBytes  41.6 Mbits/sec                  
+22:42:37 [ 47]   5.00-6.01   sec  4.25 MBytes  35.4 Mbits/sec                  
+22:42:37 [ 49]   5.00-6.01   sec  1.00 MBytes  8.33 Mbits/sec                  
+22:42:37 [ 51]   5.00-6.01   sec  5.12 MBytes  42.7 Mbits/sec                  
+22:42:37 [ 53]   5.00-6.01   sec  3.88 MBytes  32.3 Mbits/sec                  
+22:42:37 [ 55]   5.00-6.01   sec  3.62 MBytes  30.2 Mbits/sec                  
+22:42:37 [ 57]   5.00-6.01   sec  2.25 MBytes  18.7 Mbits/sec                  
+22:42:37 [ 59]   5.00-6.01   sec  12.5 MBytes   104 Mbits/sec                  
+22:42:37 [ 61]   5.00-6.01   sec  2.00 MBytes  16.7 Mbits/sec                  
+22:42:37 [ 63]   5.00-6.01   sec  2.75 MBytes  22.9 Mbits/sec                  
+22:42:37 [SUM]   5.00-6.01   sec   148 MBytes  1.23 Gbits/sec                  
+22:42:38 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:38 [  5]   6.01-7.01   sec  10.2 MBytes  85.7 Mbits/sec                  
+22:42:38 [  7]   6.01-7.01   sec  3.38 MBytes  28.2 Mbits/sec                  
+22:42:38 [  9]   6.01-7.01   sec  6.00 MBytes  50.1 Mbits/sec                  
+22:42:38 [ 11]   6.01-7.01   sec  12.5 MBytes   104 Mbits/sec                  
+22:42:38 [ 13]   6.01-7.01   sec  6.38 MBytes  53.3 Mbits/sec                  
+22:42:38 [ 15]   6.01-7.01   sec  5.75 MBytes  48.1 Mbits/sec                  
+22:42:38 [ 17]   6.01-7.01   sec  4.50 MBytes  37.6 Mbits/sec                  
+22:42:38 [ 19]   6.01-7.01   sec  6.62 MBytes  55.4 Mbits/sec                  
+22:42:38 [ 21]   6.01-7.01   sec  7.12 MBytes  59.5 Mbits/sec                  
+22:42:38 [ 23]   6.01-7.01   sec   768 KBytes  6.27 Mbits/sec                  
+22:42:38 [ 25]   6.01-7.01   sec  1.50 MBytes  12.5 Mbits/sec                  
+22:42:38 [ 27]   6.01-7.01   sec  3.88 MBytes  32.4 Mbits/sec                  
+22:42:38 [ 29]   6.01-7.01   sec  2.75 MBytes  23.0 Mbits/sec                  
+22:42:38 [ 31]   6.01-7.01   sec  4.00 MBytes  33.4 Mbits/sec                  
+22:42:38 [ 33]   6.01-7.01   sec  16.2 MBytes   136 Mbits/sec                  
+22:42:38 [ 35]   6.01-7.01   sec  6.00 MBytes  50.1 Mbits/sec                  
+22:42:38 [ 37]   6.01-7.01   sec  3.88 MBytes  32.4 Mbits/sec                  
+22:42:38 [ 39]   6.01-7.01   sec  3.75 MBytes  31.3 Mbits/sec                  
+22:42:38 [ 41]   6.01-7.01   sec  1.00 MBytes  8.36 Mbits/sec                  
+22:42:38 [ 43]   6.01-7.01   sec  1.00 MBytes  8.36 Mbits/sec                  
+22:42:38 [ 45]   6.01-7.01   sec  5.50 MBytes  46.0 Mbits/sec                  
+22:42:38 [ 47]   6.01-7.01   sec  4.12 MBytes  34.5 Mbits/sec                  
+22:42:38 [ 49]   6.01-7.01   sec   896 KBytes  7.31 Mbits/sec                  
+22:42:38 [ 51]   6.01-7.01   sec  4.00 MBytes  33.4 Mbits/sec                  
+22:42:38 [ 53]   6.01-7.01   sec  3.88 MBytes  32.4 Mbits/sec                  
+22:42:38 [ 55]   6.01-7.01   sec  3.62 MBytes  30.3 Mbits/sec                  
+22:42:38 [ 57]   6.01-7.01   sec  1.62 MBytes  13.6 Mbits/sec                  
+22:42:38 [ 59]   6.01-7.01   sec  12.2 MBytes   102 Mbits/sec                  
+22:42:38 [ 61]   6.01-7.01   sec  2.00 MBytes  16.7 Mbits/sec                  
+22:42:38 [ 63]   6.01-7.01   sec  2.75 MBytes  23.0 Mbits/sec                  
+22:42:38 [SUM]   6.01-7.01   sec   148 MBytes  1.24 Gbits/sec                  
+22:42:39 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:39 [  5]   7.01-8.00   sec  11.1 MBytes  94.2 Mbits/sec                  
+22:42:39 [  7]   7.01-8.00   sec  3.62 MBytes  30.7 Mbits/sec                  
+22:42:39 [  9]   7.01-8.00   sec  6.62 MBytes  56.1 Mbits/sec                  
+22:42:39 [ 11]   7.01-8.00   sec  12.9 MBytes   109 Mbits/sec                  
+22:42:39 [ 13]   7.01-8.00   sec  6.12 MBytes  51.9 Mbits/sec                  
+22:42:39 [ 15]   7.01-8.00   sec  5.88 MBytes  49.7 Mbits/sec                  
+22:42:39 [ 17]   7.01-8.00   sec  4.00 MBytes  33.9 Mbits/sec                  
+22:42:39 [ 19]   7.01-8.00   sec  6.62 MBytes  56.1 Mbits/sec                  
+22:42:39 [ 21]   7.01-8.00   sec  7.50 MBytes  63.5 Mbits/sec                  
+22:42:39 [ 23]   7.01-8.00   sec   768 KBytes  6.35 Mbits/sec                  
+22:42:39 [ 25]   7.01-8.00   sec  1.75 MBytes  14.8 Mbits/sec                  
+22:42:39 [ 27]   7.01-8.00   sec  4.00 MBytes  33.9 Mbits/sec                  
+22:42:39 [ 29]   7.01-8.00   sec  3.12 MBytes  26.5 Mbits/sec                  
+22:42:39 [ 31]   7.01-8.00   sec  4.38 MBytes  37.0 Mbits/sec                  
+22:42:39 [ 33]   7.01-8.00   sec  18.6 MBytes   158 Mbits/sec                  
+22:42:39 [ 35]   7.01-8.00   sec  5.62 MBytes  47.6 Mbits/sec                  
+22:42:39 [ 37]   7.01-8.00   sec  3.88 MBytes  32.8 Mbits/sec                  
+22:42:39 [ 39]   7.01-8.00   sec  3.75 MBytes  31.7 Mbits/sec                  
+22:42:39 [ 41]   7.01-8.00   sec  1.00 MBytes  8.47 Mbits/sec                  
+22:42:39 [ 43]   7.01-8.00   sec  1.00 MBytes  8.47 Mbits/sec                  
+22:42:39 [ 45]   7.01-8.00   sec  4.88 MBytes  41.3 Mbits/sec                  
+22:42:39 [ 47]   7.01-8.00   sec  3.88 MBytes  32.8 Mbits/sec                  
+22:42:39 [ 49]   7.01-8.00   sec   896 KBytes  7.41 Mbits/sec                  
+22:42:39 [ 51]   7.01-8.00   sec  3.75 MBytes  31.8 Mbits/sec                  
+22:42:39 [ 53]   7.01-8.00   sec  4.12 MBytes  34.9 Mbits/sec                  
+22:42:39 [ 55]   7.01-8.00   sec  3.50 MBytes  29.6 Mbits/sec                  
+22:42:39 [ 57]   7.01-8.00   sec  1.38 MBytes  11.6 Mbits/sec                  
+22:42:39 [ 59]   7.01-8.00   sec  12.9 MBytes   109 Mbits/sec                  
+22:42:39 [ 61]   7.01-8.00   sec  2.25 MBytes  19.1 Mbits/sec                  
+22:42:39 [ 63]   7.01-8.00   sec  3.00 MBytes  25.4 Mbits/sec                  
+22:42:39 [SUM]   7.01-8.00   sec   153 MBytes  1.29 Gbits/sec                  
+22:42:40 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:40 [  5]   8.00-9.03   sec  11.8 MBytes  96.1 Mbits/sec                  
+22:42:40 [  7]   8.00-9.03   sec  3.75 MBytes  30.7 Mbits/sec                  
+22:42:40 [  9]   8.00-9.03   sec  6.00 MBytes  49.0 Mbits/sec                  
+22:42:40 [ 11]   8.00-9.03   sec  13.5 MBytes   110 Mbits/sec                  
+22:42:40 [ 13]   8.00-9.03   sec  5.88 MBytes  48.0 Mbits/sec                  
+22:42:40 [ 15]   8.00-9.03   sec  6.00 MBytes  49.0 Mbits/sec                  
+22:42:40 [ 17]   8.00-9.03   sec  3.50 MBytes  28.6 Mbits/sec                  
+22:42:40 [ 19]   8.00-9.03   sec  6.25 MBytes  51.1 Mbits/sec                  
+22:42:40 [ 21]   8.00-9.03   sec  7.75 MBytes  63.4 Mbits/sec                  
+22:42:40 [ 23]   8.00-9.03   sec  1.00 MBytes  8.17 Mbits/sec                  
+22:42:40 [ 25]   8.00-9.03   sec  2.00 MBytes  16.3 Mbits/sec                  
+22:42:40 [ 27]   8.00-9.03   sec  4.38 MBytes  35.8 Mbits/sec                  
+22:42:40 [ 29]   8.00-9.03   sec  3.38 MBytes  27.6 Mbits/sec                  
+22:42:40 [ 31]   8.00-9.03   sec  4.62 MBytes  37.8 Mbits/sec                  
+22:42:40 [ 33]   8.00-9.03   sec  19.9 MBytes   162 Mbits/sec                  
+22:42:40 [ 35]   8.00-9.03   sec  6.00 MBytes  49.0 Mbits/sec                  
+22:42:40 [ 37]   8.00-9.03   sec  4.25 MBytes  34.7 Mbits/sec                  
+22:42:40 [ 39]   8.00-9.03   sec  3.88 MBytes  31.7 Mbits/sec                  
+22:42:40 [ 41]   8.00-9.03   sec  1.00 MBytes  8.17 Mbits/sec                  
+22:42:40 [ 43]   8.00-9.03   sec   896 KBytes  7.15 Mbits/sec                  
+22:42:40 [ 45]   8.00-9.03   sec  4.00 MBytes  32.7 Mbits/sec                  
+22:42:40 [ 47]   8.00-9.03   sec  4.25 MBytes  34.7 Mbits/sec                  
+22:42:40 [ 49]   8.00-9.03   sec  1.00 MBytes  8.17 Mbits/sec                  
+22:42:40 [ 51]   8.00-9.03   sec  3.25 MBytes  26.6 Mbits/sec                  
+22:42:40 [ 53]   8.00-9.03   sec  4.62 MBytes  37.8 Mbits/sec                  
+22:42:40 [ 55]   8.00-9.03   sec  3.75 MBytes  30.6 Mbits/sec                  
+22:42:40 [ 57]   8.00-9.03   sec  1.50 MBytes  12.3 Mbits/sec                  
+22:42:40 [ 59]   8.00-9.03   sec  13.9 MBytes   113 Mbits/sec                  
+22:42:40 [ 61]   8.00-9.03   sec  2.00 MBytes  16.3 Mbits/sec                  
+22:42:40 [ 63]   8.00-9.03   sec  3.00 MBytes  24.5 Mbits/sec                  
+22:42:40 [SUM]   8.00-9.03   sec   157 MBytes  1.28 Gbits/sec                  
+22:42:41 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:41 [  5]   9.03-10.00  sec  10.8 MBytes  92.7 Mbits/sec                  
+22:42:41 [  7]   9.03-10.00  sec  3.50 MBytes  30.2 Mbits/sec                  
+22:42:41 [  9]   9.03-10.00  sec  4.00 MBytes  34.5 Mbits/sec                  
+22:42:41 [ 11]   9.03-10.00  sec  11.0 MBytes  94.8 Mbits/sec                  
+22:42:41 [ 13]   9.03-10.00  sec  4.12 MBytes  35.6 Mbits/sec                  
+22:42:41 [ 15]   9.03-10.00  sec  5.88 MBytes  50.6 Mbits/sec                  
+22:42:41 [ 17]   9.03-10.00  sec  2.62 MBytes  22.6 Mbits/sec                  
+22:42:41 [ 19]   9.03-10.00  sec  6.00 MBytes  51.7 Mbits/sec                  
+22:42:41 [ 21]   9.03-10.00  sec  7.38 MBytes  63.6 Mbits/sec                  
+22:42:41 [ 23]   9.03-10.00  sec  1.00 MBytes  8.62 Mbits/sec                  
+22:42:41 [ 25]   9.03-10.00  sec  1.50 MBytes  12.9 Mbits/sec                  
+22:42:41 [ 27]   9.03-10.00  sec  4.12 MBytes  35.6 Mbits/sec                  
+22:42:41 [ 29]   9.03-10.00  sec  3.12 MBytes  26.9 Mbits/sec                  
+22:42:41 [ 31]   9.03-10.00  sec  4.38 MBytes  37.7 Mbits/sec                  
+22:42:41 [ 33]   9.03-10.00  sec  16.2 MBytes   140 Mbits/sec                  
+22:42:41 [ 35]   9.03-10.00  sec  5.00 MBytes  43.1 Mbits/sec                  
+22:42:41 [ 37]   9.03-10.00  sec  4.00 MBytes  34.5 Mbits/sec                  
+22:42:41 [ 39]   9.03-10.00  sec  3.25 MBytes  28.0 Mbits/sec                  
+22:42:41 [ 41]   9.03-10.00  sec   640 KBytes  5.39 Mbits/sec                  
+22:42:41 [ 43]   9.03-10.00  sec   640 KBytes  5.39 Mbits/sec                  
+22:42:41 [ 45]   9.03-10.00  sec  3.00 MBytes  25.9 Mbits/sec                  
+22:42:41 [ 47]   9.03-10.00  sec  3.12 MBytes  27.0 Mbits/sec                  
+22:42:41 [ 49]   9.03-10.00  sec  1.00 MBytes  8.63 Mbits/sec                  
+22:42:41 [ 51]   9.03-10.00  sec  2.50 MBytes  21.6 Mbits/sec                  
+22:42:41 [ 53]   9.03-10.00  sec  4.25 MBytes  36.7 Mbits/sec                  
+22:42:41 [ 55]   9.03-10.00  sec  3.50 MBytes  30.2 Mbits/sec                  
+22:42:41 [ 57]   9.03-10.00  sec  1.25 MBytes  10.8 Mbits/sec                  
+22:42:41 [ 59]   9.03-10.00  sec  11.4 MBytes  98.1 Mbits/sec                  
+22:42:41 [ 61]   9.03-10.00  sec  1.38 MBytes  11.9 Mbits/sec                  
+22:42:41 [ 63]   9.03-10.00  sec  3.00 MBytes  25.9 Mbits/sec                  
+22:42:41 [SUM]   9.03-10.00  sec   134 MBytes  1.15 Gbits/sec                  
+22:42:42 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:42 [  5]  10.00-11.02  sec  11.8 MBytes  97.1 Mbits/sec                  
+22:42:42 [  7]  10.00-11.02  sec  3.62 MBytes  30.0 Mbits/sec                  
+22:42:42 [  9]  10.00-11.02  sec  4.25 MBytes  35.1 Mbits/sec                  
+22:42:42 [ 11]  10.00-11.02  sec  11.1 MBytes  91.9 Mbits/sec                  
+22:42:42 [ 13]  10.00-11.02  sec  4.38 MBytes  36.2 Mbits/sec                  
+22:42:42 [ 15]  10.00-11.02  sec  6.25 MBytes  51.7 Mbits/sec                  
+22:42:42 [ 17]  10.00-11.02  sec  2.75 MBytes  22.7 Mbits/sec                  
+22:42:42 [ 19]  10.00-11.02  sec  6.00 MBytes  49.6 Mbits/sec                  
+22:42:42 [ 21]  10.00-11.02  sec  8.25 MBytes  68.2 Mbits/sec                  
+22:42:42 [ 23]  10.00-11.02  sec  1.12 MBytes  9.30 Mbits/sec                  
+22:42:42 [ 25]  10.00-11.02  sec  1.62 MBytes  13.4 Mbits/sec                  
+22:42:42 [ 27]  10.00-11.02  sec  4.38 MBytes  36.2 Mbits/sec                  
+22:42:42 [ 29]  10.00-11.02  sec  3.25 MBytes  26.9 Mbits/sec                  
+22:42:42 [ 31]  10.00-11.02  sec  4.50 MBytes  37.2 Mbits/sec                  
+22:42:42 [ 33]  10.00-11.02  sec  15.1 MBytes   125 Mbits/sec                  
+22:42:42 [ 35]  10.00-11.02  sec  4.62 MBytes  38.2 Mbits/sec                  
+22:42:42 [ 37]  10.00-11.02  sec  4.25 MBytes  35.1 Mbits/sec                  
+22:42:42 [ 39]  10.00-11.02  sec  3.00 MBytes  24.8 Mbits/sec                  
+22:42:42 [ 41]  10.00-11.02  sec   640 KBytes  5.17 Mbits/sec                  
+22:42:42 [ 43]  10.00-11.02  sec   640 KBytes  5.17 Mbits/sec                  
+22:42:42 [ 45]  10.00-11.02  sec  3.25 MBytes  26.9 Mbits/sec                  
+22:42:42 [ 47]  10.00-11.02  sec  3.50 MBytes  28.9 Mbits/sec                  
+22:42:42 [ 49]  10.00-11.02  sec  1.00 MBytes  8.26 Mbits/sec                  
+22:42:42 [ 51]  10.00-11.02  sec  2.62 MBytes  21.7 Mbits/sec                  
+22:42:42 [ 53]  10.00-11.02  sec  4.38 MBytes  36.2 Mbits/sec                  
+22:42:42 [ 55]  10.00-11.02  sec  4.00 MBytes  33.1 Mbits/sec                  
+22:42:42 [ 57]  10.00-11.02  sec  1.38 MBytes  11.4 Mbits/sec                  
+22:42:42 [ 59]  10.00-11.02  sec  12.2 MBytes   101 Mbits/sec                  
+22:42:42 [ 61]  10.00-11.02  sec  1.50 MBytes  12.4 Mbits/sec                  
+22:42:42 [ 63]  10.00-11.02  sec  3.25 MBytes  26.9 Mbits/sec                  
+22:42:42 [SUM]  10.00-11.02  sec   139 MBytes  1.15 Gbits/sec                  
+22:42:43 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:43 [  5]  11.02-12.01  sec  10.9 MBytes  91.4 Mbits/sec                  
+22:42:43 [  7]  11.02-12.01  sec  3.88 MBytes  32.6 Mbits/sec                  
+22:42:43 [  9]  11.02-12.01  sec  3.38 MBytes  28.4 Mbits/sec                  
+22:42:43 [ 11]  11.02-12.01  sec  8.75 MBytes  73.5 Mbits/sec                  
+22:42:43 [ 13]  11.02-12.01  sec  4.50 MBytes  37.8 Mbits/sec                  
+22:42:43 [ 15]  11.02-12.01  sec  6.00 MBytes  50.4 Mbits/sec                  
+22:42:43 [ 17]  11.02-12.01  sec  2.62 MBytes  22.1 Mbits/sec                  
+22:42:43 [ 19]  11.02-12.01  sec  4.88 MBytes  41.0 Mbits/sec                  
+22:42:43 [ 21]  11.02-12.01  sec  8.00 MBytes  67.2 Mbits/sec                  
+22:42:43 [ 23]  11.02-12.01  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:43 [ 25]  11.02-12.01  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:43 [ 27]  11.02-12.01  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:42:43 [ 29]  11.02-12.01  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:42:43 [ 31]  11.02-12.01  sec  4.50 MBytes  37.8 Mbits/sec                  
+22:42:43 [ 33]  11.02-12.01  sec  12.1 MBytes   102 Mbits/sec                  
+22:42:43 [ 35]  11.02-12.01  sec  4.12 MBytes  34.7 Mbits/sec                  
+22:42:43 [ 37]  11.02-12.01  sec  3.88 MBytes  32.6 Mbits/sec                  
+22:42:43 [ 39]  11.02-12.01  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:43 [ 41]  11.02-12.01  sec   896 KBytes  7.35 Mbits/sec                  
+22:42:43 [ 43]  11.02-12.01  sec   768 KBytes  6.30 Mbits/sec                  
+22:42:43 [ 45]  11.02-12.01  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:42:43 [ 47]  11.02-12.01  sec  3.62 MBytes  30.5 Mbits/sec                  
+22:42:43 [ 49]  11.02-12.01  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:43 [ 51]  11.02-12.01  sec  2.62 MBytes  22.1 Mbits/sec                  
+22:42:43 [ 53]  11.02-12.01  sec  4.38 MBytes  36.8 Mbits/sec                  
+22:42:43 [ 55]  11.02-12.01  sec  3.88 MBytes  32.6 Mbits/sec                  
+22:42:43 [ 57]  11.02-12.01  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:43 [ 59]  11.02-12.01  sec  12.6 MBytes   106 Mbits/sec                  
+22:42:43 [ 61]  11.02-12.01  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:43 [ 63]  11.02-12.01  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:42:43 [SUM]  11.02-12.01  sec   130 MBytes  1.09 Gbits/sec                  
+22:42:44 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:44 [  5]  12.01-13.00  sec  11.8 MBytes  99.8 Mbits/sec                  
+22:42:44 [  7]  12.01-13.00  sec  3.50 MBytes  29.6 Mbits/sec                  
+22:42:44 [  9]  12.01-13.00  sec  3.62 MBytes  30.7 Mbits/sec                  
+22:42:44 [ 11]  12.01-13.00  sec  9.25 MBytes  78.3 Mbits/sec                  
+22:42:44 [ 13]  12.01-13.00  sec  4.50 MBytes  38.1 Mbits/sec                  
+22:42:44 [ 15]  12.01-13.00  sec  6.00 MBytes  50.8 Mbits/sec                  
+22:42:44 [ 17]  12.01-13.00  sec  3.12 MBytes  26.5 Mbits/sec                  
+22:42:44 [ 19]  12.01-13.00  sec  5.38 MBytes  45.5 Mbits/sec                  
+22:42:44 [ 21]  12.01-13.00  sec  8.00 MBytes  67.8 Mbits/sec                  
+22:42:44 [ 23]  12.01-13.00  sec  1.88 MBytes  15.9 Mbits/sec                  
+22:42:44 [ 25]  12.01-13.01  sec  1.88 MBytes  15.9 Mbits/sec                  
+22:42:44 [ 27]  12.01-13.01  sec  4.25 MBytes  36.0 Mbits/sec                  
+22:42:44 [ 29]  12.01-13.01  sec  2.62 MBytes  22.2 Mbits/sec                  
+22:42:44 [ 31]  12.01-13.01  sec  4.50 MBytes  38.1 Mbits/sec                  
+22:42:44 [ 33]  12.01-13.01  sec  14.1 MBytes   120 Mbits/sec                  
+22:42:44 [ 35]  12.01-13.01  sec  4.25 MBytes  36.0 Mbits/sec                  
+22:42:44 [ 37]  12.01-13.01  sec  3.50 MBytes  29.6 Mbits/sec                  
+22:42:44 [ 39]  12.01-13.01  sec  2.88 MBytes  24.3 Mbits/sec                  
+22:42:44 [ 41]  12.01-13.01  sec   768 KBytes  6.35 Mbits/sec                  
+22:42:44 [ 43]  12.01-13.01  sec   768 KBytes  6.35 Mbits/sec                  
+22:42:44 [ 45]  12.01-13.01  sec  3.62 MBytes  30.7 Mbits/sec                  
+22:42:44 [ 47]  12.01-13.01  sec  3.88 MBytes  32.8 Mbits/sec                  
+22:42:44 [ 49]  12.01-13.01  sec  1.25 MBytes  10.6 Mbits/sec                  
+22:42:44 [ 51]  12.01-13.01  sec  2.75 MBytes  23.3 Mbits/sec                  
+22:42:44 [ 53]  12.01-13.01  sec  4.38 MBytes  37.0 Mbits/sec                  
+22:42:44 [ 55]  12.01-13.01  sec  3.12 MBytes  26.4 Mbits/sec                  
+22:42:44 [ 57]  12.01-13.01  sec  1.75 MBytes  14.8 Mbits/sec                  
+22:42:44 [ 59]  12.01-13.01  sec  12.9 MBytes   109 Mbits/sec                  
+22:42:44 [ 61]  12.01-13.01  sec  1.50 MBytes  12.7 Mbits/sec                  
+22:42:44 [ 63]  12.01-13.01  sec  3.12 MBytes  26.4 Mbits/sec                  
+22:42:44 [SUM]  12.01-13.00  sec   135 MBytes  1.14 Gbits/sec                  
+22:42:45 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:45 [  5]  13.00-14.00  sec  12.0 MBytes   101 Mbits/sec                  
+22:42:45 [  7]  13.00-14.00  sec  4.12 MBytes  34.7 Mbits/sec                  
+22:42:45 [  9]  13.00-14.00  sec  4.00 MBytes  33.7 Mbits/sec                  
+22:42:45 [ 11]  13.00-14.00  sec  8.00 MBytes  67.3 Mbits/sec                  
+22:42:45 [ 13]  13.00-14.00  sec  4.88 MBytes  41.0 Mbits/sec                  
+22:42:45 [ 15]  13.00-14.00  sec  6.38 MBytes  53.7 Mbits/sec                  
+22:42:45 [ 17]  13.00-14.00  sec  2.38 MBytes  20.0 Mbits/sec                  
+22:42:45 [ 19]  13.00-14.00  sec  4.50 MBytes  37.9 Mbits/sec                  
+22:42:45 [ 21]  13.00-14.00  sec  8.25 MBytes  69.4 Mbits/sec                  
+22:42:45 [ 23]  13.00-14.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:45 [ 25]  13.01-14.00  sec  1.38 MBytes  11.6 Mbits/sec                  
+22:42:45 [ 27]  13.01-14.00  sec  4.62 MBytes  38.9 Mbits/sec                  
+22:42:45 [ 29]  13.01-14.00  sec  2.62 MBytes  22.1 Mbits/sec                  
+22:42:45 [ 31]  13.01-14.00  sec  4.62 MBytes  38.9 Mbits/sec                  
+22:42:45 [ 33]  13.01-14.00  sec  10.6 MBytes  89.5 Mbits/sec                  
+22:42:45 [ 35]  13.01-14.00  sec  3.62 MBytes  30.5 Mbits/sec                  
+22:42:45 [ 37]  13.01-14.00  sec  3.38 MBytes  28.4 Mbits/sec                  
+22:42:45 [ 39]  13.01-14.00  sec  3.12 MBytes  26.3 Mbits/sec                  
+22:42:45 [ 41]  13.01-14.00  sec  1.00 MBytes  8.43 Mbits/sec                  
+22:42:45 [ 43]  13.01-14.00  sec  1.00 MBytes  8.43 Mbits/sec                  
+22:42:45 [ 45]  13.01-14.00  sec  2.75 MBytes  23.2 Mbits/sec                  
+22:42:45 [ 47]  13.01-14.00  sec  3.88 MBytes  32.6 Mbits/sec                  
+22:42:45 [ 49]  13.01-14.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:45 [ 51]  13.01-14.00  sec  2.25 MBytes  19.0 Mbits/sec                  
+22:42:45 [ 53]  13.01-14.00  sec  4.50 MBytes  37.9 Mbits/sec                  
+22:42:45 [ 55]  13.01-14.00  sec  3.38 MBytes  28.5 Mbits/sec                  
+22:42:45 [ 57]  13.01-14.00  sec  1.62 MBytes  13.7 Mbits/sec                  
+22:42:45 [ 59]  13.01-14.00  sec  10.2 MBytes  86.4 Mbits/sec                  
+22:42:45 [ 61]  13.01-14.00  sec  1.38 MBytes  11.6 Mbits/sec                  
+22:42:45 [ 63]  13.01-14.00  sec  3.38 MBytes  28.5 Mbits/sec                  
+22:42:45 [SUM]  13.00-14.00  sec   128 MBytes  1.07 Gbits/sec                  
+22:42:46 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:46 [  5]  14.00-15.00  sec  11.9 MBytes  99.6 Mbits/sec                  
+22:42:46 [  7]  14.00-15.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:42:46 [  9]  14.00-15.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:42:46 [ 11]  14.00-15.00  sec  7.00 MBytes  58.7 Mbits/sec                  
+22:42:46 [ 13]  14.00-15.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:42:46 [ 15]  14.00-15.00  sec  6.62 MBytes  55.6 Mbits/sec                  
+22:42:46 [ 17]  14.00-15.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:46 [ 19]  14.00-15.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:42:46 [ 21]  14.00-15.00  sec  8.38 MBytes  70.3 Mbits/sec                  
+22:42:46 [ 23]  14.00-15.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:42:46 [ 25]  14.00-15.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:42:46 [ 27]  14.00-15.00  sec  4.50 MBytes  37.8 Mbits/sec                  
+22:42:46 [ 29]  14.00-15.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:42:46 [ 31]  14.00-15.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:42:46 [ 33]  14.00-15.00  sec  9.88 MBytes  82.8 Mbits/sec                  
+22:42:46 [ 35]  14.00-15.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:42:46 [ 37]  14.00-15.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:46 [ 39]  14.00-15.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:46 [ 41]  14.00-15.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:42:46 [ 43]  14.00-15.00  sec   768 KBytes  6.29 Mbits/sec                  
+22:42:46 [ 45]  14.00-15.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:46 [ 47]  14.00-15.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:42:46 [ 49]  14.00-15.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:46 [ 51]  14.00-15.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:46 [ 53]  14.00-15.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:42:46 [ 55]  14.00-15.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:46 [ 57]  14.00-15.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:46 [ 59]  14.00-15.00  sec  9.88 MBytes  82.8 Mbits/sec                  
+22:42:46 [ 61]  14.00-15.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:46 [ 63]  14.00-15.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:42:46 [SUM]  14.00-15.00  sec   128 MBytes  1.07 Gbits/sec                  
+22:42:47 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:47 [  5]  15.00-16.00  sec  9.75 MBytes  81.9 Mbits/sec                  
+22:42:47 [  7]  15.00-16.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:42:47 [  9]  15.00-16.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:42:47 [ 11]  15.00-16.00  sec  6.75 MBytes  56.7 Mbits/sec                  
+22:42:47 [ 13]  15.00-16.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:42:47 [ 15]  15.00-16.00  sec  5.75 MBytes  48.3 Mbits/sec                  
+22:42:47 [ 17]  15.00-16.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:47 [ 19]  15.00-16.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:47 [ 21]  15.00-16.00  sec  6.62 MBytes  55.6 Mbits/sec                  
+22:42:47 [ 23]  15.00-16.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:42:47 [ 25]  15.00-16.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:47 [ 27]  15.00-16.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:47 [ 29]  15.00-16.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:47 [ 31]  15.00-16.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:42:47 [ 33]  15.00-16.00  sec  9.25 MBytes  77.7 Mbits/sec                  
+22:42:47 [ 35]  15.00-16.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:42:47 [ 37]  15.00-16.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:42:47 [ 39]  15.00-16.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:47 [ 41]  15.00-16.00  sec   896 KBytes  7.35 Mbits/sec                  
+22:42:47 [ 43]  15.00-16.00  sec   768 KBytes  6.30 Mbits/sec                  
+22:42:47 [ 45]  15.00-16.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:47 [ 47]  15.00-16.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:42:47 [ 49]  15.00-16.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:47 [ 51]  15.00-16.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:47 [ 53]  15.00-16.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:42:47 [ 55]  15.00-16.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:47 [ 57]  15.00-16.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:47 [ 59]  15.00-16.00  sec  11.5 MBytes  96.6 Mbits/sec                  
+22:42:47 [ 61]  15.00-16.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:47 [ 63]  15.00-16.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:42:47 [SUM]  15.00-16.00  sec   115 MBytes   968 Mbits/sec                  
+22:42:48 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:48 [  5]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [  7]  16.00-17.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:48 [  9]  16.00-17.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:42:48 [ 11]  16.00-17.00  sec  7.00 MBytes  58.7 Mbits/sec                  
+22:42:48 [ 13]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 15]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 17]  16.00-17.00  sec   384 KBytes  3.15 Mbits/sec                  
+22:42:48 [ 19]  16.00-17.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:42:48 [ 21]  16.00-17.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:48 [ 23]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 25]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 27]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 29]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 31]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 33]  16.00-17.00  sec  9.88 MBytes  82.8 Mbits/sec                  
+22:42:48 [ 35]  16.00-17.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:42:48 [ 37]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 39]  16.00-17.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:42:48 [ 41]  16.00-17.00  sec   128 KBytes  1.05 Mbits/sec                  
+22:42:48 [ 43]  16.00-17.00  sec   128 KBytes  1.05 Mbits/sec                  
+22:42:48 [ 45]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 47]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 49]  16.00-17.00  sec   256 KBytes  2.10 Mbits/sec                  
+22:42:48 [ 51]  16.00-17.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:48 [ 53]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 55]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [ 57]  16.00-17.00  sec   128 KBytes  1.05 Mbits/sec                  
+22:42:48 [ 59]  16.00-17.00  sec  13.0 MBytes   109 Mbits/sec                  
+22:42:48 [ 61]  16.00-17.00  sec   256 KBytes  2.10 Mbits/sec                  
+22:42:48 [ 63]  16.00-17.00  sec  0.00 Bytes  0.00 bits/sec                  
+22:42:48 [SUM]  16.00-17.00  sec  52.5 MBytes   440 Mbits/sec                  
+22:42:49 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:49 [  5]  17.00-18.00  sec   384 KBytes  3.15 Mbits/sec                  
+22:42:49 [  7]  17.00-18.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:42:49 [  9]  17.00-18.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:49 [ 11]  17.00-18.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:42:49 [ 13]  17.00-18.00  sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:49 [ 15]  17.00-18.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:42:49 [ 17]  17.00-18.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:42:49 [ 19]  17.00-18.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:49 [ 21]  17.00-18.00  sec  7.12 MBytes  59.8 Mbits/sec                  
+22:42:49 [ 23]  17.00-18.00  sec  5.25 MBytes  44.0 Mbits/sec                  
+22:42:49 [ 25]  17.00-18.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:49 [ 27]  17.00-18.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:42:49 [ 29]  17.00-18.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:49 [ 31]  17.00-18.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:42:49 [ 33]  17.00-18.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:42:49 [ 35]  17.00-18.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:49 [ 37]  17.00-18.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:49 [ 39]  17.00-18.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:49 [ 41]  17.00-18.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:49 [ 43]  17.00-18.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:42:49 [ 45]  17.00-18.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:42:49 [ 47]  17.00-18.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:42:49 [ 49]  17.00-18.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:49 [ 51]  17.00-18.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:49 [ 53]  17.00-18.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:49 [ 55]  17.00-18.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:49 [ 57]  17.00-18.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:49 [ 59]  17.00-18.00  sec  7.38 MBytes  61.9 Mbits/sec                  
+22:42:49 [ 61]  17.00-18.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:49 [ 63]  17.00-18.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:49 [SUM]  17.00-18.00  sec   100 MBytes   839 Mbits/sec                  
+22:42:50 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:50 [  5]  18.00-19.00  sec   768 KBytes  6.29 Mbits/sec                  
+22:42:50 [  7]  18.00-19.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:42:50 [  9]  18.00-19.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:50 [ 11]  18.00-19.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:42:50 [ 13]  18.00-19.00  sec  6.25 MBytes  52.4 Mbits/sec                  
+22:42:50 [ 15]  18.00-19.00  sec  5.25 MBytes  44.0 Mbits/sec                  
+22:42:50 [ 17]  18.00-19.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:42:50 [ 19]  18.00-19.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:50 [ 21]  18.00-19.00  sec  8.00 MBytes  67.1 Mbits/sec                  
+22:42:50 [ 23]  18.00-19.00  sec  6.25 MBytes  52.4 Mbits/sec                  
+22:42:50 [ 25]  18.00-19.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:50 [ 27]  18.00-19.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:42:50 [ 29]  18.00-19.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:50 [ 31]  18.00-19.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:42:50 [ 33]  18.00-19.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:42:50 [ 35]  18.00-19.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:50 [ 37]  18.00-19.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:50 [ 39]  18.00-19.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:50 [ 41]  18.00-19.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:50 [ 43]  18.00-19.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:42:50 [ 45]  18.00-19.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:42:50 [ 47]  18.00-19.00  sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:50 [ 49]  18.00-19.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:50 [ 51]  18.00-19.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:42:50 [ 53]  18.00-19.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:42:50 [ 55]  18.00-19.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:50 [ 57]  18.00-19.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:50 [ 59]  18.00-19.00  sec  5.75 MBytes  48.2 Mbits/sec                  
+22:42:50 [ 61]  18.00-19.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:50 [ 63]  18.00-19.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:50 [SUM]  18.00-19.00  sec   101 MBytes   849 Mbits/sec                  
+22:42:51 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:51 [  5]  19.00-20.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:42:51 [  7]  19.00-20.00  sec  4.50 MBytes  37.8 Mbits/sec                  
+22:42:51 [  9]  19.00-20.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:51 [ 11]  19.00-20.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:51 [ 13]  19.00-20.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:42:51 [ 15]  19.00-20.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:51 [ 17]  19.00-20.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:42:51 [ 19]  19.00-20.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:51 [ 21]  19.00-20.00  sec  7.75 MBytes  65.0 Mbits/sec                  
+22:42:51 [ 23]  19.00-20.00  sec  5.75 MBytes  48.2 Mbits/sec                  
+22:42:51 [ 25]  19.00-20.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:51 [ 27]  19.00-20.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:51 [ 29]  19.00-20.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:51 [ 31]  19.00-20.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:51 [ 33]  19.00-20.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:42:51 [ 35]  19.00-20.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:51 [ 37]  19.00-20.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:51 [ 39]  19.00-20.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:42:51 [ 41]  19.00-20.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:51 [ 43]  19.00-20.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:51 [ 45]  19.00-20.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:42:51 [ 47]  19.00-20.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:42:51 [ 49]  19.00-20.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:51 [ 51]  19.00-20.00  sec   768 KBytes  6.29 Mbits/sec                  
+22:42:51 [ 53]  19.00-20.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:51 [ 55]  19.00-20.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:51 [ 57]  19.00-20.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:51 [ 59]  19.00-20.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:42:51 [ 61]  19.00-20.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:51 [ 63]  19.00-20.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:51 [SUM]  19.00-20.00  sec  86.6 MBytes   727 Mbits/sec                  
+22:42:52 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:52 [  5]  20.00-21.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:42:52 [  7]  20.00-21.00  sec  6.00 MBytes  50.3 Mbits/sec                  
+22:42:52 [  9]  20.00-21.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:52 [ 11]  20.00-21.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:52 [ 13]  20.00-21.00  sec  7.62 MBytes  64.0 Mbits/sec                  
+22:42:52 [ 15]  20.00-21.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:42:52 [ 17]  20.00-21.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:42:52 [ 19]  20.00-21.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:52 [ 21]  20.00-21.00  sec  9.75 MBytes  81.8 Mbits/sec                  
+22:42:52 [ 23]  20.00-21.00  sec  7.75 MBytes  65.0 Mbits/sec                  
+22:42:52 [ 25]  20.00-21.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:52 [ 27]  20.00-21.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:42:52 [ 29]  20.00-21.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:52 [ 31]  20.00-21.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:42:52 [ 33]  20.00-21.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:42:52 [ 35]  20.00-21.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:42:52 [ 37]  20.00-21.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:52 [ 39]  20.00-21.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:52 [ 41]  20.00-21.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:52 [ 43]  20.00-21.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:52 [ 45]  20.00-21.00  sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:52 [ 47]  20.00-21.00  sec  6.50 MBytes  54.5 Mbits/sec                  
+22:42:52 [ 49]  20.00-21.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:42:52 [ 51]  20.00-21.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:42:52 [ 53]  20.00-21.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:42:52 [ 55]  20.00-21.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:52 [ 57]  20.00-21.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:52 [ 59]  20.00-21.00  sec  5.25 MBytes  44.0 Mbits/sec                  
+22:42:52 [ 61]  20.00-21.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:52 [ 63]  20.00-21.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:52 [SUM]  20.00-21.00  sec   106 MBytes   888 Mbits/sec                  
+22:42:53 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:53 [  5]  21.00-22.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:53 [  7]  21.00-22.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:42:53 [  9]  21.00-22.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:53 [ 11]  21.00-22.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:53 [ 13]  21.00-22.00  sec  5.50 MBytes  46.1 Mbits/sec                  
+22:42:53 [ 15]  21.00-22.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:42:53 [ 17]  21.00-22.00  sec  4.00 MBytes  33.5 Mbits/sec                  
+22:42:53 [ 19]  21.00-22.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:53 [ 21]  21.00-22.00  sec  6.75 MBytes  56.6 Mbits/sec                  
+22:42:53 [ 23]  21.00-22.00  sec  5.50 MBytes  46.1 Mbits/sec                  
+22:42:53 [ 25]  21.00-22.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:53 [ 27]  21.00-22.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:53 [ 29]  21.00-22.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:53 [ 31]  21.00-22.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:53 [ 33]  21.00-22.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:42:53 [ 35]  21.00-22.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:53 [ 37]  21.00-22.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:53 [ 39]  21.00-22.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:42:53 [ 41]  21.00-22.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:53 [ 43]  21.00-22.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:53 [ 45]  21.00-22.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:42:53 [ 47]  21.00-22.00  sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:53 [ 49]  21.00-22.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:53 [ 51]  21.00-22.00  sec   768 KBytes  6.29 Mbits/sec                  
+22:42:53 [ 53]  21.00-22.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:53 [ 55]  21.00-22.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:53 [ 57]  21.00-22.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:53 [ 59]  21.00-22.00  sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:53 [ 61]  21.00-22.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:53 [ 63]  21.00-22.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:53 [SUM]  21.00-22.00  sec  85.8 MBytes   719 Mbits/sec                  
+22:42:54 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:54 [  5]  22.00-23.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:54 [  7]  22.00-23.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:42:54 [  9]  22.00-23.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:54 [ 11]  22.00-23.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:54 [ 13]  22.00-23.00  sec  6.88 MBytes  57.7 Mbits/sec                  
+22:42:54 [ 15]  22.00-23.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:42:54 [ 17]  22.00-23.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:54 [ 19]  22.00-23.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:54 [ 21]  22.00-23.00  sec  6.50 MBytes  54.5 Mbits/sec                  
+22:42:54 [ 23]  22.00-23.00  sec  6.88 MBytes  57.7 Mbits/sec                  
+22:42:54 [ 25]  22.00-23.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:54 [ 27]  22.00-23.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:54 [ 29]  22.00-23.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:54 [ 31]  22.00-23.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:54 [ 33]  22.00-23.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:42:54 [ 35]  22.00-23.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:42:54 [ 37]  22.00-23.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:54 [ 39]  22.00-23.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:42:54 [ 41]  22.00-23.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:54 [ 43]  22.00-23.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:54 [ 45]  22.00-23.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:42:54 [ 47]  22.00-23.00  sec  5.25 MBytes  44.0 Mbits/sec                  
+22:42:54 [ 49]  22.00-23.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:54 [ 51]  22.00-23.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:42:54 [ 53]  22.00-23.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:54 [ 55]  22.00-23.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:54 [ 57]  22.00-23.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:54 [ 59]  22.00-23.00  sec  5.50 MBytes  46.1 Mbits/sec                  
+22:42:54 [ 61]  22.00-23.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:54 [ 63]  22.00-23.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:54 [SUM]  22.00-23.00  sec  95.8 MBytes   803 Mbits/sec                  
+22:42:55 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:55 [  5]  23.00-24.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:55 [  7]  23.00-24.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:42:55 [  9]  23.00-24.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:55 [ 11]  23.00-24.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:55 [ 13]  23.00-24.00  sec  6.25 MBytes  52.5 Mbits/sec                  
+22:42:55 [ 15]  23.00-24.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:42:55 [ 17]  23.00-24.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:55 [ 19]  23.00-24.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:55 [ 21]  23.00-24.00  sec  6.50 MBytes  54.6 Mbits/sec                  
+22:42:55 [ 23]  23.00-24.00  sec  6.25 MBytes  52.5 Mbits/sec                  
+22:42:55 [ 25]  23.00-24.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:55 [ 27]  23.00-24.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:55 [ 29]  23.00-24.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:55 [ 31]  23.00-24.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:55 [ 33]  23.00-24.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:42:55 [ 35]  23.00-24.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:55 [ 37]  23.00-24.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:55 [ 39]  23.00-24.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:42:55 [ 41]  23.00-24.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:55 [ 43]  23.00-24.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:55 [ 45]  23.00-24.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:42:55 [ 47]  23.00-24.00  sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:55 [ 49]  23.00-24.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:55 [ 51]  23.00-24.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:42:55 [ 53]  23.00-24.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:55 [ 55]  23.00-24.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:55 [ 57]  23.00-24.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:55 [ 59]  23.00-24.00  sec  5.38 MBytes  45.1 Mbits/sec                  
+22:42:55 [ 61]  23.00-24.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:55 [ 63]  23.00-24.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:55 [SUM]  23.00-24.00  sec  90.9 MBytes   763 Mbits/sec                  
+22:42:56 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:56 [  5]  24.00-25.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:56 [  7]  24.00-25.00  sec  4.38 MBytes  36.6 Mbits/sec                  
+22:42:56 [  9]  24.00-25.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:56 [ 11]  24.00-25.00  sec  2.25 MBytes  18.8 Mbits/sec                  
+22:42:56 [ 13]  24.00-25.00  sec  5.75 MBytes  48.1 Mbits/sec                  
+22:42:56 [ 15]  24.00-25.00  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:42:56 [ 17]  24.00-25.00  sec  3.75 MBytes  31.4 Mbits/sec                  
+22:42:56 [ 19]  24.00-25.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:56 [ 21]  24.00-25.00  sec  6.50 MBytes  54.4 Mbits/sec                  
+22:42:56 [ 23]  24.00-25.00  sec  5.88 MBytes  49.2 Mbits/sec                  
+22:42:56 [ 25]  24.00-25.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:56 [ 27]  24.00-25.00  sec  2.50 MBytes  20.9 Mbits/sec                  
+22:42:56 [ 29]  24.00-25.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:42:56 [ 31]  24.00-25.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:56 [ 33]  24.00-25.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:42:56 [ 35]  24.00-25.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:56 [ 37]  24.00-25.00  sec  2.12 MBytes  17.7 Mbits/sec                  
+22:42:56 [ 39]  24.00-25.00  sec  1.12 MBytes  9.40 Mbits/sec                  
+22:42:56 [ 41]  24.00-25.00  sec  2.12 MBytes  17.7 Mbits/sec                  
+22:42:56 [ 43]  24.00-25.00  sec  2.12 MBytes  17.7 Mbits/sec                  
+22:42:56 [ 45]  24.00-25.00  sec  4.25 MBytes  35.5 Mbits/sec                  
+22:42:56 [ 47]  24.00-25.00  sec  5.12 MBytes  42.8 Mbits/sec                  
+22:42:56 [ 49]  24.00-25.00  sec  2.75 MBytes  23.0 Mbits/sec                  
+22:42:56 [ 51]  24.00-25.00  sec   896 KBytes  7.31 Mbits/sec                  
+22:42:56 [ 53]  24.00-25.00  sec  2.50 MBytes  20.9 Mbits/sec                  
+22:42:56 [ 55]  24.00-25.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:42:56 [ 57]  24.00-25.00  sec  2.25 MBytes  18.8 Mbits/sec                  
+22:42:56 [ 59]  24.00-25.01  sec  5.25 MBytes  43.8 Mbits/sec                  
+22:42:56 [ 61]  24.00-25.01  sec  2.38 MBytes  19.8 Mbits/sec                  
+22:42:56 [ 63]  24.00-25.01  sec  2.12 MBytes  17.7 Mbits/sec                  
+22:42:56 [SUM]  24.00-25.00  sec  87.4 MBytes   731 Mbits/sec                  
+22:42:57 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:57 [  5]  25.00-26.00  sec  1.38 MBytes  11.6 Mbits/sec                  
+22:42:57 [  7]  25.00-26.00  sec  4.12 MBytes  34.7 Mbits/sec                  
+22:42:57 [  9]  25.00-26.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:57 [ 11]  25.00-26.00  sec  2.12 MBytes  17.9 Mbits/sec                  
+22:42:57 [ 13]  25.00-26.00  sec  5.62 MBytes  47.3 Mbits/sec                  
+22:42:57 [ 15]  25.00-26.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:42:57 [ 17]  25.00-26.00  sec  3.62 MBytes  30.5 Mbits/sec                  
+22:42:57 [ 19]  25.00-26.00  sec  1.88 MBytes  15.8 Mbits/sec                  
+22:42:57 [ 21]  25.00-26.00  sec  6.12 MBytes  51.5 Mbits/sec                  
+22:42:57 [ 23]  25.00-26.00  sec  5.50 MBytes  46.2 Mbits/sec                  
+22:42:57 [ 25]  25.00-26.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:57 [ 27]  25.00-26.00  sec  2.38 MBytes  20.0 Mbits/sec                  
+22:42:57 [ 29]  25.00-26.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:57 [ 31]  25.00-26.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:57 [ 33]  25.00-26.00  sec  2.88 MBytes  24.2 Mbits/sec                  
+22:42:57 [ 35]  25.00-26.00  sec  1.38 MBytes  11.6 Mbits/sec                  
+22:42:57 [ 37]  25.00-26.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:57 [ 39]  25.00-26.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:57 [ 41]  25.00-26.00  sec  2.12 MBytes  17.9 Mbits/sec                  
+22:42:57 [ 43]  25.00-26.00  sec  1.88 MBytes  15.8 Mbits/sec                  
+22:42:57 [ 45]  25.00-26.00  sec  4.12 MBytes  34.7 Mbits/sec                  
+22:42:57 [ 47]  25.00-26.00  sec  4.75 MBytes  40.0 Mbits/sec                  
+22:42:57 [ 49]  25.00-26.00  sec  2.75 MBytes  23.2 Mbits/sec                  
+22:42:57 [ 51]  25.00-26.00  sec   896 KBytes  7.37 Mbits/sec                  
+22:42:57 [ 53]  25.00-26.00  sec  2.38 MBytes  20.0 Mbits/sec                  
+22:42:57 [ 55]  25.00-26.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:57 [ 57]  25.00-26.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:57 [ 59]  25.01-26.00  sec  5.12 MBytes  43.2 Mbits/sec                  
+22:42:57 [ 61]  25.01-26.00  sec  2.25 MBytes  19.0 Mbits/sec                  
+22:42:57 [ 63]  25.01-26.00  sec  2.00 MBytes  16.9 Mbits/sec                  
+22:42:57 [SUM]  25.00-26.00  sec  84.8 MBytes   712 Mbits/sec                  
+22:42:58 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:58 [  5]  26.00-27.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:58 [  7]  26.00-27.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:42:58 [  9]  26.00-27.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:42:58 [ 11]  26.00-27.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:58 [ 13]  26.00-27.00  sec  5.50 MBytes  46.1 Mbits/sec                  
+22:42:58 [ 15]  26.00-27.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:42:58 [ 17]  26.00-27.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:42:58 [ 19]  26.00-27.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:58 [ 21]  26.00-27.00  sec  6.00 MBytes  50.3 Mbits/sec                  
+22:42:58 [ 23]  26.00-27.00  sec  5.50 MBytes  46.1 Mbits/sec                  
+22:42:58 [ 25]  26.00-27.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:58 [ 27]  26.00-27.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:58 [ 29]  26.00-27.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:58 [ 31]  26.00-27.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:58 [ 33]  26.00-27.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:58 [ 35]  26.00-27.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:58 [ 37]  26.00-27.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:58 [ 39]  26.00-27.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:58 [ 41]  26.00-27.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:58 [ 43]  26.00-27.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:58 [ 45]  26.00-27.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:42:58 [ 47]  26.00-27.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:42:58 [ 49]  26.00-27.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:42:58 [ 51]  26.00-27.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:42:58 [ 53]  26.00-27.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:58 [ 55]  26.00-27.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:58 [ 57]  26.00-27.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:58 [ 59]  26.00-27.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:42:58 [ 61]  26.00-27.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:58 [ 63]  26.00-27.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:58 [SUM]  26.00-27.00  sec  84.2 MBytes   707 Mbits/sec                  
+22:42:59 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:42:59 [  5]  27.00-28.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:59 [  7]  27.00-28.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:42:59 [  9]  27.00-28.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:59 [ 11]  27.00-28.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:59 [ 13]  27.00-28.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:42:59 [ 15]  27.00-28.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:42:59 [ 17]  27.00-28.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:42:59 [ 19]  27.00-28.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:59 [ 21]  27.00-28.00  sec  6.38 MBytes  53.5 Mbits/sec                  
+22:42:59 [ 23]  27.00-28.00  sec  5.75 MBytes  48.2 Mbits/sec                  
+22:42:59 [ 25]  27.00-28.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:59 [ 27]  27.00-28.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:59 [ 29]  27.00-28.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:42:59 [ 31]  27.00-28.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:59 [ 33]  27.00-28.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:42:59 [ 35]  27.00-28.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:42:59 [ 37]  27.00-28.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:59 [ 39]  27.00-28.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:42:59 [ 41]  27.00-28.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:42:59 [ 43]  27.00-28.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:59 [ 45]  27.00-28.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:42:59 [ 47]  27.00-28.00  sec  5.00 MBytes  42.0 Mbits/sec                  
+22:42:59 [ 49]  27.00-28.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:42:59 [ 51]  27.00-28.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:42:59 [ 53]  27.00-28.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:42:59 [ 55]  27.00-28.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:42:59 [ 57]  27.00-28.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:59 [ 59]  27.00-28.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:42:59 [ 61]  27.00-28.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:42:59 [ 63]  27.00-28.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:42:59 [SUM]  27.00-28.00  sec  88.6 MBytes   744 Mbits/sec                  
+22:43:00 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:00 [  5]  28.00-29.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:00 [  7]  28.00-29.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:00 [  9]  28.00-29.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:00 [ 11]  28.00-29.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:00 [ 13]  28.00-29.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:00 [ 15]  28.00-29.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:00 [ 17]  28.00-29.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:00 [ 19]  28.00-29.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:00 [ 21]  28.00-29.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:00 [ 23]  28.00-29.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:43:00 [ 25]  28.00-29.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:00 [ 27]  28.00-29.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:00 [ 29]  28.00-29.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:00 [ 31]  28.00-29.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:00 [ 33]  28.00-29.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:00 [ 35]  28.00-29.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:00 [ 37]  28.00-29.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:00 [ 39]  28.00-29.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:43:00 [ 41]  28.00-29.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:00 [ 43]  28.00-29.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:00 [ 45]  28.00-29.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:00 [ 47]  28.00-29.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:00 [ 49]  28.00-29.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:00 [ 51]  28.00-29.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:43:00 [ 53]  28.00-29.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:00 [ 55]  28.00-29.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:00 [ 57]  28.00-29.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:00 [ 59]  28.00-29.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:43:00 [ 61]  28.00-29.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:00 [ 63]  28.00-29.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:00 [SUM]  28.00-29.00  sec  66.4 MBytes   557 Mbits/sec                  
+22:43:01 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:01 [  5]  29.00-30.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:01 [  7]  29.00-30.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:01 [  9]  29.00-30.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:01 [ 11]  29.00-30.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:01 [ 13]  29.00-30.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:01 [ 15]  29.00-30.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:01 [ 17]  29.00-30.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:01 [ 19]  29.00-30.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:01 [ 21]  29.00-30.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:01 [ 23]  29.00-30.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:01 [ 25]  29.00-30.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:01 [ 27]  29.00-30.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:01 [ 29]  29.00-30.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:01 [ 31]  29.00-30.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:01 [ 33]  29.00-30.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:01 [ 35]  29.00-30.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:01 [ 37]  29.00-30.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:01 [ 39]  29.00-30.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:01 [ 41]  29.00-30.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:01 [ 43]  29.00-30.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:01 [ 45]  29.00-30.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:01 [ 47]  29.00-30.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:01 [ 49]  29.00-30.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:01 [ 51]  29.00-30.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:43:01 [ 53]  29.00-30.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:01 [ 55]  29.00-30.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:01 [ 57]  29.00-30.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:01 [ 59]  29.00-30.00  sec  4.00 MBytes  33.5 Mbits/sec                  
+22:43:01 [ 61]  29.00-30.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:01 [ 63]  29.00-30.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:01 [SUM]  29.00-30.00  sec  70.9 MBytes   595 Mbits/sec                  
+22:43:02 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:02 [  5]  30.00-31.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:02 [  7]  30.00-31.00  sec  2.75 MBytes  23.0 Mbits/sec                  
+22:43:02 [  9]  30.00-31.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:02 [ 11]  30.00-31.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:43:02 [ 13]  30.00-31.00  sec  4.88 MBytes  40.8 Mbits/sec                  
+22:43:02 [ 15]  30.00-31.00  sec  3.00 MBytes  25.1 Mbits/sec                  
+22:43:02 [ 17]  30.00-31.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:02 [ 19]  30.00-31.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:43:02 [ 21]  30.00-31.00  sec  5.25 MBytes  44.0 Mbits/sec                  
+22:43:02 [ 23]  30.00-31.00  sec  4.88 MBytes  40.8 Mbits/sec                  
+22:43:02 [ 25]  30.00-31.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:43:02 [ 27]  30.00-31.00  sec  2.25 MBytes  18.8 Mbits/sec                  
+22:43:02 [ 29]  30.00-31.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:02 [ 31]  30.00-31.00  sec  2.25 MBytes  18.8 Mbits/sec                  
+22:43:02 [ 33]  30.00-31.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:02 [ 35]  30.00-31.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:02 [ 37]  30.00-31.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:02 [ 39]  30.00-31.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:02 [ 41]  30.00-31.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:43:02 [ 43]  30.00-31.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:02 [ 45]  30.00-31.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:02 [ 47]  30.00-31.00  sec  4.25 MBytes  35.6 Mbits/sec                  
+22:43:02 [ 49]  30.00-31.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:02 [ 51]  30.00-31.00  sec  1.25 MBytes  10.4 Mbits/sec                  
+22:43:02 [ 53]  30.00-31.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:02 [ 55]  30.00-31.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:02 [ 57]  30.00-31.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:02 [ 59]  30.00-31.00  sec  4.38 MBytes  36.6 Mbits/sec                  
+22:43:02 [ 61]  30.00-31.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:43:02 [ 63]  30.00-31.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:02 [SUM]  30.00-31.00  sec  76.2 MBytes   639 Mbits/sec                  
+22:43:03 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:03 [  5]  31.00-32.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:03 [  7]  31.00-32.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:03 [  9]  31.00-32.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:03 [ 11]  31.00-32.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:03 [ 13]  31.00-32.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:03 [ 15]  31.00-32.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:03 [ 17]  31.00-32.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:03 [ 19]  31.00-32.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:03 [ 21]  31.00-32.00  sec  5.62 MBytes  47.2 Mbits/sec                  
+22:43:03 [ 23]  31.00-32.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:03 [ 25]  31.00-32.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:03 [ 27]  31.00-32.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:03 [ 29]  31.00-32.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:03 [ 31]  31.00-32.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:03 [ 33]  31.00-32.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:03 [ 35]  31.00-32.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:03 [ 37]  31.00-32.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:03 [ 39]  31.00-32.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:03 [ 41]  31.00-32.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:03 [ 43]  31.00-32.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:03 [ 45]  31.00-32.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:03 [ 47]  31.00-32.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:03 [ 49]  31.00-32.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:03 [ 51]  31.00-32.00  sec  1.12 MBytes  9.45 Mbits/sec                  
+22:43:03 [ 53]  31.00-32.00  sec  2.38 MBytes  20.0 Mbits/sec                  
+22:43:03 [ 55]  31.00-32.00  sec  2.12 MBytes  17.9 Mbits/sec                  
+22:43:03 [ 57]  31.00-32.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:03 [ 59]  31.00-32.00  sec  4.62 MBytes  38.9 Mbits/sec                  
+22:43:03 [ 61]  31.00-32.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:03 [ 63]  31.00-32.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:03 [SUM]  31.00-32.00  sec  80.4 MBytes   675 Mbits/sec                  
+22:43:04 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:04 [  5]  32.00-33.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:04 [  7]  32.00-33.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:04 [  9]  32.00-33.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:04 [ 11]  32.00-33.00  sec  2.25 MBytes  18.8 Mbits/sec                  
+22:43:04 [ 13]  32.00-33.00  sec  5.12 MBytes  42.9 Mbits/sec                  
+22:43:04 [ 15]  32.00-33.00  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:04 [ 17]  32.00-33.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:04 [ 19]  32.00-33.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:04 [ 21]  32.00-33.00  sec  5.50 MBytes  46.1 Mbits/sec                  
+22:43:04 [ 23]  32.00-33.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:04 [ 25]  32.00-33.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:04 [ 27]  32.00-33.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:04 [ 29]  32.00-33.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:04 [ 31]  32.00-33.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:04 [ 33]  32.00-33.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:04 [ 35]  32.00-33.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:04 [ 37]  32.00-33.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:04 [ 39]  32.00-33.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:04 [ 41]  32.00-33.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:04 [ 43]  32.00-33.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:04 [ 45]  32.00-33.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:04 [ 47]  32.00-33.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:04 [ 49]  32.00-33.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:04 [ 51]  32.00-33.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:04 [ 53]  32.00-33.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:04 [ 55]  32.00-33.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:04 [ 57]  32.00-33.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:04 [ 59]  32.00-33.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:04 [ 61]  32.00-33.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:04 [ 63]  32.00-33.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:04 [SUM]  32.00-33.00  sec  81.5 MBytes   683 Mbits/sec                  
+22:43:05 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:05 [  5]  33.00-34.00  sec  1.38 MBytes  11.6 Mbits/sec                  
+22:43:05 [  7]  33.00-34.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:05 [  9]  33.00-34.00  sec  1.62 MBytes  13.7 Mbits/sec                  
+22:43:05 [ 11]  33.00-34.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:05 [ 13]  33.00-34.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:05 [ 15]  33.00-34.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:05 [ 17]  33.00-34.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:05 [ 19]  33.00-34.00  sec  1.62 MBytes  13.7 Mbits/sec                  
+22:43:05 [ 21]  33.00-34.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:05 [ 23]  33.00-34.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:05 [ 25]  33.00-34.00  sec  1.62 MBytes  13.7 Mbits/sec                  
+22:43:05 [ 27]  33.00-34.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:05 [ 29]  33.00-34.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:05 [ 31]  33.00-34.00  sec  1.62 MBytes  13.7 Mbits/sec                  
+22:43:05 [ 33]  33.00-34.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:05 [ 35]  33.00-34.00  sec  1.38 MBytes  11.6 Mbits/sec                  
+22:43:05 [ 37]  33.00-34.00  sec  1.62 MBytes  13.7 Mbits/sec                  
+22:43:05 [ 39]  33.00-34.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:05 [ 41]  33.00-34.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:05 [ 43]  33.00-34.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:05 [ 45]  33.00-34.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:05 [ 47]  33.00-34.00  sec  2.62 MBytes  22.1 Mbits/sec                  
+22:43:05 [ 49]  33.00-34.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:05 [ 51]  33.00-34.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:05 [ 53]  33.00-34.00  sec  1.88 MBytes  15.8 Mbits/sec                  
+22:43:05 [ 55]  33.00-34.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:05 [ 57]  33.00-34.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:05 [ 59]  33.00-34.00  sec  3.38 MBytes  28.4 Mbits/sec                  
+22:43:05 [ 61]  33.00-34.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:05 [ 63]  33.00-34.00  sec  1.38 MBytes  11.6 Mbits/sec                  
+22:43:05 [SUM]  33.00-34.00  sec  57.9 MBytes   486 Mbits/sec                  
+22:43:06 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:06 [  5]  34.00-35.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:06 [  7]  34.00-35.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:06 [  9]  34.00-35.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:06 [ 11]  34.00-35.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:06 [ 13]  34.00-35.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:06 [ 15]  34.00-35.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:06 [ 17]  34.00-35.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:06 [ 19]  34.00-35.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:06 [ 21]  34.00-35.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:06 [ 23]  34.00-35.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:06 [ 25]  34.00-35.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:06 [ 27]  34.00-35.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:06 [ 29]  34.00-35.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:43:06 [ 31]  34.00-35.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:06 [ 33]  34.00-35.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:06 [ 35]  34.00-35.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:06 [ 37]  34.00-35.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:06 [ 39]  34.00-35.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:06 [ 41]  34.00-35.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:06 [ 43]  34.00-35.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:06 [ 45]  34.00-35.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:06 [ 47]  34.00-35.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:06 [ 49]  34.00-35.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:06 [ 51]  34.00-35.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:06 [ 53]  34.00-35.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:06 [ 55]  34.00-35.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:06 [ 57]  34.00-35.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:06 [ 59]  34.00-35.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:06 [ 61]  34.00-35.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:06 [ 63]  34.00-35.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:43:06 [SUM]  34.00-35.00  sec  59.2 MBytes   497 Mbits/sec                  
+22:43:07 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:07 [  5]  35.00-36.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:07 [  7]  35.00-36.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:07 [  9]  35.00-36.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:07 [ 11]  35.00-36.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:07 [ 13]  35.00-36.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:07 [ 15]  35.00-36.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:07 [ 17]  35.00-36.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:07 [ 19]  35.00-36.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:07 [ 21]  35.00-36.00  sec  5.50 MBytes  46.1 Mbits/sec                  
+22:43:07 [ 23]  35.00-36.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:07 [ 25]  35.00-36.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:07 [ 27]  35.00-36.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:07 [ 29]  35.00-36.00  sec  1.12 MBytes  9.43 Mbits/sec                  
+22:43:07 [ 31]  35.00-36.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:07 [ 33]  35.00-36.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:07 [ 35]  35.00-36.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:07 [ 37]  35.00-36.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:07 [ 39]  35.00-36.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:07 [ 41]  35.00-36.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:07 [ 43]  35.00-36.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:07 [ 45]  35.00-36.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:07 [ 47]  35.00-36.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:07 [ 49]  35.00-36.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:07 [ 51]  35.00-36.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:07 [ 53]  35.00-36.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:07 [ 55]  35.00-36.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:07 [ 57]  35.00-36.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:07 [ 59]  35.00-36.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:07 [ 61]  35.00-36.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:07 [ 63]  35.00-36.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:07 [SUM]  35.00-36.00  sec  64.8 MBytes   543 Mbits/sec                  
+22:43:08 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:08 [  5]  36.00-37.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:08 [  7]  36.00-37.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:08 [  9]  36.00-37.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:08 [ 11]  36.00-37.00  sec  2.50 MBytes  20.9 Mbits/sec                  
+22:43:08 [ 13]  36.00-37.00  sec  3.75 MBytes  31.4 Mbits/sec                  
+22:43:08 [ 15]  36.00-37.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:08 [ 17]  36.00-37.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:08 [ 19]  36.00-37.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:08 [ 21]  36.00-37.00  sec  5.62 MBytes  47.1 Mbits/sec                  
+22:43:08 [ 23]  36.00-37.00  sec  3.75 MBytes  31.4 Mbits/sec                  
+22:43:08 [ 25]  36.00-37.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:08 [ 27]  36.00-37.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:08 [ 29]  36.00-37.00  sec  1.12 MBytes  9.43 Mbits/sec                  
+22:43:08 [ 31]  36.00-37.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:08 [ 33]  36.00-37.00  sec  3.00 MBytes  25.1 Mbits/sec                  
+22:43:08 [ 35]  36.00-37.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:08 [ 37]  36.00-37.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:08 [ 39]  36.00-37.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:08 [ 41]  36.00-37.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:08 [ 43]  36.00-37.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:08 [ 45]  36.00-37.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:08 [ 47]  36.00-37.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:08 [ 49]  36.00-37.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:08 [ 51]  36.00-37.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:08 [ 53]  36.00-37.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:08 [ 55]  36.00-37.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:08 [ 57]  36.00-37.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:08 [ 59]  36.00-37.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:08 [ 61]  36.00-37.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:08 [ 63]  36.00-37.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:08 [SUM]  36.00-37.00  sec  66.4 MBytes   556 Mbits/sec                  
+22:43:09 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:09 [  5]  37.00-38.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:09 [  7]  37.00-38.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:09 [  9]  37.00-38.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:09 [ 11]  37.00-38.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:09 [ 13]  37.00-38.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:43:09 [ 15]  37.00-38.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:09 [ 17]  37.00-38.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:09 [ 19]  37.00-38.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:09 [ 21]  37.00-38.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:43:09 [ 23]  37.00-38.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:43:09 [ 25]  37.00-38.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:09 [ 27]  37.00-38.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:09 [ 29]  37.00-38.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:43:09 [ 31]  37.00-38.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:09 [ 33]  37.00-38.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:09 [ 35]  37.00-38.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:09 [ 37]  37.00-38.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:09 [ 39]  37.00-38.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:09 [ 41]  37.00-38.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:09 [ 43]  37.00-38.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:09 [ 45]  37.00-38.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:09 [ 47]  37.00-38.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:09 [ 49]  37.00-38.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:09 [ 51]  37.00-38.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:09 [ 53]  37.00-38.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:09 [ 55]  37.00-38.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:09 [ 57]  37.00-38.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:09 [ 59]  37.00-38.00  sec  4.75 MBytes  39.9 Mbits/sec                  
+22:43:09 [ 61]  37.00-38.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:09 [ 63]  37.00-38.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:09 [SUM]  37.00-38.00  sec  66.9 MBytes   561 Mbits/sec                  
+22:43:10 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:10 [  5]  38.00-39.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:10 [  7]  38.00-39.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:10 [  9]  38.00-39.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:10 [ 11]  38.00-39.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:10 [ 13]  38.00-39.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:10 [ 15]  38.00-39.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:10 [ 17]  38.00-39.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:10 [ 19]  38.00-39.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:10 [ 21]  38.00-39.00  sec  5.75 MBytes  48.2 Mbits/sec                  
+22:43:10 [ 23]  38.00-39.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:10 [ 25]  38.00-39.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:10 [ 27]  38.00-39.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:10 [ 29]  38.00-39.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:10 [ 31]  38.00-39.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:10 [ 33]  38.00-39.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:10 [ 35]  38.00-39.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:10 [ 37]  38.00-39.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:10 [ 39]  38.00-39.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:10 [ 41]  38.00-39.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:10 [ 43]  38.00-39.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:10 [ 45]  38.00-39.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:10 [ 47]  38.00-39.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:10 [ 49]  38.00-39.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:10 [ 51]  38.00-39.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:10 [ 53]  38.00-39.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:10 [ 55]  38.00-39.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:10 [ 57]  38.00-39.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:10 [ 59]  38.00-39.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:10 [ 61]  38.00-39.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:10 [ 63]  38.00-39.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:10 [SUM]  38.00-39.00  sec  68.9 MBytes   578 Mbits/sec                  
+22:43:11 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:11 [  5]  39.00-40.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:11 [  7]  39.00-40.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:11 [  9]  39.00-40.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:11 [ 11]  39.00-40.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:11 [ 13]  39.00-40.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:11 [ 15]  39.00-40.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:11 [ 17]  39.00-40.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:11 [ 19]  39.00-40.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:11 [ 21]  39.00-40.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:43:11 [ 23]  39.00-40.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:11 [ 25]  39.00-40.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:11 [ 27]  39.00-40.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:11 [ 29]  39.00-40.00  sec  1.12 MBytes  9.44 Mbits/sec                  
+22:43:11 [ 31]  39.00-40.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:11 [ 33]  39.00-40.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:11 [ 35]  39.00-40.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:11 [ 37]  39.00-40.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:11 [ 39]  39.00-40.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:11 [ 41]  39.00-40.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:11 [ 43]  39.00-40.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:11 [ 45]  39.00-40.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:11 [ 47]  39.00-40.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:11 [ 49]  39.00-40.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:11 [ 51]  39.00-40.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:11 [ 53]  39.00-40.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:11 [ 55]  39.00-40.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:11 [ 57]  39.00-40.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:11 [ 59]  39.00-40.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:11 [ 61]  39.00-40.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:11 [ 63]  39.00-40.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:11 [SUM]  39.00-40.00  sec  71.0 MBytes   596 Mbits/sec                  
+22:43:12 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:12 [  5]  40.00-41.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:12 [  7]  40.00-41.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:12 [  9]  40.00-41.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:12 [ 11]  40.00-41.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:12 [ 13]  40.00-41.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:12 [ 15]  40.00-41.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:12 [ 17]  40.00-41.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:12 [ 19]  40.00-41.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:12 [ 21]  40.00-41.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:43:12 [ 23]  40.00-41.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:12 [ 25]  40.00-41.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:12 [ 27]  40.00-41.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:12 [ 29]  40.00-41.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:12 [ 31]  40.00-41.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:12 [ 33]  40.00-41.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:12 [ 35]  40.00-41.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:12 [ 37]  40.00-41.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:12 [ 39]  40.00-41.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:12 [ 41]  40.00-41.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:12 [ 43]  40.00-41.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:12 [ 45]  40.00-41.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:12 [ 47]  40.00-41.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:12 [ 49]  40.00-41.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:12 [ 51]  40.00-41.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:12 [ 53]  40.00-41.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:12 [ 55]  40.00-41.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:12 [ 57]  40.00-41.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:12 [ 59]  40.00-41.00  sec  4.75 MBytes  39.9 Mbits/sec                  
+22:43:12 [ 61]  40.00-41.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:12 [ 63]  40.00-41.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:12 [SUM]  40.00-41.00  sec  72.8 MBytes   611 Mbits/sec                  
+22:43:13 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:13 [  5]  41.00-42.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:13 [  7]  41.00-42.00  sec  3.50 MBytes  29.3 Mbits/sec                  
+22:43:13 [  9]  41.00-42.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:13 [ 11]  41.00-42.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:13 [ 13]  41.00-42.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:13 [ 15]  41.00-42.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:13 [ 17]  41.00-42.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:13 [ 19]  41.00-42.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:13 [ 21]  41.00-42.00  sec  6.00 MBytes  50.3 Mbits/sec                  
+22:43:13 [ 23]  41.00-42.00  sec  4.00 MBytes  33.5 Mbits/sec                  
+22:43:13 [ 25]  41.00-42.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:13 [ 27]  41.00-42.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:13 [ 29]  41.00-42.00  sec  1.50 MBytes  12.5 Mbits/sec                  
+22:43:13 [ 31]  41.00-42.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:13 [ 33]  41.00-42.00  sec  3.38 MBytes  28.2 Mbits/sec                  
+22:43:13 [ 35]  41.00-42.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:13 [ 37]  41.00-42.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:43:13 [ 39]  41.00-42.00  sec  2.50 MBytes  20.9 Mbits/sec                  
+22:43:13 [ 41]  41.00-42.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:43:13 [ 43]  41.00-42.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:13 [ 45]  41.00-42.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:13 [ 47]  41.00-42.00  sec  2.75 MBytes  23.0 Mbits/sec                  
+22:43:13 [ 49]  41.00-42.00  sec  1.75 MBytes  14.6 Mbits/sec                  
+22:43:13 [ 51]  41.00-42.00  sec  2.25 MBytes  18.8 Mbits/sec                  
+22:43:13 [ 53]  41.00-42.00  sec  2.25 MBytes  18.8 Mbits/sec                  
+22:43:13 [ 55]  41.00-42.00  sec  2.00 MBytes  16.7 Mbits/sec                  
+22:43:13 [ 57]  41.00-42.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:13 [ 59]  41.00-42.00  sec  5.00 MBytes  41.8 Mbits/sec                  
+22:43:13 [ 61]  41.00-42.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:13 [ 63]  41.00-42.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:13 [SUM]  41.00-42.00  sec  77.4 MBytes   649 Mbits/sec                  
+22:43:14 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:14 [  5]  42.00-43.00  sec  2.75 MBytes  23.0 Mbits/sec                  
+22:43:14 [  7]  42.00-43.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:14 [  9]  42.00-43.00  sec  3.00 MBytes  25.1 Mbits/sec                  
+22:43:14 [ 11]  42.00-43.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:14 [ 13]  42.00-43.00  sec  4.00 MBytes  33.5 Mbits/sec                  
+22:43:14 [ 15]  42.00-43.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:14 [ 17]  42.00-43.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:14 [ 19]  42.00-43.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:14 [ 21]  42.00-43.00  sec  5.88 MBytes  49.2 Mbits/sec                  
+22:43:14 [ 23]  42.00-43.00  sec  4.00 MBytes  33.5 Mbits/sec                  
+22:43:14 [ 25]  42.00-43.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:14 [ 27]  42.00-43.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:14 [ 29]  42.00-43.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:14 [ 31]  42.00-43.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:14 [ 33]  42.00-43.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:14 [ 35]  42.00-43.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:14 [ 37]  42.00-43.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:14 [ 39]  42.00-43.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:14 [ 41]  42.00-43.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:14 [ 43]  42.00-43.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:14 [ 45]  42.00-43.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:14 [ 47]  42.00-43.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:14 [ 49]  42.00-43.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:14 [ 51]  42.00-43.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:14 [ 53]  42.00-43.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:14 [ 55]  42.00-43.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:14 [ 57]  42.00-43.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:14 [ 59]  42.00-43.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:14 [ 61]  42.00-43.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:14 [ 63]  42.00-43.00  sec  1.75 MBytes  14.7 Mbits/sec                  
+22:43:14 [SUM]  42.00-43.00  sec  82.4 MBytes   690 Mbits/sec                  
+22:43:15 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:15 [  5]  43.00-44.00  sec  3.38 MBytes  28.4 Mbits/sec                  
+22:43:15 [  7]  43.00-44.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:15 [  9]  43.00-44.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:15 [ 11]  43.00-44.00  sec  3.62 MBytes  30.5 Mbits/sec                  
+22:43:15 [ 13]  43.00-44.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:43:15 [ 15]  43.00-44.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:15 [ 17]  43.00-44.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:15 [ 19]  43.00-44.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:15 [ 21]  43.00-44.00  sec  6.12 MBytes  51.4 Mbits/sec                  
+22:43:15 [ 23]  43.00-44.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:15 [ 25]  43.00-44.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:15 [ 27]  43.00-44.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:15 [ 29]  43.00-44.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:15 [ 31]  43.00-44.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:15 [ 33]  43.00-44.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:15 [ 35]  43.00-44.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:15 [ 37]  43.00-44.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:15 [ 39]  43.00-44.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:15 [ 41]  43.00-44.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:15 [ 43]  43.00-44.00  sec  2.62 MBytes  22.1 Mbits/sec                  
+22:43:15 [ 45]  43.00-44.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:15 [ 47]  43.00-44.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:15 [ 49]  43.00-44.00  sec  2.12 MBytes  17.9 Mbits/sec                  
+22:43:15 [ 51]  43.00-44.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:15 [ 53]  43.00-44.00  sec  2.62 MBytes  22.1 Mbits/sec                  
+22:43:15 [ 55]  43.00-44.00  sec  2.62 MBytes  22.1 Mbits/sec                  
+22:43:15 [ 57]  43.00-44.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:15 [ 59]  43.00-44.00  sec  5.25 MBytes  44.1 Mbits/sec                  
+22:43:15 [ 61]  43.00-44.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:15 [ 63]  43.00-44.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:15 [SUM]  43.00-44.00  sec  92.8 MBytes   779 Mbits/sec                  
+22:43:16 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:16 [  5]  44.00-45.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:16 [  7]  44.00-45.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:16 [  9]  44.00-45.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:16 [ 11]  44.00-45.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:43:16 [ 13]  44.00-45.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:43:16 [ 15]  44.00-45.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:16 [ 17]  44.00-45.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:16 [ 19]  44.00-45.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:16 [ 21]  44.00-45.00  sec  6.25 MBytes  52.5 Mbits/sec                  
+22:43:16 [ 23]  44.00-45.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:16 [ 25]  44.00-45.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:16 [ 27]  44.00-45.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:16 [ 29]  44.00-45.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:16 [ 31]  44.00-45.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:16 [ 33]  44.00-45.00  sec  4.50 MBytes  37.8 Mbits/sec                  
+22:43:16 [ 35]  44.00-45.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:16 [ 37]  44.00-45.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:16 [ 39]  44.00-45.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:16 [ 41]  44.00-45.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:16 [ 43]  44.00-45.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:16 [ 45]  44.00-45.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:16 [ 47]  44.00-45.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:16 [ 49]  44.00-45.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:16 [ 51]  44.00-45.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:16 [ 53]  44.00-45.00  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:16 [ 55]  44.00-45.00  sec  3.00 MBytes  25.1 Mbits/sec                  
+22:43:16 [ 57]  44.00-45.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:16 [ 59]  44.00-45.00  sec  5.50 MBytes  46.0 Mbits/sec                  
+22:43:16 [ 61]  44.00-45.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:16 [ 63]  44.00-45.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:16 [SUM]  44.00-45.00  sec   107 MBytes   900 Mbits/sec                  
+22:43:17 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:17 [  5]  45.00-46.01  sec  4.88 MBytes  40.7 Mbits/sec                  
+22:43:17 [  7]  45.00-46.01  sec  5.12 MBytes  42.8 Mbits/sec                  
+22:43:17 [  9]  45.00-46.01  sec  4.88 MBytes  40.7 Mbits/sec                  
+22:43:17 [ 11]  45.00-46.01  sec  4.88 MBytes  40.7 Mbits/sec                  
+22:43:17 [ 13]  45.00-46.01  sec  4.62 MBytes  38.6 Mbits/sec                  
+22:43:17 [ 15]  45.00-46.01  sec  3.38 MBytes  28.2 Mbits/sec                  
+22:43:17 [ 17]  45.00-46.01  sec  3.38 MBytes  28.2 Mbits/sec                  
+22:43:17 [ 19]  45.00-46.01  sec  4.88 MBytes  40.7 Mbits/sec                  
+22:43:17 [ 21]  45.00-46.01  sec  6.38 MBytes  53.2 Mbits/sec                  
+22:43:17 [ 23]  45.00-46.01  sec  4.50 MBytes  37.6 Mbits/sec                  
+22:43:17 [ 25]  45.00-46.01  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:43:17 [ 27]  45.00-46.01  sec  3.25 MBytes  27.1 Mbits/sec                  
+22:43:17 [ 29]  45.00-46.01  sec  3.12 MBytes  26.1 Mbits/sec                  
+22:43:17 [ 31]  45.00-46.01  sec  3.25 MBytes  27.1 Mbits/sec                  
+22:43:17 [ 33]  45.00-46.01  sec  5.12 MBytes  42.8 Mbits/sec                  
+22:43:17 [ 35]  45.00-46.01  sec  4.88 MBytes  40.7 Mbits/sec                  
+22:43:17 [ 37]  45.00-46.01  sec  3.75 MBytes  31.3 Mbits/sec                  
+22:43:17 [ 39]  45.00-46.01  sec  5.00 MBytes  41.8 Mbits/sec                  
+22:43:17 [ 41]  45.00-46.01  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:43:17 [ 43]  45.00-46.01  sec  3.75 MBytes  31.3 Mbits/sec                  
+22:43:17 [ 45]  45.00-46.01  sec  3.25 MBytes  27.1 Mbits/sec                  
+22:43:17 [ 47]  45.00-46.01  sec  3.75 MBytes  31.3 Mbits/sec                  
+22:43:17 [ 49]  45.00-46.01  sec  3.25 MBytes  27.1 Mbits/sec                  
+22:43:17 [ 51]  45.00-46.01  sec  5.00 MBytes  41.8 Mbits/sec                  
+22:43:17 [ 53]  45.00-46.01  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:17 [ 55]  45.00-46.01  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:17 [ 57]  45.00-46.01  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:43:17 [ 59]  45.00-46.01  sec  5.75 MBytes  48.1 Mbits/sec                  
+22:43:17 [ 61]  45.00-46.01  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:17 [ 63]  45.00-46.01  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:17 [SUM]  45.00-46.01  sec   124 MBytes  1.04 Gbits/sec                  
+22:43:18 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:18 [  5]  46.01-47.00  sec  4.62 MBytes  39.0 Mbits/sec                  
+22:43:18 [  7]  46.01-47.00  sec  4.50 MBytes  37.9 Mbits/sec                  
+22:43:18 [  9]  46.01-47.00  sec  4.50 MBytes  37.9 Mbits/sec                  
+22:43:18 [ 11]  46.01-47.00  sec  4.38 MBytes  36.9 Mbits/sec                  
+22:43:18 [ 13]  46.01-47.00  sec  4.00 MBytes  33.7 Mbits/sec                  
+22:43:18 [ 15]  46.01-47.00  sec  4.00 MBytes  33.7 Mbits/sec                  
+22:43:18 [ 17]  46.01-47.00  sec  4.00 MBytes  33.7 Mbits/sec                  
+22:43:18 [ 19]  46.01-47.00  sec  4.38 MBytes  36.9 Mbits/sec                  
+22:43:18 [ 21]  46.01-47.00  sec  5.12 MBytes  43.2 Mbits/sec                  
+22:43:18 [ 23]  46.01-47.00  sec  4.00 MBytes  33.7 Mbits/sec                  
+22:43:18 [ 25]  46.01-47.00  sec  3.50 MBytes  29.5 Mbits/sec                  
+22:43:18 [ 27]  46.01-47.00  sec  3.88 MBytes  32.7 Mbits/sec                  
+22:43:18 [ 29]  46.01-47.00  sec  3.88 MBytes  32.7 Mbits/sec                  
+22:43:18 [ 31]  46.01-47.00  sec  3.88 MBytes  32.7 Mbits/sec                  
+22:43:18 [ 33]  46.01-47.00  sec  4.50 MBytes  37.9 Mbits/sec                  
+22:43:18 [ 35]  46.01-47.00  sec  4.50 MBytes  37.9 Mbits/sec                  
+22:43:18 [ 37]  46.01-47.00  sec  3.50 MBytes  29.5 Mbits/sec                  
+22:43:18 [ 39]  46.01-47.00  sec  4.50 MBytes  37.9 Mbits/sec                  
+22:43:18 [ 41]  46.01-47.00  sec  3.62 MBytes  30.5 Mbits/sec                  
+22:43:18 [ 43]  46.01-47.00  sec  3.50 MBytes  29.5 Mbits/sec                  
+22:43:18 [ 45]  46.01-47.00  sec  3.88 MBytes  32.7 Mbits/sec                  
+22:43:18 [ 47]  46.01-47.00  sec  4.12 MBytes  34.8 Mbits/sec                  
+22:43:18 [ 49]  46.01-47.00  sec  3.75 MBytes  31.6 Mbits/sec                  
+22:43:18 [ 51]  46.01-47.00  sec  4.38 MBytes  36.9 Mbits/sec                  
+22:43:18 [ 53]  46.01-47.00  sec  3.50 MBytes  29.5 Mbits/sec                  
+22:43:18 [ 55]  46.01-47.00  sec  3.50 MBytes  29.5 Mbits/sec                  
+22:43:18 [ 57]  46.01-47.00  sec  3.50 MBytes  29.5 Mbits/sec                  
+22:43:18 [ 59]  46.01-47.00  sec  4.88 MBytes  41.1 Mbits/sec                  
+22:43:18 [ 61]  46.01-47.00  sec  3.88 MBytes  32.7 Mbits/sec                  
+22:43:18 [ 63]  46.01-47.00  sec  3.88 MBytes  32.7 Mbits/sec                  
+22:43:18 [SUM]  46.01-47.00  sec   122 MBytes  1.03 Gbits/sec                  
+22:43:19 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:19 [  5]  47.00-48.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:19 [  7]  47.00-48.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:19 [  9]  47.00-48.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:19 [ 11]  47.00-48.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:19 [ 13]  47.00-48.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:19 [ 15]  47.00-48.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:19 [ 17]  47.00-48.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:19 [ 19]  47.00-48.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:19 [ 21]  47.00-48.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:19 [ 23]  47.00-48.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:19 [ 25]  47.00-48.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:19 [ 27]  47.00-48.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:19 [ 29]  47.00-48.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:19 [ 31]  47.00-48.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:19 [ 33]  47.00-48.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:19 [ 35]  47.00-48.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:19 [ 37]  47.00-48.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:19 [ 39]  47.00-48.00  sec  4.25 MBytes  35.6 Mbits/sec                  
+22:43:19 [ 41]  47.00-48.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:19 [ 43]  47.00-48.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:19 [ 45]  47.00-48.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:19 [ 47]  47.00-48.00  sec  4.88 MBytes  40.8 Mbits/sec                  
+22:43:19 [ 49]  47.00-48.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:19 [ 51]  47.00-48.00  sec  4.25 MBytes  35.6 Mbits/sec                  
+22:43:19 [ 53]  47.00-48.00  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:19 [ 55]  47.00-48.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:19 [ 57]  47.00-48.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:19 [ 59]  47.00-48.00  sec  4.00 MBytes  33.5 Mbits/sec                  
+22:43:19 [ 61]  47.00-48.00  sec  4.88 MBytes  40.8 Mbits/sec                  
+22:43:19 [ 63]  47.00-48.00  sec  4.88 MBytes  40.8 Mbits/sec                  
+22:43:19 [SUM]  47.00-48.00  sec   124 MBytes  1.04 Gbits/sec                  
+22:43:20 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:20 [  5]  48.00-49.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:20 [  7]  48.00-49.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:43:20 [  9]  48.00-49.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:20 [ 11]  48.00-49.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:20 [ 13]  48.00-49.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:20 [ 15]  48.00-49.00  sec  6.00 MBytes  50.3 Mbits/sec                  
+22:43:20 [ 17]  48.00-49.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:43:20 [ 19]  48.00-49.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:20 [ 21]  48.00-49.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:20 [ 23]  48.00-49.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:20 [ 25]  48.00-49.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:20 [ 27]  48.00-49.00  sec  6.00 MBytes  50.3 Mbits/sec                  
+22:43:20 [ 29]  48.00-49.00  sec  6.25 MBytes  52.4 Mbits/sec                  
+22:43:20 [ 31]  48.00-49.00  sec  6.00 MBytes  50.3 Mbits/sec                  
+22:43:20 [ 33]  48.00-49.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:43:20 [ 35]  48.00-49.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:20 [ 37]  48.00-49.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:20 [ 39]  48.00-49.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:20 [ 41]  48.00-49.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:20 [ 43]  48.00-49.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:20 [ 45]  48.00-49.00  sec  6.00 MBytes  50.3 Mbits/sec                  
+22:43:20 [ 47]  48.00-49.00  sec  6.12 MBytes  51.5 Mbits/sec                  
+22:43:20 [ 49]  48.00-49.00  sec  6.12 MBytes  51.5 Mbits/sec                  
+22:43:20 [ 51]  48.00-49.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:43:20 [ 53]  48.00-49.00  sec  3.38 MBytes  28.4 Mbits/sec                  
+22:43:20 [ 55]  48.00-49.00  sec  3.38 MBytes  28.4 Mbits/sec                  
+22:43:20 [ 57]  48.00-49.00  sec  3.38 MBytes  28.4 Mbits/sec                  
+22:43:20 [ 59]  48.00-49.00  sec  3.88 MBytes  32.6 Mbits/sec                  
+22:43:20 [ 61]  48.00-49.00  sec  6.12 MBytes  51.5 Mbits/sec                  
+22:43:20 [ 63]  48.00-49.00  sec  6.25 MBytes  52.5 Mbits/sec                  
+22:43:20 [SUM]  48.00-49.00  sec   134 MBytes  1.13 Gbits/sec                  
+22:43:21 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:21 [  5]  49.00-50.00  sec  4.00 MBytes  33.4 Mbits/sec                  
+22:43:21 [  7]  49.00-50.00  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:43:21 [  9]  49.00-50.00  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:43:21 [ 11]  49.00-50.00  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:43:21 [ 13]  49.00-50.00  sec  3.12 MBytes  26.1 Mbits/sec                  
+22:43:21 [ 15]  49.00-50.00  sec  6.75 MBytes  56.4 Mbits/sec                  
+22:43:21 [ 17]  49.00-50.00  sec  6.62 MBytes  55.4 Mbits/sec                  
+22:43:21 [ 19]  49.00-50.00  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:43:21 [ 21]  49.00-50.00  sec  3.50 MBytes  29.3 Mbits/sec                  
+22:43:21 [ 23]  49.00-50.00  sec  3.12 MBytes  26.1 Mbits/sec                  
+22:43:21 [ 25]  49.00-50.00  sec  3.38 MBytes  28.2 Mbits/sec                  
+22:43:21 [ 27]  49.00-50.00  sec  6.75 MBytes  56.4 Mbits/sec                  
+22:43:21 [ 29]  49.00-50.00  sec  7.12 MBytes  59.6 Mbits/sec                  
+22:43:21 [ 31]  49.00-50.00  sec  7.00 MBytes  58.5 Mbits/sec                  
+22:43:21 [ 33]  49.00-50.00  sec  3.62 MBytes  30.3 Mbits/sec                  
+22:43:21 [ 35]  49.00-50.00  sec  3.75 MBytes  31.3 Mbits/sec                  
+22:43:21 [ 37]  49.00-50.00  sec  3.38 MBytes  28.2 Mbits/sec                  
+22:43:21 [ 39]  49.00-50.00  sec  3.88 MBytes  32.4 Mbits/sec                  
+22:43:21 [ 41]  49.00-50.00  sec  3.12 MBytes  26.1 Mbits/sec                  
+22:43:21 [ 43]  49.00-50.00  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:21 [ 45]  49.00-50.00  sec  6.75 MBytes  56.4 Mbits/sec                  
+22:43:21 [ 47]  49.00-50.00  sec  6.62 MBytes  55.4 Mbits/sec                  
+22:43:21 [ 49]  49.00-50.00  sec  6.88 MBytes  57.5 Mbits/sec                  
+22:43:21 [ 51]  49.00-50.00  sec  3.75 MBytes  31.3 Mbits/sec                  
+22:43:21 [ 53]  49.00-50.00  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:21 [ 55]  49.00-50.00  sec  3.12 MBytes  26.1 Mbits/sec                  
+22:43:21 [ 57]  49.00-50.01  sec  3.25 MBytes  26.9 Mbits/sec                  
+22:43:21 [ 59]  49.00-50.01  sec  3.38 MBytes  28.0 Mbits/sec                  
+22:43:21 [ 61]  49.00-50.01  sec  6.88 MBytes  57.0 Mbits/sec                  
+22:43:21 [ 63]  49.00-50.01  sec  7.12 MBytes  59.0 Mbits/sec                  
+22:43:21 [SUM]  49.00-50.00  sec   138 MBytes  1.15 Gbits/sec                  
+22:43:22 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:22 [  5]  50.00-51.00  sec  3.25 MBytes  27.4 Mbits/sec                  
+22:43:22 [  7]  50.00-51.00  sec  3.12 MBytes  26.3 Mbits/sec                  
+22:43:22 [  9]  50.00-51.00  sec  3.25 MBytes  27.4 Mbits/sec                  
+22:43:22 [ 11]  50.00-51.00  sec  3.25 MBytes  27.4 Mbits/sec                  
+22:43:22 [ 13]  50.00-51.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:22 [ 15]  50.00-51.00  sec  6.00 MBytes  50.5 Mbits/sec                  
+22:43:22 [ 17]  50.00-51.00  sec  5.88 MBytes  49.5 Mbits/sec                  
+22:43:22 [ 19]  50.00-51.00  sec  3.25 MBytes  27.4 Mbits/sec                  
+22:43:22 [ 21]  50.00-51.00  sec  2.88 MBytes  24.2 Mbits/sec                  
+22:43:22 [ 23]  50.00-51.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:22 [ 25]  50.00-51.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:22 [ 27]  50.00-51.00  sec  6.25 MBytes  52.6 Mbits/sec                  
+22:43:22 [ 29]  50.00-51.00  sec  6.50 MBytes  54.7 Mbits/sec                  
+22:43:22 [ 31]  50.00-51.00  sec  6.12 MBytes  51.6 Mbits/sec                  
+22:43:22 [ 33]  50.00-51.00  sec  3.00 MBytes  25.3 Mbits/sec                  
+22:43:22 [ 35]  50.00-51.00  sec  3.50 MBytes  29.5 Mbits/sec                  
+22:43:22 [ 37]  50.00-51.00  sec  3.00 MBytes  25.3 Mbits/sec                  
+22:43:22 [ 39]  50.00-51.00  sec  3.50 MBytes  29.5 Mbits/sec                  
+22:43:22 [ 41]  50.00-51.00  sec  3.00 MBytes  25.3 Mbits/sec                  
+22:43:22 [ 43]  50.00-51.00  sec  3.12 MBytes  26.3 Mbits/sec                  
+22:43:22 [ 45]  50.00-51.00  sec  6.12 MBytes  51.6 Mbits/sec                  
+22:43:22 [ 47]  50.00-51.00  sec  5.75 MBytes  48.4 Mbits/sec                  
+22:43:22 [ 49]  50.00-51.00  sec  5.88 MBytes  49.5 Mbits/sec                  
+22:43:22 [ 51]  50.00-51.00  sec  3.38 MBytes  28.4 Mbits/sec                  
+22:43:22 [ 53]  50.00-51.00  sec  2.88 MBytes  24.2 Mbits/sec                  
+22:43:22 [ 55]  50.00-51.00  sec  2.88 MBytes  24.2 Mbits/sec                  
+22:43:22 [ 57]  50.01-51.00  sec  2.75 MBytes  23.4 Mbits/sec                  
+22:43:22 [ 59]  50.01-51.00  sec  2.88 MBytes  24.4 Mbits/sec                  
+22:43:22 [ 61]  50.01-51.00  sec  6.25 MBytes  53.1 Mbits/sec                  
+22:43:22 [ 63]  50.01-51.00  sec  6.25 MBytes  53.1 Mbits/sec                  
+22:43:22 [SUM]  50.00-51.00  sec   122 MBytes  1.03 Gbits/sec                  
+22:43:23 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:23 [  5]  51.00-52.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:23 [  7]  51.00-52.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:23 [  9]  51.00-52.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:23 [ 11]  51.00-52.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:23 [ 13]  51.00-52.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:23 [ 15]  51.00-52.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:23 [ 17]  51.00-52.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:23 [ 19]  51.00-52.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:23 [ 21]  51.00-52.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:23 [ 23]  51.00-52.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:23 [ 25]  51.00-52.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:23 [ 27]  51.00-52.00  sec  5.00 MBytes  42.0 Mbits/sec                  
+22:43:23 [ 29]  51.00-52.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:23 [ 31]  51.00-52.00  sec  5.00 MBytes  42.0 Mbits/sec                  
+22:43:23 [ 33]  51.00-52.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:23 [ 35]  51.00-52.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:23 [ 37]  51.00-52.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:23 [ 39]  51.00-52.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:23 [ 41]  51.00-52.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:23 [ 43]  51.00-52.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:23 [ 45]  51.00-52.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:23 [ 47]  51.00-52.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:23 [ 49]  51.00-52.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:23 [ 51]  51.00-52.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:23 [ 53]  51.00-52.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:23 [ 55]  51.00-52.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:23 [ 57]  51.00-52.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:23 [ 59]  51.00-52.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:23 [ 61]  51.00-52.00  sec  5.00 MBytes  42.0 Mbits/sec                  
+22:43:23 [ 63]  51.00-52.00  sec  5.00 MBytes  42.0 Mbits/sec                  
+22:43:23 [SUM]  51.00-52.00  sec  97.1 MBytes   815 Mbits/sec                  
+22:43:24 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:24 [  5]  52.00-53.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:24 [  7]  52.00-53.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:43:24 [  9]  52.00-53.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:43:24 [ 11]  52.00-53.00  sec  1.12 MBytes  9.43 Mbits/sec                  
+22:43:24 [ 13]  52.00-53.00  sec   512 KBytes  4.19 Mbits/sec                  
+22:43:24 [ 15]  52.00-53.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:24 [ 17]  52.00-53.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:24 [ 19]  52.00-53.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:24 [ 21]  52.00-53.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:43:24 [ 23]  52.00-53.00  sec   768 KBytes  6.29 Mbits/sec                  
+22:43:24 [ 25]  52.00-53.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:43:24 [ 27]  52.00-53.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:24 [ 29]  52.00-53.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:24 [ 31]  52.00-53.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:24 [ 33]  52.00-53.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:43:24 [ 35]  52.00-53.00  sec   896 KBytes  7.34 Mbits/sec                  
+22:43:24 [ 37]  52.00-53.00  sec   640 KBytes  5.24 Mbits/sec                  
+22:43:24 [ 39]  52.00-53.00  sec  1.12 MBytes  9.43 Mbits/sec                  
+22:43:24 [ 41]  52.00-53.00  sec  1.12 MBytes  9.43 Mbits/sec                  
+22:43:24 [ 43]  52.00-53.00  sec  1.12 MBytes  9.43 Mbits/sec                  
+22:43:24 [ 45]  52.00-53.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:24 [ 47]  52.00-53.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:24 [ 49]  52.00-53.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:24 [ 51]  52.00-53.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:24 [ 53]  52.00-53.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:43:24 [ 55]  52.00-53.00  sec  1.12 MBytes  9.43 Mbits/sec                  
+22:43:24 [ 57]  52.00-53.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:43:24 [ 59]  52.00-53.00  sec  1.00 MBytes  8.39 Mbits/sec                  
+22:43:24 [ 61]  52.00-53.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:24 [ 63]  52.00-53.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:24 [SUM]  52.00-53.00  sec  65.8 MBytes   551 Mbits/sec                  
+22:43:25 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:25 [  5]  53.00-54.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:25 [  7]  53.00-54.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:25 [  9]  53.00-54.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:25 [ 11]  53.00-54.00  sec  3.50 MBytes  29.3 Mbits/sec                  
+22:43:25 [ 13]  53.00-54.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:25 [ 15]  53.00-54.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:25 [ 17]  53.00-54.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:25 [ 19]  53.00-54.00  sec  3.75 MBytes  31.4 Mbits/sec                  
+22:43:25 [ 21]  53.00-54.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:25 [ 23]  53.00-54.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:25 [ 25]  53.00-54.00  sec  3.50 MBytes  29.3 Mbits/sec                  
+22:43:25 [ 27]  53.00-54.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:25 [ 29]  53.00-54.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:25 [ 31]  53.00-54.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:25 [ 33]  53.00-54.00  sec  3.75 MBytes  31.4 Mbits/sec                  
+22:43:25 [ 35]  53.00-54.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:25 [ 37]  53.00-54.00  sec  4.00 MBytes  33.5 Mbits/sec                  
+22:43:25 [ 39]  53.00-54.00  sec  3.75 MBytes  31.4 Mbits/sec                  
+22:43:25 [ 41]  53.00-54.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:25 [ 43]  53.00-54.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:25 [ 45]  53.00-54.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:25 [ 47]  53.00-54.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:25 [ 49]  53.00-54.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:25 [ 51]  53.00-54.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:25 [ 53]  53.00-54.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:25 [ 55]  53.00-54.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:25 [ 57]  53.00-54.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:25 [ 59]  53.00-54.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:25 [ 61]  53.00-54.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:25 [ 63]  53.00-54.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:25 [SUM]  53.00-54.00  sec   119 MBytes   996 Mbits/sec                  
+22:43:26 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:26 [  5]  54.00-55.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:26 [  7]  54.00-55.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:26 [  9]  54.00-55.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:26 [ 11]  54.00-55.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:26 [ 13]  54.00-55.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:26 [ 15]  54.00-55.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:26 [ 17]  54.00-55.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:43:26 [ 19]  54.00-55.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:26 [ 21]  54.00-55.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:26 [ 23]  54.00-55.00  sec  1.88 MBytes  15.7 Mbits/sec                  
+22:43:26 [ 25]  54.00-55.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:26 [ 27]  54.00-55.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:26 [ 29]  54.00-55.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:26 [ 31]  54.00-55.00  sec  5.00 MBytes  42.0 Mbits/sec                  
+22:43:26 [ 33]  54.00-55.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:26 [ 35]  54.00-55.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:26 [ 37]  54.00-55.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:26 [ 39]  54.00-55.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:26 [ 41]  54.00-55.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:26 [ 43]  54.00-55.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:26 [ 45]  54.00-55.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:26 [ 47]  54.00-55.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:26 [ 49]  54.00-55.00  sec  4.50 MBytes  37.8 Mbits/sec                  
+22:43:26 [ 51]  54.00-55.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:26 [ 53]  54.00-55.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:26 [ 55]  54.00-55.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:26 [ 57]  54.00-55.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:26 [ 59]  54.00-55.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:26 [ 61]  54.00-55.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:26 [ 63]  54.00-55.00  sec  4.75 MBytes  39.9 Mbits/sec                  
+22:43:26 [SUM]  54.00-55.00  sec  92.8 MBytes   778 Mbits/sec                  
+22:43:27 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:27 [  5]  55.00-56.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:27 [  7]  55.00-56.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:27 [  9]  55.00-56.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:27 [ 11]  55.00-56.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:27 [ 13]  55.00-56.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:27 [ 15]  55.00-56.00  sec  4.50 MBytes  37.8 Mbits/sec                  
+22:43:27 [ 17]  55.00-56.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:27 [ 19]  55.00-56.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:27 [ 21]  55.00-56.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:27 [ 23]  55.00-56.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:27 [ 25]  55.00-56.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:27 [ 27]  55.00-56.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:27 [ 29]  55.00-56.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:27 [ 31]  55.00-56.00  sec  4.50 MBytes  37.8 Mbits/sec                  
+22:43:27 [ 33]  55.00-56.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:27 [ 35]  55.00-56.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:27 [ 37]  55.00-56.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:27 [ 39]  55.00-56.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:27 [ 41]  55.00-56.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:27 [ 43]  55.00-56.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:27 [ 45]  55.00-56.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:27 [ 47]  55.00-56.00  sec  4.25 MBytes  35.7 Mbits/sec                  
+22:43:27 [ 49]  55.00-56.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:27 [ 51]  55.00-56.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:27 [ 53]  55.00-56.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:27 [ 55]  55.00-56.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:27 [ 57]  55.00-56.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:27 [ 59]  55.00-56.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:27 [ 61]  55.00-56.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:27 [ 63]  55.00-56.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:27 [SUM]  55.00-56.00  sec  93.9 MBytes   788 Mbits/sec                  
+22:43:28 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:28 [  5]  56.00-57.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:28 [  7]  56.00-57.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:28 [  9]  56.00-57.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:28 [ 11]  56.00-57.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:28 [ 13]  56.00-57.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:28 [ 15]  56.00-57.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:28 [ 17]  56.00-57.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:28 [ 19]  56.00-57.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:28 [ 21]  56.00-57.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:28 [ 23]  56.00-57.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:28 [ 25]  56.00-57.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:28 [ 27]  56.00-57.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:28 [ 29]  56.00-57.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:28 [ 31]  56.00-57.00  sec  4.88 MBytes  40.9 Mbits/sec                  
+22:43:28 [ 33]  56.00-57.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:28 [ 35]  56.00-57.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:28 [ 37]  56.00-57.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:28 [ 39]  56.00-57.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:28 [ 41]  56.00-57.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:28 [ 43]  56.00-57.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:28 [ 45]  56.00-57.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:28 [ 47]  56.00-57.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:28 [ 49]  56.00-57.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:28 [ 51]  56.00-57.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:28 [ 53]  56.00-57.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:28 [ 55]  56.00-57.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:28 [ 57]  56.00-57.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:28 [ 59]  56.00-57.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:28 [ 61]  56.00-57.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:28 [ 63]  56.00-57.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:28 [SUM]  56.00-57.00  sec  95.0 MBytes   797 Mbits/sec                  
+22:43:29 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:29 [  5]  57.00-58.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:29 [  7]  57.00-58.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:29 [  9]  57.00-58.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:29 [ 11]  57.00-58.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:29 [ 13]  57.00-58.00  sec  1.12 MBytes  9.43 Mbits/sec                  
+22:43:29 [ 15]  57.00-58.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:29 [ 17]  57.00-58.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:29 [ 19]  57.00-58.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:29 [ 21]  57.00-58.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:29 [ 23]  57.00-58.00  sec   768 KBytes  6.29 Mbits/sec                  
+22:43:29 [ 25]  57.00-58.00  sec  1.50 MBytes  12.6 Mbits/sec                  
+22:43:29 [ 27]  57.00-58.00  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:29 [ 29]  57.00-58.00  sec  4.00 MBytes  33.5 Mbits/sec                  
+22:43:29 [ 31]  57.00-58.00  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:29 [ 33]  57.00-58.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:29 [ 35]  57.00-58.00  sec  1.38 MBytes  11.5 Mbits/sec                  
+22:43:29 [ 37]  57.00-58.00  sec   896 KBytes  7.33 Mbits/sec                  
+22:43:29 [ 39]  57.00-58.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:29 [ 41]  57.00-58.00  sec   768 KBytes  6.29 Mbits/sec                  
+22:43:29 [ 43]  57.00-58.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:29 [ 45]  57.00-58.00  sec  4.50 MBytes  37.7 Mbits/sec                  
+22:43:29 [ 47]  57.00-58.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:29 [ 49]  57.00-58.00  sec  3.25 MBytes  27.2 Mbits/sec                  
+22:43:29 [ 51]  57.00-58.00  sec  1.62 MBytes  13.6 Mbits/sec                  
+22:43:29 [ 53]  57.00-58.00  sec  1.00 MBytes  8.38 Mbits/sec                  
+22:43:29 [ 55]  57.00-58.00  sec  1.25 MBytes  10.5 Mbits/sec                  
+22:43:29 [ 57]  57.00-58.00  sec  2.00 MBytes  16.8 Mbits/sec                  
+22:43:29 [ 59]  57.00-58.00  sec  1.00 MBytes  8.38 Mbits/sec                  
+22:43:29 [ 61]  57.00-58.00  sec  4.75 MBytes  39.8 Mbits/sec                  
+22:43:29 [ 63]  57.00-58.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:29 [SUM]  57.00-58.00  sec  62.8 MBytes   526 Mbits/sec                  
+22:43:30 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:30 [  5]  58.00-59.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:43:30 [  7]  58.00-59.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:30 [  9]  58.00-59.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:30 [ 11]  58.00-59.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:30 [ 13]  58.00-59.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:30 [ 15]  58.00-59.00  sec  5.25 MBytes  44.1 Mbits/sec                  
+22:43:30 [ 17]  58.00-59.00  sec  5.62 MBytes  47.2 Mbits/sec                  
+22:43:30 [ 19]  58.00-59.00  sec  3.88 MBytes  32.5 Mbits/sec                  
+22:43:30 [ 21]  58.00-59.00  sec  3.00 MBytes  25.2 Mbits/sec                  
+22:43:30 [ 23]  58.00-59.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:30 [ 25]  58.00-59.00  sec  3.12 MBytes  26.2 Mbits/sec                  
+22:43:30 [ 27]  58.00-59.00  sec  5.00 MBytes  42.0 Mbits/sec                  
+22:43:30 [ 29]  58.00-59.00  sec  6.00 MBytes  50.4 Mbits/sec                  
+22:43:30 [ 31]  58.00-59.00  sec  5.88 MBytes  49.3 Mbits/sec                  
+22:43:30 [ 33]  58.00-59.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:30 [ 35]  58.00-59.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:30 [ 37]  58.00-59.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:43:30 [ 39]  58.00-59.00  sec  3.75 MBytes  31.5 Mbits/sec                  
+22:43:30 [ 41]  58.00-59.00  sec  3.62 MBytes  30.4 Mbits/sec                  
+22:43:30 [ 43]  58.00-59.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:30 [ 45]  58.00-59.00  sec  6.62 MBytes  55.6 Mbits/sec                  
+22:43:30 [ 47]  58.00-59.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:30 [ 49]  58.00-59.00  sec  5.62 MBytes  47.2 Mbits/sec                  
+22:43:30 [ 51]  58.00-59.00  sec  4.00 MBytes  33.6 Mbits/sec                  
+22:43:30 [ 53]  58.00-59.00  sec  3.50 MBytes  29.4 Mbits/sec                  
+22:43:30 [ 55]  58.00-59.00  sec  3.38 MBytes  28.3 Mbits/sec                  
+22:43:30 [ 57]  58.00-59.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:30 [ 59]  58.00-59.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:30 [ 61]  58.00-59.00  sec  10.2 MBytes  86.0 Mbits/sec                  
+22:43:30 [ 63]  58.00-59.00  sec  3.25 MBytes  27.3 Mbits/sec                  
+22:43:30 [SUM]  58.00-59.00  sec   125 MBytes  1.05 Gbits/sec                  
+22:43:32 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:32 [  5]  59.00-60.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:32 [  7]  59.00-60.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:32 [  9]  59.00-60.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:32 [ 11]  59.00-60.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:32 [ 13]  59.00-60.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:32 [ 15]  59.00-60.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:32 [ 17]  59.00-60.00  sec  4.38 MBytes  36.7 Mbits/sec                  
+22:43:32 [ 19]  59.00-60.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:32 [ 21]  59.00-60.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:32 [ 23]  59.00-60.00  sec  2.12 MBytes  17.8 Mbits/sec                  
+22:43:32 [ 25]  59.00-60.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:32 [ 27]  59.00-60.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:32 [ 29]  59.00-60.00  sec  5.38 MBytes  45.1 Mbits/sec                  
+22:43:32 [ 31]  59.00-60.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:32 [ 33]  59.00-60.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:32 [ 35]  59.00-60.00  sec  2.75 MBytes  23.1 Mbits/sec                  
+22:43:32 [ 37]  59.00-60.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:32 [ 39]  59.00-60.00  sec  2.88 MBytes  24.1 Mbits/sec                  
+22:43:32 [ 41]  59.00-60.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:32 [ 43]  59.00-60.00  sec  2.25 MBytes  18.9 Mbits/sec                  
+22:43:32 [ 45]  59.00-60.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:32 [ 47]  59.00-60.00  sec  4.12 MBytes  34.6 Mbits/sec                  
+22:43:32 [ 49]  59.00-60.00  sec  4.62 MBytes  38.8 Mbits/sec                  
+22:43:32 [ 51]  59.00-60.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:32 [ 53]  59.00-60.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:32 [ 55]  59.00-60.00  sec  2.62 MBytes  22.0 Mbits/sec                  
+22:43:32 [ 57]  59.00-60.00  sec  2.50 MBytes  21.0 Mbits/sec                  
+22:43:32 [ 59]  59.00-60.00  sec  2.38 MBytes  19.9 Mbits/sec                  
+22:43:32 [ 61]  59.00-60.00  sec  5.12 MBytes  43.0 Mbits/sec                  
+22:43:32 [ 63]  59.00-60.00  sec  5.00 MBytes  41.9 Mbits/sec                  
+22:43:32 [SUM]  59.00-60.00  sec  97.8 MBytes   820 Mbits/sec                  
+22:43:32 - - - - - - - - - - - - - - - - - - - - - - - - -
+22:43:32 [ ID] Interval           Transfer     Bitrate         Retr
+22:43:32 [  5]   0.00-60.09  sec   275 MBytes  38.4 Mbits/sec  2457            sender
+22:43:32 [  5]   0.00-60.00  sec   272 MBytes  38.1 Mbits/sec                  receiver
+22:43:32 [  7]   0.00-60.09  sec   214 MBytes  29.9 Mbits/sec  1629            sender
+22:43:32 [  7]   0.00-60.00  sec   211 MBytes  29.5 Mbits/sec                  receiver
+22:43:32 [  9]   0.00-60.09  sec   194 MBytes  27.2 Mbits/sec  414            sender
+22:43:32 [  9]   0.00-60.00  sec   192 MBytes  26.8 Mbits/sec                  receiver
+22:43:32 [ 11]   0.00-60.09  sec   329 MBytes  45.9 Mbits/sec  1293            sender
+22:43:32 [ 11]   0.00-60.00  sec   326 MBytes  45.6 Mbits/sec                  receiver
+22:43:32 [ 13]   0.00-60.09  sec   260 MBytes  36.2 Mbits/sec  1057            sender
+22:43:32 [ 13]   0.00-60.00  sec   256 MBytes  35.8 Mbits/sec                  receiver
+22:43:32 [ 15]   0.00-60.09  sec   253 MBytes  35.3 Mbits/sec  1451            sender
+22:43:32 [ 15]   0.00-60.00  sec   250 MBytes  34.9 Mbits/sec                  receiver
+22:43:32 [ 17]   0.00-60.09  sec   215 MBytes  30.1 Mbits/sec  890            sender
+22:43:32 [ 17]   0.00-60.00  sec   212 MBytes  29.6 Mbits/sec                  receiver
+22:43:32 [ 19]   0.00-60.09  sec   212 MBytes  29.6 Mbits/sec  674            sender
+22:43:32 [ 19]   0.00-60.00  sec   210 MBytes  29.3 Mbits/sec                  receiver
+22:43:32 [ 21]   0.00-60.09  sec   342 MBytes  47.8 Mbits/sec  2647            sender
+22:43:32 [ 21]   0.00-60.00  sec   339 MBytes  47.3 Mbits/sec                  receiver
+22:43:32 [ 23]   0.00-60.09  sec   202 MBytes  28.2 Mbits/sec  1131            sender
+22:43:32 [ 23]   0.00-60.00  sec   199 MBytes  27.8 Mbits/sec                  receiver
+22:43:32 [ 25]   0.00-60.09  sec   126 MBytes  17.5 Mbits/sec  615            sender
+22:43:32 [ 25]   0.00-60.00  sec   122 MBytes  17.1 Mbits/sec                  receiver
+22:43:32 [ 27]   0.00-60.09  sec   205 MBytes  28.7 Mbits/sec  1450            sender
+22:43:32 [ 27]   0.00-60.00  sec   202 MBytes  28.2 Mbits/sec                  receiver
+22:43:32 [ 29]   0.00-60.09  sec   175 MBytes  24.4 Mbits/sec  1526            sender
+22:43:32 [ 29]   0.00-60.00  sec   172 MBytes  24.0 Mbits/sec                  receiver
+22:43:32 [ 31]   0.00-60.09  sec   211 MBytes  29.4 Mbits/sec  1719            sender
+22:43:32 [ 31]   0.00-60.00  sec   208 MBytes  29.0 Mbits/sec                  receiver
+22:43:32 [ 33]   0.00-60.09  sec   355 MBytes  49.6 Mbits/sec  948            sender
+22:43:32 [ 33]   0.00-60.00  sec   353 MBytes  49.3 Mbits/sec                  receiver
+22:43:32 [ 35]   0.00-60.09  sec   189 MBytes  26.4 Mbits/sec  435            sender
+22:43:32 [ 35]   0.00-60.00  sec   186 MBytes  26.0 Mbits/sec                  receiver
+22:43:32 [ 37]   0.00-60.09  sec   164 MBytes  22.9 Mbits/sec  1503            sender
+22:43:32 [ 37]   0.00-60.00  sec   161 MBytes  22.6 Mbits/sec                  receiver
+22:43:32 [ 39]   0.00-60.09  sec   168 MBytes  23.5 Mbits/sec  558            sender
+22:43:32 [ 39]   0.00-60.00  sec   164 MBytes  23.0 Mbits/sec                  receiver
+22:43:32 [ 41]   0.00-60.09  sec   114 MBytes  15.9 Mbits/sec  523            sender
+22:43:32 [ 41]   0.00-60.00  sec   112 MBytes  15.6 Mbits/sec                  receiver
+22:43:32 [ 43]   0.00-60.09  sec   111 MBytes  15.5 Mbits/sec  448            sender
+22:43:32 [ 43]   0.00-60.00  sec   108 MBytes  15.2 Mbits/sec                  receiver
+22:43:32 [ 45]   0.00-60.09  sec   213 MBytes  29.7 Mbits/sec  701            sender
+22:43:32 [ 45]   0.00-60.00  sec   209 MBytes  29.3 Mbits/sec                  receiver
+22:43:32 [ 47]   0.00-60.09  sec   230 MBytes  32.0 Mbits/sec  1068            sender
+22:43:32 [ 47]   0.00-60.00  sec   227 MBytes  31.7 Mbits/sec                  receiver
+22:43:32 [ 49]   0.00-60.09  sec   157 MBytes  22.0 Mbits/sec  536            sender
+22:43:32 [ 49]   0.00-60.00  sec   154 MBytes  21.5 Mbits/sec                  receiver
+22:43:32 [ 51]   0.00-60.09  sec   163 MBytes  22.7 Mbits/sec  508            sender
+22:43:32 [ 51]   0.00-60.00  sec   159 MBytes  22.3 Mbits/sec                  receiver
+22:43:32 [ 53]   0.00-60.09  sec   178 MBytes  24.8 Mbits/sec  1251            sender
+22:43:32 [ 53]   0.00-60.00  sec   175 MBytes  24.4 Mbits/sec                  receiver
+22:43:32 [ 55]   0.00-60.09  sec   157 MBytes  22.0 Mbits/sec  1298            sender
+22:43:32 [ 55]   0.00-60.00  sec   154 MBytes  21.5 Mbits/sec                  receiver
+22:43:32 [ 57]   0.00-60.09  sec   131 MBytes  18.3 Mbits/sec  510            sender
+22:43:32 [ 57]   0.00-60.00  sec   128 MBytes  17.9 Mbits/sec                  receiver
+22:43:32 [ 59]   0.00-60.09  sec   384 MBytes  53.6 Mbits/sec  967            sender
+22:43:32 [ 59]   0.00-60.00  sec   381 MBytes  53.2 Mbits/sec                  receiver
+22:43:32 [ 61]   0.00-60.09  sec   164 MBytes  22.9 Mbits/sec  427            sender
+22:43:32 [ 61]   0.00-60.00  sec   161 MBytes  22.5 Mbits/sec                  receiver
+22:43:32 [ 63]   0.00-60.09  sec   178 MBytes  24.9 Mbits/sec  1344            sender
+22:43:32 [ 63]   0.00-60.00  sec   176 MBytes  24.6 Mbits/sec                  receiver
+22:43:32 [SUM]   0.00-60.09  sec  6.12 GBytes   875 Mbits/sec  31978             sender
+22:43:32 [SUM]   0.00-60.00  sec  6.03 GBytes   864 Mbits/sec                  receiver
+22:43:32 
+22:43:32 iperf Done.

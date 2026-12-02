@@ -1,0 +1,214 @@
+== lib.sh a94713a07676  RUN=wf1 RAW=rawwf1
+== setup 02:44:08 wgdual wgdual 0.3.0 1dd90328
+client92 기존 wgdA/B 0 wgdual 0 iperf 0 mf 0 hash_policy 1
+  tc 스냅샷 줄 8
+server93 기존 wgdA/B 0 wgdual 0 iperf 0 mf 0 hash_policy 1
+  tc 스냅샷 줄 8
+== check 02:44:14
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+5 packets transmitted, 5 received, 0% packet loss, time 1203ms rtt min/avg/max/mdev = 60.456/60.498/60.570/0.038 ms
+  server93 managed: 10.88.1.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+  client92 managed: 10.90.0.0/24 proto 244 scope link 	nexthop dev wgdA weight 1 	nexthop dev wgdB weight 1 
+Connection timed out during banner exchange
+Connection to UNKNOWN port 65535 timed out
+== .91 br-loss 
+  br-loss UP
+== F1_Bphys_dn 02:44:58
+  02:45:19.276 down: rsr $C "ip link set enp1s0 down"
+  C managed: 10.90.0.0/24 dev wgdA proto 244 scope link 
+  S managed: 10.88.1.0/24 dev wgdA proto 244 scope link 
+  단절 중 C→S 터널 UDP 카운터(nic/port:pkts): enp4s0/dpt:51911:217969 enp4s0/dpt:51912:0 enp1s0/dpt:51911:0 enp1s0/dpt:51912:34296 
+  02:45:39.412 up: rsr $C "ip link set enp1s0 up"
+  C managed: 10.90.0.0/24 dev wgdA proto 244 scope link 
+  초별 합계(Mbps): 75 101 89 99 103 110 109 109 101 109 106 86 82 83 71 64 67 30 48 76 72 57 50 45 52 54 43 51 57 56 51 51 46 47 44 47 39 40 46 50 42 43 47 49 34 40 45 46 48 38 44 50 48 32 38 42 44 45 48 51 54 59 65 76 99 112 111 91 99 102 
+  02:46:12 [SUM] 0.00-70.00 sec 4.38 GBytes 537 Mbits/sec receiver
+  ping: 700 packets transmitted, 699 received, 0.142857% packet loss, time 70598ms · 빠진 구간(s): 25.5~25.5 
+  서버 송신 A 4373 MB · B 677 MB
+    client92 [2026-11-30 02:45:03.394][WARN] path B (wgdB) DOWN — no reply for 634 ms
+    client92 [2026-11-30 02:45:03.395][INFO] route 10.90.0.0/24 -> A
+    client92 [2026-11-30 02:45:09.495][INFO] path B (wgdB) UP — replies for 6061 ms, rtt 259.6 ms
+    client92 [2026-11-30 02:45:09.495][INFO] route 10.90.0.0/24 -> A,B
+    client92 [2026-11-30 02:45:19.295][WARN] line L2 (enp1s0) down
+    client92 [2026-11-30 02:45:19.894][WARN] path B (wgdB) DOWN — no reply for 688 ms
+    client92 [2026-11-30 02:45:19.895][INFO] route 10.90.0.0/24 -> A
+    client92 [2026-11-30 02:45:42.295][INFO] line L2 (enp1s0) up: default enp1s0 via 172.31.20.1 src 172.31.20.2
+    client92 [2026-11-30 02:45:55.194][INFO] path B (wgdB) UP — replies for 12065 ms, rtt 111.8 ms
+    client92 [2026-11-30 02:45:55.195][INFO] route 10.90.0.0/24 -> A,B
+    server93 [2026-11-30 02:45:03.128][WARN] path B (wgdB) DOWN — no reply for 647 ms
+    server93 [2026-11-30 02:45:03.129][INFO] route 10.88.1.0/24 -> A
+    server93 [2026-11-30 02:45:06.329][INFO] path B (wgdB) UP — replies for 3021 ms, rtt 122.3 ms
+    server93 [2026-11-30 02:45:06.329][INFO] route 10.88.1.0/24 -> A,B
+    server93 [2026-11-30 02:45:10.128][WARN] path B (wgdB) DOWN — no reply for 623 ms
+    server93 [2026-11-30 02:45:10.130][INFO] route 10.88.1.0/24 -> A
+    server93 [2026-11-30 02:45:18.528][INFO] path B (wgdB) UP — replies for 6053 ms, rtt 116.9 ms
+    server93 [2026-11-30 02:45:18.529][INFO] route 10.88.1.0/24 -> A,B
+    server93 [2026-11-30 02:45:19.828][WARN] path B (wgdB) DOWN — no reply for 690 ms
+    server93 [2026-11-30 02:45:19.828][INFO] route 10.88.1.0/24 -> A
+    server93 [2026-11-30 02:45:55.129][INFO] path B (wgdB) UP — replies for 12053 ms, rtt 110.0 ms
+    server93 [2026-11-30 02:45:55.129][INFO] route 10.88.1.0/24 -> A,B
+== F1_Bphys_up 02:46:18
+  02:46:39.242 down: rsr $C "ip link set enp1s0 down"
+  C managed: 10.90.0.0/24 dev wgdA proto 244 scope link 
+  S managed: 10.88.1.0/24 dev wgdA proto 244 scope link 
+  단절 중 C→S 터널 UDP 카운터(nic/port:pkts): enp4s0/dpt:51911:143071 enp4s0/dpt:51912:0 enp1s0/dpt:51911:0 enp1s0/dpt:51912:0 
+  02:46:59.187 up: rsr $C "ip link set enp1s0 up"
+  C managed: 10.90.0.0/24 proto 244 scope link nexthop dev wgdA weight 1 nexthop dev wgdB weight 1 
+  초별 합계(Mbps): 74 143 130 144 130 126 127 122 126 122 123 120 119 114 106 101 90 25 93 108 101 100 105 98 106 97 98 93 102 96 93 96 91 96 72 75 65 53 43 48 33 44 47 46 46 50 53 56 63 72 82 87 91 103 98 109 106 124 98 92 92 91 81 82 92 82 78 87 88 82 
+  02:47:32 [SUM] 0.00-70.00 sec 6.19 GBytes 760 Mbits/sec receiver
+  ping: 700 packets transmitted, 696 received, 0.571429% packet loss, time 70790ms · 빠진 구간(s): 33.4~33.4 39.8~39.8 64.1~64.1 67.8~67.8 
+  서버 송신 A 5193 MB · B 1947 MB
+    client92 [2026-11-30 02:46:39.295][WARN] line L2 (enp1s0) down
+    client92 [2026-11-30 02:46:39.794][WARN] path B (wgdB) DOWN — no reply for 670 ms
+    client92 [2026-11-30 02:46:39.795][INFO] route 10.90.0.0/24 -> A
+    client92 [2026-11-30 02:47:02.296][INFO] line L2 (enp1s0) up: default enp1s0 via 172.31.20.1 src 172.31.20.2
+    client92 [2026-11-30 02:47:05.594][INFO] path B (wgdB) UP — replies for 3080 ms, rtt 111.1 ms
+    client92 [2026-11-30 02:47:05.595][INFO] route 10.90.0.0/24 -> A,B
+    server93 [2026-11-30 02:46:39.828][WARN] path B (wgdB) DOWN — no reply for 690 ms
+    server93 [2026-11-30 02:46:39.829][INFO] route 10.88.1.0/24 -> A
+    server93 [2026-11-30 02:47:05.528][INFO] path B (wgdB) UP — replies for 3068 ms, rtt 112.8 ms
+    server93 [2026-11-30 02:47:05.529][INFO] route 10.88.1.0/24 -> A,B
+== F2_Aphys_dn 02:47:40
+  02:48:00.387 down: rsr $C "ip link set enp4s0 down"
+  C managed: 10.90.0.0/24 dev wgdB proto 244 scope link 
+  S managed: 10.88.1.0/24 dev wgdB proto 244 scope link 
+  단절 중 C→S 터널 UDP 카운터(nic/port:pkts): enp4s0/dpt:51911:54923 enp4s0/dpt:51912:0 enp1s0/dpt:51911:0 enp1s0/dpt:51912:0 
+  02:48:20.352 up: rsr $C "ip link set enp4s0 up"
+  C managed: 10.90.0.0/24 proto 244 scope link nexthop dev wgdA weight 1 nexthop dev wgdB weight 1 
+  초별 합계(Mbps): 81 141 144 143 146 142 143 142 144 139 150 151 143 146 142 148 95 94 106 106 106 105 106 104 107 106 106 100 108 105 104 104 105 99 97 95 94 94 95 95 91 94 94 102 125 122 122 120 119 120 118 86 147 121 124 121 85 113 101 101 102 99 103 102 103 102 103 104 
+  
+  ping: 700 packets transmitted, 692 received, 1.14286% packet loss, time 70867ms · 빠진 구간(s): 3.9~3.9 19.3~19.8 25.6~25.6 46.0~46.0 46.2~45.9 46.1~46.1 
+  서버 송신 A 2515 MB · B 6465 MB
+    client92 [2026-11-30 02:48:00.396][WARN] line L1 (enp4s0) down
+    client92 [2026-11-30 02:48:00.894][WARN] path A (wgdA) DOWN — no reply for 634 ms
+    client92 [2026-11-30 02:48:00.895][INFO] route 10.90.0.0/24 -> B
+    client92 [2026-11-30 02:48:23.295][INFO] line L1 (enp4s0) up: default enp4s0 via 172.31.10.1 src 172.31.10.2
+    client92 [2026-11-30 02:48:27.394][INFO] path A (wgdA) UP — replies for 3012 ms, rtt 69.1 ms
+    client92 [2026-11-30 02:48:27.395][INFO] route 10.90.0.0/24 -> A,B
+    server93 [2026-11-30 02:48:00.928][WARN] path A (wgdA) DOWN — no reply for 637 ms
+    server93 [2026-11-30 02:48:00.928][INFO] route 10.88.1.0/24 -> B
+    server93 [2026-11-30 02:48:27.433][INFO] path A (wgdA) UP — replies for 3082 ms, rtt 71.2 ms
+    server93 [2026-11-30 02:48:27.434][INFO] route 10.88.1.0/24 -> A,B
+== F3_Bremote_dn 02:48:59
+Connection timed out during banner exchange
+Connection to UNKNOWN port 65535 timed out
+  02:49:50.134 down: msh "ip link set enp2s0 down"
+  C managed: 10.90.0.0/24 proto 244 scope link nexthop dev wgdA weight 1 nexthop dev wgdB weight 1 
+  S managed: 10.88.1.0/24 proto 244 scope link nexthop dev wgdA weight 1 nexthop dev wgdB weight 1 
+  단절 중 C→S 터널 UDP 카운터(nic/port:pkts): enp4s0/dpt:51911:199058 enp4s0/dpt:51912:0 enp1s0/dpt:51911:0 enp1s0/dpt:51912:0 
+  02:50:02.799 up: msh "ip link set enp2s0 up"
+  C managed: 10.90.0.0/24 proto 244 scope link nexthop dev wgdA weight 1 nexthop dev wgdB weight 1 
+  초별 합계(Mbps): 71 97 98 94 103 98 96 94 94 95 94 93 94 67 118 95 95 96 96 88 98 98 96 85 107 85 84 99 98 97 97 98 96 97 96 96 93 95 96 96 97 95 91 101 100 89 106 99 87 135 146 119 103 101 103 102 103 101 101 88 110 100 101 101 101 101 100 97 102 81 
+  02:50:14 [SUM] 0.00-70.00 sec 6.71 GBytes 823 Mbits/sec receiver
+  ping: 700 packets transmitted, 689 received, 1.57143% packet loss, time 70841ms · 빠진 구간(s): 7.4~7.5 25.9~26.3 27.6~27.6 29.2~29.3 29.5~29.1 29.3~29.4 29.7~29.2 29.4~29.6 51.3~51.5 
+  서버 송신 A 3754 MB · B 4086 MB
+    client92 [2026-11-30 02:49:27.194][WARN] path A (wgdA) DOWN — no reply for 607 ms
+    client92 [2026-11-30 02:49:27.195][INFO] route 10.90.0.0/24 -> B
+    client92 [2026-11-30 02:49:30.294][INFO] path A (wgdA) UP — replies for 3069 ms, rtt 70.6 ms
+    client92 [2026-11-30 02:49:30.294][INFO] route 10.90.0.0/24 -> A,B
+    server93 [2026-11-30 02:49:26.728][WARN] path A (wgdA) DOWN — no reply for 634 ms
+    server93 [2026-11-30 02:49:26.728][INFO] route 10.88.1.0/24 -> B
+    server93 [2026-11-30 02:49:30.128][INFO] path A (wgdA) UP — replies for 3089 ms, rtt 75.0 ms
+    server93 [2026-11-30 02:49:30.132][INFO] route 10.88.1.0/24 -> A,B
+== 열화 (B = .91 br-loss, A = enp4s0 1:1) 02:50:19
+DEG D0       기준                     881 Mbits/sec 재전송 34439 | A 50% B 50% | ping 2.35294% packet loss = 60.440/345.656/542.015/137.662 
+    누적 DOWN 로그 C/S: 7/8
+DEG BL1      B 손실 1 %               908 Mbits/sec 재전송 19649 | A 98% B 2% | ping 1.17647% packet loss = 60.443/185.348/349.667/57.898 
+    누적 DOWN 로그 C/S: 7/8
+DEG BL3      B 손실 3 %               843 Mbits/sec 재전송 25238 | A 95% B 5% | ping 0.588235% packet loss = 60.423/178.853/252.259/55.749 
+    누적 DOWN 로그 C/S: 7/9
+DEG BL10     B 손실 10 %              707 Mbits/sec 재전송 38393 | A 95% B 5% | ping 0.588235% packet loss = 60.421/165.399/257.784/75.118 
+    누적 DOWN 로그 C/S: 8/10
+DEG BL30     B 손실 30 %              622 Mbits/sec 재전송 13905 | A 100% B 0% | ping 0.588235% packet loss = 60.347/94.110/216.860/49.276 
+    누적 DOWN 로그 C/S: 10/12
+DEG BR100    B RTT +100 ms          905 Mbits/sec 재전송 26224 | A 46% B 54% | ping 1.17647% packet loss = 60.435/278.605/757.404/129.733 
+    누적 DOWN 로그 C/S: 10/13
+DEG BR200    B RTT +200 ms          904 Mbits/sec 재전송 21355 | A 47% B 53% | ping 0% packet loss = 60.388/277.839/503.242/155.826 
+    누적 DOWN 로그 C/S: 10/14
+DEG BR400    B RTT +400 ms          968 Mbits/sec 재전송 20204 | A 53% B 47% | ping 0.588235% packet loss = 60.422/222.781/396.625/121.756 
+    누적 DOWN 로그 C/S: 10/14
+DEG D0b      기준(복귀)                 954 Mbits/sec 재전송 13802 | A 48% B 52% | ping 0% packet loss = 60.435/322.859/464.075/118.079 
+    누적 DOWN 로그 C/S: 10/15
+DEG AL3      A 손실 3 %               905 Mbits/sec 재전송 2429 | A 2% B 98% | ping 4.70588% packet loss = 60.449/61.738/70.095/1.882 
+    누적 DOWN 로그 C/S: 10/15
+DEG AR200    A RTT +200 ms          924 Mbits/sec 재전송 21075 | A 48% B 52% | ping 1.76471% packet loss = 260.410/430.311/610.860/131.767 
+    누적 DOWN 로그 C/S: 10/15
+  br-loss UP
+-- client92 wgdual log
+[2026-11-30 02:44:15.893][INFO] line L1 (enp4s0) up: rule fwmark 81 -> table 101, blackhole, default enp4s0 via 172.31.10.1 src 172.31.10.2
+[2026-11-30 02:44:15.893][INFO] line L2 (enp1s0) up: rule fwmark 82 -> table 102, blackhole, default enp1s0 via 172.31.20.1 src 172.31.20.2
+[2026-11-30 02:44:25.994][INFO] line L1 (enp4s0) up
+[2026-11-30 02:44:25.994][INFO] line L2 (enp1s0) up
+[2026-11-30 02:44:26.694][WARN] path A (wgdA) DOWN — no reply for 638 ms
+[2026-11-30 02:44:26.794][WARN] path B (wgdB) DOWN — no reply for 690 ms
+[2026-11-30 02:44:30.294][INFO] path A (wgdA) UP — replies for 3040 ms, rtt 61.0 ms
+[2026-11-30 02:44:30.295][INFO] path B (wgdB) UP — replies for 3091 ms, rtt 109.0 ms
+[2026-11-30 02:45:03.394][WARN] path B (wgdB) DOWN — no reply for 634 ms
+[2026-11-30 02:45:09.495][INFO] path B (wgdB) UP — replies for 6061 ms, rtt 259.6 ms
+[2026-11-30 02:45:19.295][WARN] line L2 (enp1s0) down
+[2026-11-30 02:45:19.894][WARN] path B (wgdB) DOWN — no reply for 688 ms
+[2026-11-30 02:45:42.295][INFO] line L2 (enp1s0) up: default enp1s0 via 172.31.20.1 src 172.31.20.2
+[2026-11-30 02:45:55.194][INFO] path B (wgdB) UP — replies for 12065 ms, rtt 111.8 ms
+[2026-11-30 02:46:39.295][WARN] line L2 (enp1s0) down
+[2026-11-30 02:46:39.794][WARN] path B (wgdB) DOWN — no reply for 670 ms
+[2026-11-30 02:47:02.296][INFO] line L2 (enp1s0) up: default enp1s0 via 172.31.20.1 src 172.31.20.2
+[2026-11-30 02:47:05.594][INFO] path B (wgdB) UP — replies for 3080 ms, rtt 111.1 ms
+[2026-11-30 02:48:00.396][WARN] line L1 (enp4s0) down
+[2026-11-30 02:48:00.894][WARN] path A (wgdA) DOWN — no reply for 634 ms
+[2026-11-30 02:48:23.295][INFO] line L1 (enp4s0) up: default enp4s0 via 172.31.10.1 src 172.31.10.2
+[2026-11-30 02:48:27.394][INFO] path A (wgdA) UP — replies for 3012 ms, rtt 69.1 ms
+[2026-11-30 02:49:27.194][WARN] path A (wgdA) DOWN — no reply for 607 ms
+[2026-11-30 02:49:30.294][INFO] path A (wgdA) UP — replies for 3069 ms, rtt 70.6 ms
+[2026-11-30 02:53:40.394][WARN] path A (wgdA) DOWN — no reply for 694 ms
+[2026-11-30 02:53:43.494][INFO] path A (wgdA) UP — replies for 3056 ms, rtt 66.2 ms
+[2026-11-30 02:54:15.294][WARN] path B (wgdB) DOWN — no reply for 673 ms
+[2026-11-30 02:54:31.495][INFO] path B (wgdB) UP — replies for 3088 ms, rtt 110.6 ms
+[2026-11-30 02:54:44.094][WARN] path B (wgdB) DOWN — no reply for 688 ms
+[2026-11-30 02:54:59.094][INFO] path B (wgdB) UP — replies for 6092 ms, rtt 208.9 ms
+-- server93 wgdual log
+[2026-11-30 02:44:25.604][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-11-30 02:44:25.704][WARN] path B (wgdB) DOWN — no reply for 691 ms
+[2026-11-30 02:45:03.128][WARN] path B (wgdB) DOWN — no reply for 647 ms
+[2026-11-30 02:45:06.329][INFO] path B (wgdB) UP — replies for 3021 ms, rtt 122.3 ms
+[2026-11-30 02:45:10.128][WARN] path B (wgdB) DOWN — no reply for 623 ms
+[2026-11-30 02:45:18.528][INFO] path B (wgdB) UP — replies for 6053 ms, rtt 116.9 ms
+[2026-11-30 02:45:19.828][WARN] path B (wgdB) DOWN — no reply for 690 ms
+[2026-11-30 02:45:55.129][INFO] path B (wgdB) UP — replies for 12053 ms, rtt 110.0 ms
+[2026-11-30 02:46:39.828][WARN] path B (wgdB) DOWN — no reply for 690 ms
+[2026-11-30 02:47:05.528][INFO] path B (wgdB) UP — replies for 3068 ms, rtt 112.8 ms
+[2026-11-30 02:48:00.928][WARN] path A (wgdA) DOWN — no reply for 637 ms
+[2026-11-30 02:48:27.433][INFO] path A (wgdA) UP — replies for 3082 ms, rtt 71.2 ms
+[2026-11-30 02:49:26.728][WARN] path A (wgdA) DOWN — no reply for 634 ms
+[2026-11-30 02:49:30.128][INFO] path A (wgdA) UP — replies for 3089 ms, rtt 75.0 ms
+[2026-11-30 02:52:47.028][WARN] path A (wgdA) DOWN — no reply for 668 ms
+[2026-11-30 02:52:50.229][INFO] path A (wgdA) UP — replies for 3085 ms, rtt 65.7 ms
+[2026-11-30 02:53:40.229][WARN] path A (wgdA) DOWN — no reply for 694 ms
+[2026-11-30 02:53:46.428][INFO] path A (wgdA) UP — replies for 6099 ms, rtt 60.5 ms
+[2026-11-30 02:54:05.629][WARN] path B (wgdB) DOWN — no reply for 692 ms
+[2026-11-30 02:54:29.429][INFO] path B (wgdB) UP — replies for 3092 ms, rtt 111.4 ms
+[2026-11-30 02:54:46.328][WARN] path B (wgdB) DOWN — no reply for 691 ms
+[2026-11-30 02:54:58.928][INFO] path B (wgdB) UP — replies for 6041 ms, rtt 208.8 ms
+[2026-11-30 02:55:22.528][WARN] path A (wgdA) DOWN — no reply for 610 ms
+[2026-11-30 02:55:25.628][INFO] path A (wgdA) UP — replies for 3012 ms, rtt 70.9 ms
+[2026-11-30 02:56:32.229][WARN] path A (wgdA) DOWN — no reply for 653 ms
+[2026-11-30 02:56:35.329][INFO] path A (wgdA) UP — replies for 3049 ms, rtt 75.2 ms
+[2026-11-30 02:59:08.929][WARN] path A (wgdA) DOWN — no reply for 660 ms
+[2026-11-30 02:59:12.129][INFO] path A (wgdA) UP — replies for 3008 ms, rtt 69.2 ms
+done 03:01:00
+== fin 03:01:00
+  enp1s0 oper=up master=br-loss gro=off speed=1000 | qdisc netem 1: root refcnt 9 limit 20000 Sent 622292341224 bytes 601324985 pkt (dropped 16459643, overlimits 0 requeues 15799791) 
+  enp2s0 oper=up master=br-loss gro=off speed=1000 | qdisc netem 1: root refcnt 9 limit 20000 Sent 807349786019 bytes 788790164 pkt (dropped 22481712, overlimits 0 requeues 562062) 
+  br-loss UP
+client92 정리: wgdual 0 wgdA/B 0 rule244 0
+client92 netem 복원 일치
+client92 시험 전 스냅샷과 일치
+server93 정리: wgdual 0 wgdA/B 0 rule244 0
+server93 netem 복원 일치
+server93 시험 전 스냅샷과 일치
+== restore 03:01:08
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+client92 rps=0 4/1 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+server93 rps=0 1/4 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
