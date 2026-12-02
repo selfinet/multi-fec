@@ -30,6 +30,12 @@ Both ends run it (symmetric). Background: `test-results/2026-11-29-wg-ecmp`.
 - Probes: MAC over the whole packet, replies only for a sequence we sent, socket bound to the tunnel device and address,
   replies rate-limited. Flap damping: `up-ms` doubles per recent down (max ×16).
 - If every tunnel looks dead the routes keep every tunnel (fail open, no self-made blackhole).
+- Loss demotion (0.3.1): an alive tunnel whose probe loss over `loss-window-ms` (10000) reaches `loss-down-pct` (10) is
+  taken out of the routes while another alive tunnel is below half of that; it comes back after `loss-hold-ms` (10000,
+  doubling per recent demotion, max ×16) at or below `loss-up-pct` (1). A probe is lost only when its reply has not come
+  back after max(1 s, down-ms) — late replies under load do not count. Not demoted while its RTT is above
+  1.5 × base + `loss-queue-ms` (20; base = lowest RTT of the last 5-10 min): that loss is queueing of our own traffic. Never fewer paths than liveness alone would keep
+  (every alive path lossy → all of them stay). `loss-down-pct = 0` turns it off. Each end decides on its own.
 - PPPoE: keep the tunnel MTU at or below 1420 - 8 (1300 is used); `PersistentKeepalive = 25` on the branch side so a
   new PPPoE address is learned by the HQ peer at once (wgdual probes every interval do the same while it runs).
 - Plain WireGuard is easy to fingerprint (DPI). Do not use where WG is blocked.

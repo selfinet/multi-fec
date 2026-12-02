@@ -11,3 +11,8 @@ exclude-dev = sv2-nf01        # management tunnel: never touched
 interval-ms = 100
 down-ms     = 600
 up-ms       = 3000
+loss-down-pct  = 10      # 0.3.1: out of the routes at >= 10 % probe loss over the window (0 = off)
+loss-up-pct    = 1       #        back in at <= 1 % for loss-hold-ms
+loss-window-ms = 10000
+loss-queue-ms  = 20      #        not while rtt > 1.5 x base + this (queueing)
+loss-hold-ms   = 10000

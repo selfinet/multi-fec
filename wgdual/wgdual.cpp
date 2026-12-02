@@ -5,7 +5,8 @@
  * The data path stays in the kernel (WireGuard + FIB multipath). wgdual only
  *   1. sends a small authenticated UDP probe through each tunnel every interval
  *      and answers the peer's probes (both ends run wgdual — symmetric),
- *   2. decides per tunnel alive/dead with hysteresis,
+ *   2. decides per tunnel alive/dead with hysteresis, and (0.3.1) takes a tunnel
+ *      whose probe loss stays high out of the routes while another one is clean,
  *   3. rewrites its own multipath routes (rtnetlink) to the alive tunnels.
  *
  * Measured reason for this design (2026-11-29, J1900 testbed, -P30):
@@ -56,11 +57,11 @@
 #include <string>
 #include <vector>
 
-#define WGDUAL_VERSION "0.2.0"
+#define WGDUAL_VERSION "0.3.1"
 #define RTPROT_WGDUAL  244          /* our routes; `ip route show proto 244` */
 #define PROBE_MAGIC    0x57474431u  /* "WGD1" */
 #define PROBE_LEN      40
-#define SEQ_RING       256
+#define SEQ_RING       1024   /* >= (loss-window + loss grace) / interval */
 #define MAX_PATHS      16
 #ifndef NETLINK_GET_STRICT_CHK
 #define NETLINK_GET_STRICT_CHK 12
@@ -111,6 +112,7 @@ struct Path {
     struct in_addr local{}, peer{}, endpoint{};
     bool           has_endpoint = false;
     uint32_t       fwmark = 0;
+    unsigned       weight = 1;                        /* ECMP nexthop weight 1..256 */
     /* runtime */
     int            fd = -1;
     bool           alive = true;
@@ -120,9 +122,20 @@ struct Path {
     uint64_t       sent_at[SEQ_RING]{};
     uint64_t       tx = 0, rx = 0, bad = 0, rtt_us = 0;
     uint64_t       reply_window = 0; unsigned replies_in_window = 0;
+    /* probe loss (0.3.1): acked[] per sent seq, judged once a probe is older than the grace */
+    uint8_t        acked[SEQ_RING]{};
+    uint64_t       loss_floor_seq = 0;                /* ignore seqs <= this (sent while down / before UP) */
+    int            loss_permille = -1;                /* last window, -1 = not enough samples */
+    bool           lossy = false;                     /* alive but kept out of the routes for loss */
+    uint64_t       clean_since = 0, last_demote = 0;
+    unsigned       demotes = 0, recent_demotes = 0;
+    bool           loss_queued_logged = false;
+    uint64_t       rtt_min_cur = 0, rtt_min_prev = 0, rtt_epoch = 0;   /* base RTT: min over the last 5-10 min */
 };
 
 struct Prefix { struct in_addr net; int len; };
+struct Config;
+static unsigned loss_grace_ms(const Config &c);
 
 struct Config {
     std::string              file, name, key_file, status_dir;   /* status_dir default: $RUNTIME_DIRECTORY or /run/wgdual/<name> */
@@ -133,6 +146,7 @@ struct Config {
     std::vector<std::string> exclude_dev;
     unsigned                 table = RT_TABLE_MAIN;
     unsigned                 port = 51999, interval_ms = 100, down_ms = 600, up_ms = 3000;
+    unsigned                 loss_down_pct = 10, loss_up_pct = 1, loss_window_ms = 10000, loss_hold_ms = 10000, loss_queue_ms = 20;   /* 0.3.1, loss-down-pct 0 = off */
     bool                     adopt = false;
 };
 
@@ -183,6 +197,7 @@ static bool parse_path(const std::string &v, Path &p, std::string &err)
         else if (k == "egress") p.egress = x;
         else if (k == "fwmark") { unsigned m; if (!parse_u(x, 0, 0xffffffffu, m, 0)) { err = "path " + p.name + ": bad fwmark " + x; return false; } p.fwmark = m; }
         else if (k == "line") p.line = x;
+        else if (k == "weight") { unsigned wv; if (!parse_u(x, 1, 256, wv, 10)) { err = "path " + p.name + ": weight must be 1..256"; return false; } p.weight = wv; }
         else { err = "path " + p.name + ": unknown word '" + k + "'"; return false; }
     }
     if (!safe_name(p.name)) { err = "path name must be letters, digits, . _ -"; return false; }
@@ -276,6 +291,11 @@ static bool load_config(Config &c, std::string &err)
         else if (k == "interval-ms") { if (!parse_u(v, 20, 10000, c.interval_ms)) { err = where + "bad interval-ms"; ok = false; } }
         else if (k == "down-ms")     { if (!parse_u(v, 60, 60000, c.down_ms))    { err = where + "bad down-ms";     ok = false; } }
         else if (k == "up-ms")       { if (!parse_u(v, 0, 600000, c.up_ms))      { err = where + "bad up-ms";       ok = false; } }
+        else if (k == "loss-down-pct")  { if (!parse_u(v, 0, 100, c.loss_down_pct))       { err = where + "bad loss-down-pct (0..100, 0 = off)"; ok = false; } }
+        else if (k == "loss-up-pct")    { if (!parse_u(v, 0, 99, c.loss_up_pct))          { err = where + "bad loss-up-pct";    ok = false; } }
+        else if (k == "loss-window-ms") { if (!parse_u(v, 1000, 60000, c.loss_window_ms)) { err = where + "bad loss-window-ms (1000..60000)"; ok = false; } }
+        else if (k == "loss-queue-ms")  { if (!parse_u(v, 0, 10000, c.loss_queue_ms))     { err = where + "bad loss-queue-ms";  ok = false; } }
+        else if (k == "loss-hold-ms")   { if (!parse_u(v, 0, 600000, c.loss_hold_ms))     { err = where + "bad loss-hold-ms";   ok = false; } }
         else if (k == "adopt") { if (v == "yes") c.adopt = true; else if (v == "no") c.adopt = false; else { err = where + "adopt = yes|no"; ok = false; } }
         else { err = where + "unknown name '" + k + "'"; ok = false; }
     }
@@ -289,6 +309,11 @@ static bool load_config(Config &c, std::string &err)
     if (c.routes.empty()) { err = "need at least one route line"; return false; }
     if (c.key_file.empty()) { err = "key-file is required"; return false; }
     if (c.down_ms < 3 * c.interval_ms) { err = "down-ms must be at least 3 x interval-ms"; return false; }
+    if (c.loss_down_pct) {
+        if (c.loss_up_pct >= c.loss_down_pct) { err = "loss-up-pct must be below loss-down-pct"; return false; }
+        if (c.loss_window_ms < 10 * c.interval_ms) { err = "loss-window-ms must be at least 10 x interval-ms"; return false; }
+        if ((c.loss_window_ms + loss_grace_ms(c)) / c.interval_ms + 2 >= SEQ_RING) { err = "loss-window-ms too long for this interval-ms"; return false; }
+    }
     for (size_t i = 0; i < c.paths.size(); i++)
         for (size_t j = i + 1; j < c.paths.size(); j++)
             if (c.paths[i].dev == c.paths[j].dev || c.paths[i].name == c.paths[j].name) { err = "paths must use distinct names and devices"; return false; }
@@ -383,7 +408,7 @@ static unsigned route_get_oif(struct in_addr dst, uint32_t mark)
 }
 
 /* status: 1 found, 0 absent, -1 lookup failed (never treat a failure as "absent"). */
-struct ExistingRoute { int status = -1; bool foreign = false; unsigned proto = 0; std::vector<unsigned> oifs; };
+struct ExistingRoute { int status = -1; bool foreign = false; unsigned proto = 0; std::vector<unsigned> oifs, wts; /* wts: ECMP weight per oif */ };
 
 /* Every route for exactly <prefix> in <table>, any type (blackhole/unreachable count too). */
 static ExistingRoute route_exact(const Prefix &p, unsigned table)
@@ -411,16 +436,16 @@ static ExistingRoute route_exact(const Prefix &p, unsigned table)
             if (h->nlmsg_type != RTM_NEWROUTE) continue;
             struct rtmsg *rt = (struct rtmsg *)NLMSG_DATA(h);
             if (rt->rtm_family != AF_INET || rt->rtm_dst_len != p.len) continue;
-            unsigned tbl = rt->rtm_table; struct in_addr dst{}; std::vector<unsigned> oifs;
+            unsigned tbl = rt->rtm_table; struct in_addr dst{}; std::vector<unsigned> oifs, wts;
             int len = RTM_PAYLOAD(h);
             for (struct rtattr *a = RTM_RTA(rt); RTA_OK(a, len); a = RTA_NEXT(a, len)) {
                 if (a->rta_type == RTA_TABLE && RTA_PAYLOAD(a) >= 4) tbl = *(unsigned *)RTA_DATA(a);
                 else if (a->rta_type == RTA_DST && RTA_PAYLOAD(a) >= 4) memcpy(&dst, RTA_DATA(a), 4);
-                else if (a->rta_type == RTA_OIF && RTA_PAYLOAD(a) >= 4) oifs.push_back(*(unsigned *)RTA_DATA(a));
+                else if (a->rta_type == RTA_OIF && RTA_PAYLOAD(a) >= 4) { oifs.push_back(*(unsigned *)RTA_DATA(a)); wts.push_back(1); }
                 else if (a->rta_type == RTA_MULTIPATH) {
                     struct rtnexthop *nh = (struct rtnexthop *)RTA_DATA(a); int rem = RTA_PAYLOAD(a);
                     while (rem >= (int)sizeof(*nh) && nh->rtnh_len >= sizeof(*nh) && (int)nh->rtnh_len <= rem) {
-                        oifs.push_back(nh->rtnh_ifindex); rem -= RTNH_ALIGN(nh->rtnh_len); nh = RTNH_NEXT(nh);
+                        oifs.push_back(nh->rtnh_ifindex); wts.push_back(nh->rtnh_hops + 1u); rem -= RTNH_ALIGN(nh->rtnh_len); nh = RTNH_NEXT(nh);
                     }
                 }
             }
@@ -428,7 +453,7 @@ static ExistingRoute route_exact(const Prefix &p, unsigned table)
             found = true;                                         /* several routes may share the prefix: merge */
             if (rt->rtm_protocol != RTPROT_WGDUAL || rt->rtm_type != RTN_UNICAST) { er.foreign = true; er.proto = rt->rtm_protocol; }
             else if (!er.foreign) er.proto = RTPROT_WGDUAL;
-            er.oifs.insert(er.oifs.end(), oifs.begin(), oifs.end());
+            er.oifs.insert(er.oifs.end(), oifs.begin(), oifs.end()); er.wts.insert(er.wts.end(), wts.begin(), wts.end());
         }
     }
     close(fd);
@@ -446,7 +471,7 @@ static bool uses_excluded(const ExistingRoute &er, const Config &c)
 }
 
 /* Replace <prefix> in <table> with device nexthops (ECMP when >1). 0 = ok. */
-static int route_replace(const Prefix &p, unsigned table, const std::vector<unsigned> &oifs)
+static int route_replace(const Prefix &p, unsigned table, const std::vector<unsigned> &oifs, const std::vector<unsigned> &wts)
 {
     int fd = nl_open(); if (fd < 0) return -1;
     struct { struct nlmsghdr nh; struct rtmsg rt; char buf[2048]; } r;
@@ -461,9 +486,10 @@ static int route_replace(const Prefix &p, unsigned table, const std::vector<unsi
     if (oifs.size() == 1) nl_add(&r.nh, RTA_OIF, &oifs[0], 4);
     else {
         char mp[512]; int off = 0;
-        for (unsigned oif : oifs) {
+        for (size_t i = 0; i < oifs.size(); i++) {
             struct rtnexthop *nh = (struct rtnexthop *)(mp + off);
-            memset(nh, 0, sizeof *nh); nh->rtnh_len = sizeof *nh; nh->rtnh_ifindex = (int)oif; nh->rtnh_hops = 0;
+            memset(nh, 0, sizeof *nh); nh->rtnh_len = sizeof *nh; nh->rtnh_ifindex = (int)oifs[i];
+            nh->rtnh_hops = (unsigned char)((i < wts.size() && wts[i] >= 1 ? wts[i] : 1) - 1);   /* kernel weight = hops + 1 */
             off += RTNH_ALIGN(sizeof *nh);
         }
         nl_add(&r.nh, RTA_MULTIPATH, mp, off);
@@ -856,6 +882,10 @@ static int run_checks(Config &c, bool verbose)
 
 /* ── runtime ────────────────────────────────────────────────────── */
 
+/* A probe counts as lost only when its reply has not come back this long after sending:
+   under load replies arrive late (testbed: up to ~760 ms), they are not lost. */
+static unsigned loss_grace_ms(const Config &c) { return std::max(1000u, std::max(c.down_ms, 3 * c.interval_ms)); }
+
 static volatile sig_atomic_t g_stop = 0;
 static void on_sig(int) { g_stop = 1; }
 
@@ -865,14 +895,24 @@ static bool g_pending = true;             /* an apply is owed (transition, failu
 /* Returns true when every managed route ended up as wanted (or was already). */
 static bool apply_routes(Config &c, bool dry)
 {
-    std::vector<unsigned> want; std::string names;
-    for (const Path &p : c.paths) if (p.alive && p.ifindex) { want.push_back(p.ifindex); names += (names.empty() ? "" : ",") + p.name; }
+    std::vector<unsigned> want, wantw; std::string names;
+    auto nm = [](const Path &p) { return p.weight > 1 ? p.name + "*" + std::to_string(p.weight) : p.name; };
+    for (const Path &p : c.paths) if (p.alive && !p.lossy && p.ifindex) { want.push_back(p.ifindex); wantw.push_back(p.weight); names += (names.empty() ? "" : ",") + nm(p); }
+    if (want.empty()) {               /* every alive path lossy: loss demotion must never leave fewer paths than liveness would */
+        for (const Path &p : c.paths) if (p.alive && p.ifindex) { want.push_back(p.ifindex); wantw.push_back(p.weight); names += (names.empty() ? "" : ",") + nm(p); }
+        if (!want.empty()) LOGW("every alive path is lossy — keeping them all");
+    }
     if (want.empty()) {               /* fail open: never blackhole on our own judgement */
-        for (const Path &p : c.paths) if (p.ifindex) { want.push_back(p.ifindex); names += (names.empty() ? "" : ",") + p.name; }
+        for (const Path &p : c.paths) if (p.ifindex) { want.push_back(p.ifindex); wantw.push_back(p.weight); names += (names.empty() ? "" : ",") + nm(p); }
         if (want.empty()) { LOGE("no tunnel interface exists — leaving routes alone"); return false; }
         LOGW("all paths look dead — keeping every existing tunnel in the routes");
     }
-    std::vector<unsigned> w2 = want; std::sort(w2.begin(), w2.end());
+    /* compare (oif, weight) pairs; a single nexthop has no weight */
+    auto pairs = [](const std::vector<unsigned> &o, const std::vector<unsigned> &w) {
+        std::vector<std::pair<unsigned, unsigned>> v;
+        for (size_t i = 0; i < o.size(); i++) v.push_back({o[i], o.size() == 1 ? 1u : (i < w.size() ? w[i] : 1u)});
+        std::sort(v.begin(), v.end()); return v; };
+    auto w2 = pairs(want, wantw);
     bool all_ok = true;
     for (const Prefix &r : c.routes) {
         std::string rs = ip4s(r.net) + "/" + std::to_string(r.len);
@@ -880,10 +920,10 @@ static bool apply_routes(Config &c, bool dry)
         if (er.status < 0) { LOGE("route %s: lookup failed — not touching it this round", rs.c_str()); all_ok = false; continue; }
         if (er.status == 1 && uses_excluded(er, c)) { LOGE("route %s now uses an excluded device — not touching it", rs.c_str()); all_ok = false; continue; }
         if (er.status == 1 && er.foreign && !c.adopt) { LOGE("route %s belongs to someone else (proto %u) — not touching it", rs.c_str(), er.proto); all_ok = false; continue; }
-        std::vector<unsigned> have = er.oifs; std::sort(have.begin(), have.end());
+        auto have = pairs(er.oifs, er.wts);
         if (er.status == 1 && !er.foreign && have == w2) continue;              /* already exactly ours: silent */
         if (dry) { LOGI("[dry-run] route %s -> %s", rs.c_str(), names.c_str()); continue; }
-        if (route_replace(r, c.table, want) != 0) { LOGE("route %s -> %s failed: %s (retrying)", rs.c_str(), names.c_str(), strerror(errno)); all_ok = false; }
+        if (route_replace(r, c.table, want, wantw) != 0) { LOGE("route %s -> %s failed: %s (retrying)", rs.c_str(), names.c_str(), strerror(errno)); all_ok = false; }
         else LOGI("route %s -> %s%s", rs.c_str(), names.c_str(), want == g_applied ? " (re-asserted: kernel route had changed)" : "");
     }
     if (all_ok) g_applied = want;
@@ -941,10 +981,12 @@ static void write_status(const Config &c, uint64_t now)
     fprintf(f, "{\"name\":\"%s\",\"version\":\"%s\",\"paths\":[", c.name.c_str(), WGDUAL_VERSION);
     for (size_t i = 0; i < c.paths.size(); i++) {
         const Path &p = c.paths[i];
-        fprintf(f, "%s{\"name\":\"%s\",\"dev\":\"%s\",\"alive\":%s,\"rtt_ms\":%.1f,\"last_ok_ms_ago\":%llu,\"tx\":%llu,\"rx\":%llu,\"bad\":%llu,\"downs\":%u,\"ups\":%u}",
+        fprintf(f, "%s{\"name\":\"%s\",\"dev\":\"%s\",\"alive\":%s,\"rtt_ms\":%.1f,\"last_ok_ms_ago\":%llu,\"tx\":%llu,\"rx\":%llu,\"bad\":%llu,\"downs\":%u,\"ups\":%u,\"loss_pct\":%s,\"lossy\":%s,\"demotes\":%u}",
                 i ? "," : "", p.name.c_str(), p.dev.c_str(), p.alive ? "true" : "false", p.rtt_us / 1000.0,
                 (unsigned long long)(p.last_ok && now > p.last_ok ? now - p.last_ok : 0), (unsigned long long)p.tx, (unsigned long long)p.rx,
-                (unsigned long long)p.bad, p.downs, p.ups);
+                (unsigned long long)p.bad, p.downs, p.ups,
+                p.loss_permille < 0 ? "null" : (std::to_string(p.loss_permille / 10) + "." + std::to_string(p.loss_permille % 10)).c_str(),
+                p.lossy ? "true" : "false", p.demotes);
     }
     fprintf(f, "]}\n"); fclose(f); rename(tmp.c_str(), fn.c_str());
 }
@@ -964,10 +1006,14 @@ static void handle_rx(Config &c, Path &p, uint8_t idx, uint64_t now)
             sendto(p.fd, r, PROBE_LEN, 0, (struct sockaddr *)&from, sizeof from);
         } else if (type == 2) {                              /* reply to our request */
             if (sid != g_sender_id || b[5] != idx) { p.bad++; continue; }
-            if (seq <= p.seq_acked || seq > p.seq_sent || p.seq_sent - seq >= SEQ_RING) { p.bad++; continue; }
-            if (p.sent_at[seq % SEQ_RING] != t) { p.bad++; continue; }
-            p.seq_acked = seq; p.rx++;
+            if (!seq || seq > p.seq_sent || p.seq_sent - seq >= SEQ_RING) { p.bad++; continue; }
+            if (p.sent_at[seq % SEQ_RING] != t || p.acked[seq % SEQ_RING]) { p.bad++; continue; }   /* each seq answers once */
+            p.acked[seq % SEQ_RING] = 1; p.rx++;
+            if (seq <= p.seq_acked) continue;                /* late (reordered) reply: counts for loss only */
+            p.seq_acked = seq;
             uint64_t rtt = (now - t) * 1000; p.rtt_us = p.rtt_us ? (p.rtt_us * 7 + rtt) / 8 : rtt;
+            if (now - p.rtt_epoch >= 300000) { p.rtt_min_prev = p.rtt_min_cur; p.rtt_min_cur = 0; p.rtt_epoch = now; }
+            if (!p.rtt_min_cur || rtt < p.rtt_min_cur) p.rtt_min_cur = rtt;
             if (!p.last_resp || now - p.last_resp > 3 * c.interval_ms) p.streak_start = now;
             p.last_resp = now; p.last_ok = now;
         } else p.bad++;
@@ -1001,6 +1047,60 @@ static bool reconcile_lines(Config &c, bool dry)
     return ok;
 }
 
+/* Probe loss per path over loss-window-ms, judged on probes older than the grace.
+   Demote (keep out of the routes) an alive path at >= loss-down-pct while another alive, non-lossy path
+   is below half of that; restore after <= loss-up-pct for loss-hold-ms (doubling per recent demote, max x16).
+   Returns true when a path changed state. */
+static bool update_loss(Config &c, uint64_t now)
+{
+    uint64_t grace = (loss_grace_ms(c) + c.interval_ms - 1) / c.interval_ms, W = c.loss_window_ms / c.interval_ms;
+    for (Path &p : c.paths) {
+        p.loss_permille = -1;
+        if (!p.alive || p.seq_sent <= grace) continue;
+        uint64_t hi = p.seq_sent - grace, lo = hi >= W ? hi - W + 1 : 1;
+        if (lo <= p.loss_floor_seq) lo = p.loss_floor_seq + 1;
+        if (hi < lo || hi - lo + 1 < W / 2) continue;      /* not enough samples yet */
+        unsigned n = 0, lost = 0;
+        for (uint64_t s = lo; s <= hi; s++) { n++; if (!p.acked[s % SEQ_RING]) lost++; }
+        p.loss_permille = (int)(1000ull * lost / n);
+        if (p.loss_permille < (int)c.loss_down_pct * 10) p.loss_queued_logged = false;
+    }
+    bool changed = false;
+    for (Path &p : c.paths) {
+        if (p.recent_demotes && now - p.last_demote > 300000) p.recent_demotes = 0;
+        if (!p.alive) { p.clean_since = 0; continue; }   /* liveness rules while down; a lossy path stays lossy across DOWN/UP */
+        if (p.loss_permille < 0) continue;
+        if (!p.lossy) {
+            if (p.loss_permille < (int)c.loss_down_pct * 10) continue;
+            /* queueing: probes lost while the tunnel's RTT is well above its base are congestion drops of our own
+               traffic, not a bad line — demoting would push the load onto the other path (testbed run wl, 11-30) */
+            uint64_t base = p.rtt_min_prev && p.rtt_min_prev < p.rtt_min_cur ? p.rtt_min_prev : p.rtt_min_cur;
+            if (base && p.rtt_us > base * 3 / 2 + (uint64_t)c.loss_queue_ms * 1000) {
+                if (!p.loss_queued_logged) { LOGI("path %s (%s) %.1f %% probe loss with rtt %.1f ms over base %.1f ms — queueing, not demoted",
+                    p.name.c_str(), p.dev.c_str(), p.loss_permille / 10.0, p.rtt_us / 1000.0, base / 1000.0); p.loss_queued_logged = true; }
+                continue;
+            }
+            const Path *best = nullptr;
+            for (const Path &q : c.paths)
+                if (&q != &p && q.alive && !q.lossy && q.loss_permille >= 0 && q.loss_permille * 2 < (int)c.loss_down_pct * 10 &&
+                    (!best || q.loss_permille < best->loss_permille)) best = &q;
+            if (!best) continue;                           /* no clearly better path: leave it in */
+            p.lossy = true; p.clean_since = 0; p.demotes++; p.recent_demotes++; p.last_demote = now; changed = true;
+            LOGW("path %s (%s) LOSSY — %.1f %% probe loss over %.1f s, rtt %.1f ms (path %s %.1f %%) — out of the routes",
+                 p.name.c_str(), p.dev.c_str(), p.loss_permille / 10.0, c.loss_window_ms / 1000.0, p.rtt_us / 1000.0, best->name.c_str(), best->loss_permille / 10.0);
+        } else if (p.loss_permille <= (int)c.loss_up_pct * 10) {
+            if (!p.clean_since) p.clean_since = now;
+            uint64_t need = (uint64_t)c.loss_hold_ms << (p.recent_demotes > 4 ? 4 : p.recent_demotes ? p.recent_demotes - 1 : 0);
+            if (now - p.clean_since >= need) {
+                p.lossy = false; p.clean_since = 0; changed = true;
+                LOGI("path %s (%s) loss cleared — %.1f %% for %llu ms — back in the routes", p.name.c_str(), p.dev.c_str(),
+                     p.loss_permille / 10.0, (unsigned long long)need);
+            }
+        } else p.clean_since = 0;
+    }
+    return changed;
+}
+
 static int run(Config &c, bool dry)
 {
     if (run_checks(c, false) > 0) { LOGE("startup checks failed — run --check for details"); return 2; }
@@ -1014,8 +1114,9 @@ static int run(Config &c, bool dry)
     int mon = open_route_monitor();
     if (mon < 0) LOGW("route monitor unavailable (%s) — relying on the 30 s re-check", strerror(errno));
     signal(SIGTERM, on_sig); signal(SIGINT, on_sig); signal(SIGPIPE, SIG_IGN);
-    LOGI("wgdual %s %s: %zu paths, %zu routes, table %u, interval %u ms, down %u ms, up %u ms, status %s%s",
+    LOGI("wgdual %s %s: %zu paths, %zu routes, table %u, interval %u ms, down %u ms, up %u ms, loss %s, status %s%s",
          WGDUAL_VERSION, c.name.c_str(), c.paths.size(), c.routes.size(), c.table, c.interval_ms, c.down_ms, c.up_ms,
+         c.loss_down_pct ? (std::to_string(c.loss_down_pct) + "/" + std::to_string(c.loss_up_pct) + " % over " + std::to_string(c.loss_window_ms) + " ms, hold " + std::to_string(c.loss_hold_ms) + " ms").c_str() : "off",
          c.status_dir.c_str(), dry ? " (dry-run)" : "");
 
     uint64_t start = now_ms();
@@ -1044,7 +1145,7 @@ static int run(Config &c, bool dry)
             Path &p = c.paths[i];
             if (refresh_ifindex(c, p, dry, now)) changed = true;
             if (p.fd >= 0) {
-                uint64_t seq = ++p.seq_sent; p.sent_at[seq % SEQ_RING] = now;
+                uint64_t seq = ++p.seq_sent; p.sent_at[seq % SEQ_RING] = now; p.acked[seq % SEQ_RING] = 0;
                 uint8_t b[PROBE_LEN]; build_probe(c, b, 1, (uint8_t)i, seq, now, g_sender_id);
                 struct sockaddr_in to{}; to.sin_family = AF_INET; to.sin_addr = p.peer; to.sin_port = htons(c.port);
                 if (sendto(p.fd, b, PROBE_LEN, 0, (struct sockaddr *)&to, sizeof to) == PROBE_LEN) p.tx++;
@@ -1057,10 +1158,14 @@ static int run(Config &c, bool dry)
                 uint64_t need = (uint64_t)c.up_ms << (p.recent_downs > 4 ? 4 : p.recent_downs ? p.recent_downs - 1 : 0);
                 if (now - p.streak_start >= need) {
                     p.alive = true; p.ups++; changed = true;
-                    LOGI("path %s (%s) UP — replies for %llu ms, rtt %.1f ms", p.name.c_str(), p.dev.c_str(), (unsigned long long)(now - p.streak_start), p.rtt_us / 1000.0);
+                    p.clean_since = 0;                            /* judge loss afresh, only on probes of the reply streak */
+                    uint64_t sk = (now - p.streak_start) / c.interval_ms; p.loss_floor_seq = p.seq_sent > sk ? p.seq_sent - sk : 0;
+                    LOGI("path %s (%s) UP — replies for %llu ms, rtt %.1f ms%s", p.name.c_str(), p.dev.c_str(), (unsigned long long)(now - p.streak_start), p.rtt_us / 1000.0,
+                         p.lossy ? " (still lossy: stays out until the loss clears)" : "");
                 }
             }
         }
+        if (c.loss_down_pct && update_loss(c, now)) changed = true;
         if (now >= next_recheck) { g_pending = true; next_recheck = now + 30000; }
         if (g_pending && (changed || now >= next_retry)) { bool lo = reconcile_lines(c, dry); g_pending = !apply_routes(c, dry) || !lo; next_retry = now + 1000; }
         else if (changed) g_pending = !apply_routes(c, dry);
@@ -1104,8 +1209,10 @@ int main(int argc, char **argv)
     std::string err;
     if (!load_config(c, err)) { fprintf(stderr, "wgdual: %s: %s\n", c.file.c_str(), err.c_str()); return 2; }
     if (check) {
-        printf("wgdual %s --check %s (instance %s)\n  table %u · port %u · interval %u ms · down %u ms · up %u ms · adopt %s\n\nchecks:\n",
-               WGDUAL_VERSION, c.file.c_str(), c.name.c_str(), c.table, c.port, c.interval_ms, c.down_ms, c.up_ms, c.adopt ? "yes" : "no");
+        printf("wgdual %s --check %s (instance %s)\n  table %u · port %u · interval %u ms · down %u ms · up %u ms · adopt %s\n  loss demotion %s\n\nchecks:\n",
+               WGDUAL_VERSION, c.file.c_str(), c.name.c_str(), c.table, c.port, c.interval_ms, c.down_ms, c.up_ms, c.adopt ? "yes" : "no",
+               c.loss_down_pct ? ("at " + std::to_string(c.loss_down_pct) + " %, back at " + std::to_string(c.loss_up_pct) + " % · window " + std::to_string(c.loss_window_ms) +
+                                  " ms · hold " + std::to_string(c.loss_hold_ms) + " ms · queue " + std::to_string(c.loss_queue_ms) + " ms · grace " + std::to_string(loss_grace_ms(c)) + " ms").c_str() : "off");
         return run_checks(c, true) ? 1 : 0;
     }
     return run(c, dry);
