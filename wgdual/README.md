@@ -30,6 +30,8 @@ Both ends run it (symmetric). Background: `test-results/2026-11-29-wg-ecmp`.
 - Probes: MAC over the whole packet, replies only for a sequence we sent, socket bound to the tunnel device and address,
   replies rate-limited. Flap damping: `up-ms` doubles per recent down (max ×16).
 - If every tunnel looks dead the routes keep every tunnel (fail open, no self-made blackhole).
+- 0.3.2: a tunnel whose line is down at startup starts dead (was in the routes for down-ms + 2 s); IPv4 address
+  events trigger the line re-check at once (a PPPoE line that got its address after the link event waited up to 30 s).
 - Loss demotion (0.3.1): an alive tunnel whose probe loss over `loss-window-ms` (10000) reaches `loss-down-pct` (10) is
   taken out of the routes while another alive tunnel is below half of that; it comes back after `loss-hold-ms` (10000,
   doubling per recent demotion, max ×16) at or below `loss-up-pct` (1). A probe is lost only when its reply has not come

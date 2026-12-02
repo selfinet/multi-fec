@@ -1,0 +1,14 @@
+[2026-12-02 13:12:18.695][WARN] line L2 (mvB, table 102, fwmark 82, pref 1010): rule will be added, blackhole will be added, mvB is down / no carrier — tunnel starts dead
+[2026-12-02 13:12:18.709][INFO] wgdual 0.3.2 w32-c: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/wgl/st
+[2026-12-02 13:12:18.709][INFO] line L1 (enp4s0) up: rule fwmark 81 -> table 101, blackhole, default enp4s0 via 172.31.10.1 src 172.31.10.2
+[2026-12-02 13:12:18.710][WARN] line L2 (mvB) down: rule fwmark 82 -> table 102, blackhole
+[2026-12-02 13:12:18.710][WARN] path B (wgdB) starts DOWN — line L2 is down
+[2026-12-02 13:12:18.711][INFO] route 10.90.0.0/24 -> A
+[2026-12-02 13:12:31.812][INFO] line L2 (mvB) up: default mvB via 172.31.20.1 src 172.31.20.3
+[2026-12-02 13:12:35.109][INFO] path B (wgdB) UP — replies for 3081 ms, rtt 110.9 ms
+[2026-12-02 13:12:35.110][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 13:13:04.409][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-12-02 13:13:04.409][INFO] route 10.90.0.0/24 -> B
+[2026-12-02 13:13:16.909][INFO] path A (wgdA) UP — replies for 3039 ms, rtt 60.7 ms
+[2026-12-02 13:13:16.909][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 13:13:23.844][INFO] stopping — routes left as they are (2 tunnel(s))

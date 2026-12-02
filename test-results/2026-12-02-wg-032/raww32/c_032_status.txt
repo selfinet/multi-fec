@@ -1,0 +1,1 @@
+{"name":"w32-c","version":"0.3.2","paths":[{"name":"A","dev":"wgdA","alive":true,"rtt_ms":60.8,"last_ok_ms_ago":39,"tx":646,"rx":545,"bad":0,"downs":1,"ups":1,"loss_pct":null,"lossy":false,"demotes":0},{"name":"B","dev":"wgdB","alive":true,"rtt_ms":109.2,"last_ok_ms_ago":91,"tx":646,"rx":513,"bad":0,"downs":0,"ups":1,"loss_pct":null,"lossy":false,"demotes":0}]}

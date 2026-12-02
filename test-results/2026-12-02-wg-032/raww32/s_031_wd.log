@@ -1,0 +1,18 @@
+[2026-12-02 13:10:35.599][WARN] route 10.88.1.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+[2026-12-02 13:10:35.600][INFO] wgdual 0.3.1 w32-s: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/wgl/st
+[2026-12-02 13:10:35.600][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:10:38.300][WARN] path A (wgdA) DOWN — no reply for 700 ms
+[2026-12-02 13:10:38.301][WARN] path B (wgdB) DOWN — no reply for 700 ms
+[2026-12-02 13:10:38.301][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 13:10:42.100][INFO] path A (wgdA) UP — replies for 3040 ms, rtt 60.7 ms
+[2026-12-02 13:10:42.101][INFO] route 10.88.1.0/24 -> A
+[2026-12-02 13:11:12.200][INFO] path B (wgdB) UP — replies for 3007 ms, rtt 110.3 ms
+[2026-12-02 13:11:12.201][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:11:24.600][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-12-02 13:11:24.600][INFO] route 10.88.1.0/24 -> B
+[2026-12-02 13:11:40.200][INFO] path A (wgdA) UP — replies for 6040 ms, rtt 60.7 ms
+[2026-12-02 13:11:40.201][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:11:44.800][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-12-02 13:11:44.801][WARN] path B (wgdB) DOWN — no reply for 692 ms
+[2026-12-02 13:11:44.801][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 13:11:48.875][INFO] stopping — routes left as they are (2 tunnel(s))

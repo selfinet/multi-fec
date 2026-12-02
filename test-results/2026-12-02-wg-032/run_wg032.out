@@ -1,0 +1,324 @@
+== lib.sh a94713a07676  RUN=w32 RAW=raww32
+== setup 13:10:30 wgdual 0.3.1 bbc1349c / wgdual 0.3.2 114b035d
+client92 wgdA/B 0 mvB 0 wgdual 0 rule244 0 t101 0 t102 0 mf 0 iperf 0 rp_filter 2 | 10.90: 10.90.0.0/24 nexthop dev rq-wg weight 1 nexthop dev rq-wg2 weight 1 nexthop dev rq-wg3 weight 1 | 10.88.1: 10.88.1.0/24 dev ue0 proto kernel scope link src 10.88.1.1 
+  라우트 스냅샷 줄 24
+server93 wgdA/B 0 mvB 0 wgdual 0 rule244 0 t101 0 t102 0 mf 0 iperf 0 rp_filter 2 | 10.90: 10.90.0.0/24 dev hq0 proto kernel scope link src 10.90.0.1 | 10.88.1: 10.88.1.0/24 nexthop dev rq-wg weight 1 nexthop dev rq-wg2 weight 1 nexthop dev rq-wg3 weight 1 
+  라우트 스냅샷 줄 22
+client92 psk 45/45
+server93 psk 45/45
+server93 wgdA/B 2
+client92 wgdA/B 2
+== 회차 031 13:10:34
+server93 wgdual 0.3.1 pid 474734
+client92 시간표 시작
+  끝 표시: ok 13:11:48
+  (ssh 재시도 1)
+  (ssh 재시도 2)
+  (ssh 재시도 3)
+  (ssh 재시도 4)
+  (ssh 재시도 5)
+  (ssh 재시도 6)
+!! ssh 6회 실패
+-- 사건
+13:10:37.957 mvB 생성 (down, 주소 없음) wgdual 0.3.1
+13:10:38.974 wgdual 기동
+13:10:48.986 mvB link up (주소 없음)
+13:10:52.004 mvB 주소 추가 172.31.20.3/24
+13:11:24.020 A 차단
+13:11:34.037 A 해제
+13:11:44.063 끝
+-- client wgdual 로그
+[2026-12-02 13:10:38.985][WARN] line L2 (mvB, table 102, fwmark 82, pref 1010): rule will be added, blackhole will be added, mvB is down / no carrier — tunnel starts dead
+[2026-12-02 13:10:38.998][WARN] route 10.90.0.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+[2026-12-02 13:10:38.998][INFO] wgdual 0.3.1 w32-c: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/wgl/st
+[2026-12-02 13:10:38.999][INFO] line L1 (enp4s0) up: rule fwmark 81 -> table 101, blackhole, default enp4s0 via 172.31.10.1 src 172.31.10.2
+[2026-12-02 13:10:38.999][WARN] line L2 (mvB) down: rule fwmark 82 -> table 102, blackhole
+[2026-12-02 13:10:39.000][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 13:10:41.698][WARN] path B (wgdB) DOWN — no reply for 700 ms
+[2026-12-02 13:10:41.699][INFO] route 10.90.0.0/24 -> A
+[2026-12-02 13:11:09.000][INFO] line L2 (mvB) up: default mvB via 172.31.20.1 src 172.31.20.3
+[2026-12-02 13:11:12.298][INFO] path B (wgdB) UP — replies for 3049 ms, rtt 109.7 ms
+[2026-12-02 13:11:12.298][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 13:11:24.698][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-12-02 13:11:24.699][INFO] route 10.90.0.0/24 -> B
+[2026-12-02 13:11:37.198][INFO] path A (wgdA) UP — replies for 3039 ms, rtt 60.6 ms
+[2026-12-02 13:11:37.199][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 13:11:44.132][INFO] stopping — routes left as they are (2 tunnel(s))
+-- server wgdual 로그
+[2026-12-02 13:10:35.599][WARN] route 10.88.1.0/24 exists (proto 3) — adopt = yes, wgdual will replace it
+[2026-12-02 13:10:35.600][INFO] wgdual 0.3.1 w32-s: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/wgl/st
+[2026-12-02 13:10:35.600][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:10:38.300][WARN] path A (wgdA) DOWN — no reply for 700 ms
+[2026-12-02 13:10:38.301][WARN] path B (wgdB) DOWN — no reply for 700 ms
+[2026-12-02 13:10:38.301][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 13:10:42.100][INFO] path A (wgdA) UP — replies for 3040 ms, rtt 60.7 ms
+[2026-12-02 13:10:42.101][INFO] route 10.88.1.0/24 -> A
+[2026-12-02 13:11:12.200][INFO] path B (wgdB) UP — replies for 3007 ms, rtt 110.3 ms
+[2026-12-02 13:11:12.201][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:11:24.600][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-12-02 13:11:24.600][INFO] route 10.88.1.0/24 -> B
+[2026-12-02 13:11:40.200][INFO] path A (wgdA) UP — replies for 6040 ms, rtt 60.7 ms
+[2026-12-02 13:11:40.201][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:11:44.800][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-12-02 13:11:44.801][WARN] path B (wgdB) DOWN — no reply for 692 ms
+[2026-12-02 13:11:44.801][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 13:11:48.875][INFO] stopping — routes left as they are (2 tunnel(s))
+-- ping: 330 packets transmitted, 322 received, 2.42424% packet loss, time 66097ms
+== 회차 032 13:12:14
+server93 wgdual 0.3.2 pid 474759
+client92 시간표 시작
+  끝 표시: ok 13:13:28
+  (ssh 재시도 1)
+  (ssh 재시도 2)
+  (ssh 재시도 3)
+  (ssh 재시도 4)
+  (ssh 재시도 5)
+  (ssh 재시도 6)
+!! ssh 6회 실패
+-- 사건
+13:12:17.667 mvB 생성 (down, 주소 없음) wgdual 0.3.2
+13:12:18.682 wgdual 기동
+13:12:28.695 mvB link up (주소 없음)
+13:12:31.715 mvB 주소 추가 172.31.20.3/24
+13:13:03.732 A 차단
+13:13:13.750 A 해제
+13:13:23.777 끝
+-- client wgdual 로그
+[2026-12-02 13:12:18.695][WARN] line L2 (mvB, table 102, fwmark 82, pref 1010): rule will be added, blackhole will be added, mvB is down / no carrier — tunnel starts dead
+[2026-12-02 13:12:18.709][INFO] wgdual 0.3.2 w32-c: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/wgl/st
+[2026-12-02 13:12:18.709][INFO] line L1 (enp4s0) up: rule fwmark 81 -> table 101, blackhole, default enp4s0 via 172.31.10.1 src 172.31.10.2
+[2026-12-02 13:12:18.710][WARN] line L2 (mvB) down: rule fwmark 82 -> table 102, blackhole
+[2026-12-02 13:12:18.710][WARN] path B (wgdB) starts DOWN — line L2 is down
+[2026-12-02 13:12:18.711][INFO] route 10.90.0.0/24 -> A
+[2026-12-02 13:12:31.812][INFO] line L2 (mvB) up: default mvB via 172.31.20.1 src 172.31.20.3
+[2026-12-02 13:12:35.109][INFO] path B (wgdB) UP — replies for 3081 ms, rtt 110.9 ms
+[2026-12-02 13:12:35.110][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 13:13:04.409][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-12-02 13:13:04.409][INFO] route 10.90.0.0/24 -> B
+[2026-12-02 13:13:16.909][INFO] path A (wgdA) UP — replies for 3039 ms, rtt 60.7 ms
+[2026-12-02 13:13:16.909][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 13:13:23.844][INFO] stopping — routes left as they are (2 tunnel(s))
+-- server wgdual 로그
+[2026-12-02 13:12:15.385][INFO] wgdual 0.3.2 w32-s: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/wgl/st
+[2026-12-02 13:12:18.086][WARN] path A (wgdA) DOWN — no reply for 701 ms
+[2026-12-02 13:12:18.086][WARN] path B (wgdB) DOWN — no reply for 701 ms
+[2026-12-02 13:12:18.086][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 13:12:21.785][INFO] path A (wgdA) UP — replies for 3039 ms, rtt 60.9 ms
+[2026-12-02 13:12:21.786][INFO] route 10.88.1.0/24 -> A
+[2026-12-02 13:12:34.985][INFO] path B (wgdB) UP — replies for 3011 ms, rtt 110.7 ms
+[2026-12-02 13:12:34.985][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:13:04.385][WARN] path A (wgdA) DOWN — no reply for 639 ms
+[2026-12-02 13:13:04.385][INFO] route 10.88.1.0/24 -> B
+[2026-12-02 13:13:19.885][INFO] path A (wgdA) UP — replies for 6039 ms, rtt 60.6 ms
+[2026-12-02 13:13:19.885][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:13:24.485][WARN] path A (wgdA) DOWN — no reply for 637 ms
+[2026-12-02 13:13:24.486][INFO] route 10.88.1.0/24 -> B
+[2026-12-02 13:13:24.585][WARN] path B (wgdB) DOWN — no reply for 691 ms
+[2026-12-02 13:13:24.586][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 13:13:24.586][INFO] route 10.88.1.0/24 -> A,B
+[2026-12-02 13:13:28.431][INFO] stopping — routes left as they are (2 tunnel(s))
+-- ping: 330 packets transmitted, 327 received, 0.909091% packet loss, time 66058ms
+done 13:13:53
+  (ssh 재시도 1)
+  (ssh 재시도 2)
+  (ssh 재시도 3)
+  (ssh 재시도 4)
+  (ssh 재시도 5)
+  (ssh 재시도 6)
+!! ssh 6회 실패
+  (ssh 재시도 1)
+  (ssh 재시도 2)
+  (ssh 재시도 3)
+  (ssh 재시도 4)
+  (ssh 재시도 5)
+  (ssh 재시도 6)
+!! ssh 6회 실패
+== restore 13:14:44
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+client92 rps=0 4/1 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+cat: '*_P?.pid': No such file or directory
+cat: '*_MT.pid': No such file or directory
+server93 rps=0 1/4 mf=0+0 iperf=0 qdisc=noqueue/noqueue/noqueue
+client92 라우트 불일치
+8a9,10
+> 10.92.1.1 dev wgdA proto kernel scope link src 10.92.1.2 
+> 10.92.2.1 dev wgdB proto kernel scope link src 10.92.2.2 
+17,18c19,20
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8936sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591936sec mtu 1500 hoplimit 64 pref medium
+client92 주소 불일치
+16a17,18
+> wgdA 10.92.1.2
+> wgdB 10.92.2.2
+  (ssh 재시도 1)
+client92 라우트 불일치
+8a9,10
+> 10.92.1.1 dev wgdA proto kernel scope link src 10.92.1.2 
+> 10.92.2.1 dev wgdB proto kernel scope link src 10.92.2.2 
+17,18c19,20
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8931sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591931sec mtu 1500 hoplimit 64 pref medium
+client92 주소 불일치
+16a17,18
+> wgdA 10.92.1.2
+> wgdB 10.92.2.2
+  (ssh 재시도 2)
+client92 라우트 불일치
+8a9,10
+> 10.92.1.1 dev wgdA proto kernel scope link src 10.92.1.2 
+> 10.92.2.1 dev wgdB proto kernel scope link src 10.92.2.2 
+17,18c19,20
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8927sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591927sec mtu 1500 hoplimit 64 pref medium
+client92 주소 불일치
+16a17,18
+> wgdA 10.92.1.2
+> wgdB 10.92.2.2
+  (ssh 재시도 3)
+client92 라우트 불일치
+8a9,10
+> 10.92.1.1 dev wgdA proto kernel scope link src 10.92.1.2 
+> 10.92.2.1 dev wgdB proto kernel scope link src 10.92.2.2 
+17,18c19,20
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8923sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591923sec mtu 1500 hoplimit 64 pref medium
+client92 주소 불일치
+16a17,18
+> wgdA 10.92.1.2
+> wgdB 10.92.2.2
+  (ssh 재시도 4)
+client92 라우트 불일치
+8a9,10
+> 10.92.1.1 dev wgdA proto kernel scope link src 10.92.1.2 
+> 10.92.2.1 dev wgdB proto kernel scope link src 10.92.2.2 
+17,18c19,20
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8919sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591919sec mtu 1500 hoplimit 64 pref medium
+client92 주소 불일치
+16a17,18
+> wgdA 10.92.1.2
+> wgdB 10.92.2.2
+  (ssh 재시도 5)
+client92 라우트 불일치
+8a9,10
+> 10.92.1.1 dev wgdA proto kernel scope link src 10.92.1.2 
+> 10.92.2.1 dev wgdB proto kernel scope link src 10.92.2.2 
+17,18c19,20
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 1000 expires 8915sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 1000 expires 2591915sec mtu 1500 hoplimit 64 pref medium
+client92 주소 불일치
+16a17,18
+> wgdA 10.92.1.2
+> wgdB 10.92.2.2
+  (ssh 재시도 6)
+!! ssh 6회 실패
+server93 라우트 불일치
+7a8,9
+> 10.92.1.2 dev wgdA proto kernel scope link src 10.92.1.1 
+> 10.92.2.2 dev wgdB proto kernel scope link src 10.92.2.1 
+14,15c16,17
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8910sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591910sec mtu 1500 hoplimit 64 pref medium
+server93 주소 불일치
+15a16,17
+> wgdA 10.92.1.1
+> wgdB 10.92.2.1
+  (ssh 재시도 1)
+server93 라우트 불일치
+7a8,9
+> 10.92.1.2 dev wgdA proto kernel scope link src 10.92.1.1 
+> 10.92.2.2 dev wgdB proto kernel scope link src 10.92.2.1 
+14,15c16,17
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8999sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591999sec mtu 1500 hoplimit 64 pref medium
+server93 주소 불일치
+15a16,17
+> wgdA 10.92.1.1
+> wgdB 10.92.2.1
+  (ssh 재시도 2)
+server93 라우트 불일치
+7a8,9
+> 10.92.1.2 dev wgdA proto kernel scope link src 10.92.1.1 
+> 10.92.2.2 dev wgdB proto kernel scope link src 10.92.2.1 
+14,15c16,17
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8995sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591995sec mtu 1500 hoplimit 64 pref medium
+server93 주소 불일치
+15a16,17
+> wgdA 10.92.1.1
+> wgdB 10.92.2.1
+  (ssh 재시도 3)
+server93 라우트 불일치
+7a8,9
+> 10.92.1.2 dev wgdA proto kernel scope link src 10.92.1.1 
+> 10.92.2.2 dev wgdB proto kernel scope link src 10.92.2.1 
+14,15c16,17
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8991sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591991sec mtu 1500 hoplimit 64 pref medium
+server93 주소 불일치
+15a16,17
+> wgdA 10.92.1.1
+> wgdB 10.92.2.1
+  (ssh 재시도 4)
+server93 라우트 불일치
+7a8,9
+> 10.92.1.2 dev wgdA proto kernel scope link src 10.92.1.1 
+> 10.92.2.2 dev wgdB proto kernel scope link src 10.92.2.1 
+14,15c16,17
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8987sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591987sec mtu 1500 hoplimit 64 pref medium
+server93 주소 불일치
+15a16,17
+> wgdA 10.92.1.1
+> wgdB 10.92.2.1
+  (ssh 재시도 5)
+server93 라우트 불일치
+7a8,9
+> 10.92.1.2 dev wgdA proto kernel scope link src 10.92.1.1 
+> 10.92.2.2 dev wgdB proto kernel scope link src 10.92.2.1 
+14,15c16,17
+< default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8968sec mtu 1500 hoplimit 64 pref medium
+< fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591968sec mtu 1500 hoplimit 64 pref medium
+---
+> default via fe80::1498:77ff:fee4:ec64 dev enp3s0 proto ra metric 100 expires 8983sec mtu 1500 hoplimit 64 pref medium
+> fd4c:17f2:d41f:274a::/64 dev enp3s0 proto ra metric 100 expires 2591983sec mtu 1500 hoplimit 64 pref medium
+server93 주소 불일치
+15a16,17
+> wgdA 10.92.1.1
+> wgdB 10.92.2.1
+  (ssh 재시도 6)
+!! ssh 6회 실패

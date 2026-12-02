@@ -57,7 +57,7 @@
 #include <string>
 #include <vector>
 
-#define WGDUAL_VERSION "0.3.1"
+#define WGDUAL_VERSION "0.3.2"
 #define RTPROT_WGDUAL  244          /* our routes; `ip route show proto 244` */
 #define PROBE_MAGIC    0x57474431u  /* "WGD1" */
 #define PROBE_LEN      40
@@ -944,12 +944,14 @@ static bool refresh_ifindex(Config &c, Path &p, bool dry, uint64_t now)
     return true;
 }
 
-/* rtnetlink route events: a delete of a managed prefix, or someone else writing it, makes us re-check at once. */
+/* rtnetlink route events: a delete of a managed prefix, or someone else writing it, makes us re-check at once.
+   Address events too (0.3.2): a PPPoE line gets its address after the link event and pppd may add no default
+   route, so without them a reconnected line waited for the 30 s re-check. */
 static int open_route_monitor()
 {
     int fd = socket(AF_NETLINK, SOCK_RAW | SOCK_NONBLOCK | SOCK_CLOEXEC, NETLINK_ROUTE);
     if (fd < 0) return -1;
-    struct sockaddr_nl sa{}; sa.nl_family = AF_NETLINK; sa.nl_groups = RTMGRP_IPV4_ROUTE | RTMGRP_LINK;
+    struct sockaddr_nl sa{}; sa.nl_family = AF_NETLINK; sa.nl_groups = RTMGRP_IPV4_ROUTE | RTMGRP_LINK | RTMGRP_IPV4_IFADDR;
     if (bind(fd, (struct sockaddr *)&sa, sizeof sa) != 0) { close(fd); return -1; }
     return fd;
 }
@@ -961,6 +963,7 @@ static void drain_route_monitor(const Config &c, int fd)
         if (n < 0) { if (errno == ENOBUFS) g_pending = true; break; }   /* overflow: we may have missed something */
         for (struct nlmsghdr *h = (struct nlmsghdr *)buf.data(); NLMSG_OK(h, (unsigned)n); h = NLMSG_NEXT(h, n)) {
             if (h->nlmsg_type == RTM_NEWLINK || h->nlmsg_type == RTM_DELLINK) { g_pending = true; continue; }
+            if (h->nlmsg_type == RTM_NEWADDR || h->nlmsg_type == RTM_DELADDR) { g_pending = true; continue; }
             if (h->nlmsg_type != RTM_NEWROUTE && h->nlmsg_type != RTM_DELROUTE) continue;
             struct rtmsg *rt = (struct rtmsg *)NLMSG_DATA(h);
             if (rt->rtm_family != AF_INET) continue;
@@ -1121,7 +1124,14 @@ static int run(Config &c, bool dry)
 
     uint64_t start = now_ms();
     bool lines_ok = reconcile_lines(c, dry);
-    for (Path &p : c.paths) { p.alive = true; p.last_ok = start + 2000; }   /* grace: start with every tunnel in */
+    for (Path &p : c.paths) {
+        /* 0.3.2: a tunnel whose line is down starts dead (it cannot carry anything; it used to sit in the
+           routes for down-ms + 2 s). Everything else starts in, with a 2 s grace. */
+        if (p.line_idx >= 0 && c.lines[p.line_idx].state.compare(0, 5, "down:") == 0) {
+            p.alive = false;
+            LOGW("path %s (%s) starts DOWN — line %s is down", p.name.c_str(), p.dev.c_str(), p.line.c_str());
+        } else { p.alive = true; p.last_ok = start + 2000; }
+    }
     g_pending = !apply_routes(c, dry) || !lines_ok;
 
     uint64_t next_tick = start, next_status = start, next_recheck = start + 30000, next_retry = start;
