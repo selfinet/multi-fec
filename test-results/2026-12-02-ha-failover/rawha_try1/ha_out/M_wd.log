@@ -1,0 +1,36 @@
+[2026-12-02 14:06:31.454][INFO] wgdual 0.3.2 ha-M: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/ha/M/st
+[2026-12-02 14:06:31.455][INFO] line L1 (lineA) up: rule fwmark 81 -> table 101, blackhole, default lineA via 172.31.10.1 src 172.31.10.12
+[2026-12-02 14:06:31.456][INFO] line L2 (lineB) up: rule fwmark 82 -> table 102, blackhole, default lineB via 172.31.20.1 src 172.31.20.12
+[2026-12-02 14:06:31.457][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 14:06:55.855][WARN] line L1 (lineA) down
+[2026-12-02 14:06:56.455][WARN] path A (wgdA) DOWN — no reply for 670 ms
+[2026-12-02 14:06:56.455][WARN] path B (wgdB) DOWN — no reply for 692 ms
+[2026-12-02 14:06:56.455][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:07:01.456][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:07:02.456][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:07:05.857][INFO] line L1 (lineA) up: default lineA via 172.31.10.1 src 172.31.10.12
+[2026-12-02 14:07:05.858][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:07:14.555][INFO] path B (wgdB) UP — replies for 3091 ms, rtt 109.0 ms
+[2026-12-02 14:07:14.555][INFO] route 10.90.0.0/24 -> B
+[2026-12-02 14:08:02.488][INFO] wgdual 0.3.2 ha-M: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/ha/M/st
+[2026-12-02 14:08:02.489][INFO] line L1 (lineA) up: rule fwmark 81 -> table 101, blackhole, default lineA via 172.31.10.1 src 172.31.10.12
+[2026-12-02 14:08:02.490][INFO] line L2 (lineB) up: rule fwmark 82 -> table 102, blackhole, default lineB via 172.31.20.1 src 172.31.20.12
+[2026-12-02 14:08:02.490][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 14:08:23.089][WARN] path A (wgdA) DOWN — no reply for 670 ms
+[2026-12-02 14:08:23.090][INFO] route 10.90.0.0/24 -> B
+[2026-12-02 14:08:23.288][WARN] path B (wgdB) DOWN — no reply for 692 ms
+[2026-12-02 14:08:23.289][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:08:23.289][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 14:08:29.290][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:08:32.490][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:08:40.988][INFO] path A (wgdA) UP — replies for 3069 ms, rtt 31.1 ms
+[2026-12-02 14:08:40.988][INFO] route 10.90.0.0/24 -> A
+[2026-12-02 14:08:41.088][INFO] path B (wgdB) UP — replies for 3091 ms, rtt 108.9 ms
+[2026-12-02 14:08:41.088][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 14:08:53.788][WARN] path A (wgdA) DOWN — no reply for 669 ms
+[2026-12-02 14:08:53.789][INFO] route 10.90.0.0/24 -> B
+[2026-12-02 14:08:54.488][WARN] path B (wgdB) DOWN — no reply for 691 ms
+[2026-12-02 14:08:54.488][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:08:54.488][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 14:08:59.290][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:09:02.490][WARN] all paths look dead — keeping every existing tunnel in the routes

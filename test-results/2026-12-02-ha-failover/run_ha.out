@@ -1,0 +1,28 @@
+== lib.sh a94713a07676  RUN=ha RAW=rawha
+== setup 14:10:05 wgdual 0.3.2 114b035d
+client92 스냅샷 22/18/11 keepalived 0 netns 1
+server93 스냅샷 20/17/11 keepalived 0 netns 1
+client92 psk·probe key 45/45/33
+server93 psk·probe key 45/45/33
+server93 wgdA/B 2 wgdual pid 475419
+== 시간표 시작 14:10:09
+client92 시작
+== 끝 표시: ok 14:12:53
+-- 사건
+14:10:10.620 구성 끝 wgdual 0.3.2 Keepalived v2.2.8
+14:10:10.625 hM keepalived 기동
+14:10:18.637 hB keepalived 기동
+14:10:28.714 T0 ping 시작  M=MASTER/vip1/true,true, B=BACKUP/vip0/
+14:10:38.723 E1 hM 회선 A down
+14:10:48.751 E1 hM 회선 A up
+14:11:03.771 E2 hM 장비 장애(프로세스 kill -9 + 인터페이스 전부 down)
+14:11:23.846 hM 재기동(터널·rule 없는 새 부팅 상태로)
+14:11:39.095 E3 hB 두 회선 모두 down  M=BACKUP/vip0/ B=MASTER/vip1/true,true,
+14:12:04.205 hB 두 회선 up  M=MASTER/vip1/true,true, B=FAULT/vip0/false,false,
+14:12:49.276 끝  M=MASTER/vip1/true,true, B=BACKUP/vip0/false,false,
+-- ping: 1400 packets transmitted, 1300 received, +5 errors, 7.14286% packet loss, time 141153ms
+done 14:12:53
+ns 0 macvlan 0 ka 0
+server93 정리: wgdual 0 wgdA/B 0 10.88.2 0
+client92 라우트·주소·인터페이스 시험 전과 일치
+server93 라우트·주소·인터페이스 시험 전과 일치

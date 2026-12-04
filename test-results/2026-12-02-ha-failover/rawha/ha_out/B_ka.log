@@ -1,0 +1,50 @@
+Wed Dec  2 14:10:18 2026: Starting Keepalived v2.2.8 (04/04,2023), git commit v2.2.7-154-g292b299e+
+Wed Dec  2 14:10:18 2026: Running on Linux 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 (built for Linux 6.8.0)
+Wed Dec  2 14:10:18 2026: Command line: 'keepalived' '-f' '/root/rq/ha/B/keepalived.conf' '-p' '/root/rq/ha/B/ka.pid' '-r'
+Wed Dec  2 14:10:18 2026:               '/root/rq/ha/B/vrrp.pid' '-c' '/root/rq/ha/B/chk.pid' '--vrrp' '--dont-fork'
+Wed Dec  2 14:10:18 2026:               '--log-console' '--log-detail'
+Wed Dec  2 14:10:18 2026: Opening file '/root/rq/ha/B/keepalived.conf'.
+Wed Dec  2 14:10:18 2026: Configuration file /root/rq/ha/B/keepalived.conf
+Wed Dec  2 14:10:18 2026: NOTICE: setting config option max_auto_priority should result in better keepalived performance
+Wed Dec  2 14:10:18 2026: Starting VRRP child process, pid=671911
+Wed Dec  2 14:10:18 2026: Registering Kernel netlink reflector
+Wed Dec  2 14:10:18 2026: Registering Kernel netlink command channel
+Wed Dec  2 14:10:18 2026: Assigned address 10.88.2.3 for interface lan0
+Wed Dec  2 14:10:18 2026: Assigned address fe80::3077:baff:fecf:f86e for interface lan0
+Wed Dec  2 14:10:18 2026: Registering gratuitous ARP shared channel
+Wed Dec  2 14:10:18 2026: Startup complete
+Wed Dec  2 14:10:18 2026: (ha) removing VIPs.
+Wed Dec  2 14:10:18 2026: VRRP sockpool: [ifindex(110), family(IPv4), proto(112), fd(13,14) , unicast, address(10.88.2.3)]
+Wed Dec  2 14:10:18 2026: VRRP_Script(chk_wgdual) succeeded
+Wed Dec  2 14:10:18 2026: (ha) Entering BACKUP STATE
+Wed Dec  2 14:10:18 2026: ha: sending gratuitous ARP for 10.88.2.3
+Wed Dec  2 14:10:18 2026: Sending gratuitous ARP on lan0 for 10.88.2.3
+Wed Dec  2 14:11:06 2026: (ha) Receive advertisement timeout
+Wed Dec  2 14:11:06 2026: (ha) Entering MASTER STATE
+Wed Dec  2 14:11:06 2026: (ha) setting VIPs.
+Wed Dec  2 14:11:06 2026: (ha) Sending/queueing gratuitous ARPs on lan0 for 10.88.2.1
+Wed Dec  2 14:11:06 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:06 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:06 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:06 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:06 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:06 2026: Interface wgdA added
+Wed Dec  2 14:11:06 2026: Interface wgdB added
+Wed Dec  2 14:11:11 2026: (ha) Sending/queueing gratuitous ARPs on lan0 for 10.88.2.1
+Wed Dec  2 14:11:11 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:11 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:11 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:11 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:11 2026: Sending gratuitous ARP on lan0 for 10.88.2.1
+Wed Dec  2 14:11:40 2026: Script `chk_wgdual` now returning 1
+Wed Dec  2 14:11:44 2026: VRRP_Script(chk_wgdual) failed (exited with status 1)
+Wed Dec  2 14:11:44 2026: (ha) Entering FAULT STATE
+Wed Dec  2 14:11:44 2026: (ha) sent 0 priority
+Wed Dec  2 14:11:44 2026: (ha) removing VIPs.
+Wed Dec  2 14:11:44 2026: Interface wgdA deleted
+Wed Dec  2 14:11:44 2026: Interface wgdB deleted
+Wed Dec  2 14:12:14 2026: Script `chk_wgdual` now returning 0
+Wed Dec  2 14:12:16 2026: VRRP_Script(chk_wgdual) succeeded
+Wed Dec  2 14:12:16 2026: (ha) Entering BACKUP STATE
+Wed Dec  2 14:12:16 2026: ha: sending gratuitous ARP for 10.88.2.3
+Wed Dec  2 14:12:16 2026: Sending gratuitous ARP on lan0 for 10.88.2.3

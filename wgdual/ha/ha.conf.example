@@ -1,0 +1,24 @@
+# /etc/keepalived/ha.conf — chk-wgdual.sh · notify-wgdual.sh · pppoe-gate.sh · on-exit.sh 가 읽는다 (장비 M 예)
+# 두 장비가 같은 내용을 쓰되 PPP_MARK_SELF / PPP_MARK_PEER 만 서로 바꾼다. 주소는 예시(192.0.2.0/24 · 10.255.255.0/24)다.
+STATE_FILE=/run/keepalived-wgdual.state
+STATUS_FILE=/run/wgdual/nf01-nfhq/nf01-nfhq.status
+HA_LOG=/var/log/keepalived-wgdual.log
+GRACE=20      # MASTER 가 된 뒤 판정 유예(초) — 터널 UP 대기
+HOLD=60       # FAULT 로 떨어진 뒤 다시 MASTER 후보가 되기까지(초)
+STALE=5       # wgdual 상태 파일이 이만큼 안 바뀌면 멈춘 것으로 본다(초)
+
+# PPPoE 연동(pppoe-gate.sh): 세션이 1개뿐이고 ISP 가 동시 접속 시도를 막는 회선용.
+# 내려가는 장비가 PPPoE 를 정상 종료한 뒤 직결 링크에 표시 주소를 붙이고, MASTER 가 된 장비는 그 표시가 보일 때만 PPPoE 를 건다.
+PPP_MARK_DEV=enp4s0             # 두 장비 직결 링크
+PPP_MARK_SELF=10.255.255.11     # 내 표시 (상대 장비는 .12)
+PPP_MARK_PEER=10.255.255.12     # 상대 표시 (상대 장비는 .11)
+PPP_DELAY=10                    # MASTER 가 된 뒤 PPPoE 를 걸기까지(초)
+PPP_WAIT_TRIES=10               # 표시 확인 횟수(3초 간격). 끝까지 안 보이면 걸지 않는다 → 수동 systemctl start pppoe-isp
+
+# 터널 A·B 와 wgdual 을 먼저 올려 회선 A 로 서비스를 시작하고, PPPoE 는 pppoe-gate 가 나중에 건다(wgdual 이 ppp0 가 생기면 회선 B 를 붙인다).
+SVC_UP='systemctl start wg-quick@NF01-NFHQ-A wg-quick@NF01-NFHQ-B && systemctl start wgdual; systemd-run --quiet /etc/keepalived/pppoe-gate.sh up'
+# 끝의 ip rule/route 정리: wgdual 0.3.2 는 정지 때 회선 규칙·blackhole 을 남기는데, ppp0 의 default 만 사라진 채 다시 뜨면 --check 가 오류로 기동을 거부한다.
+SVC_DOWN='systemctl stop wgdual; systemctl stop wg-quick@NF01-NFHQ-B wg-quick@NF01-NFHQ-A; /etc/keepalived/pppoe-gate.sh down; ip rule del fwmark 0x51 lookup 101 2>/dev/null; ip rule del fwmark 0x52 lookup 102 2>/dev/null; ip route flush table 101 2>/dev/null; ip route flush table 102 2>/dev/null; true'
+
+# keepalived 가 비정상 종료했을 때 on-exit.sh 가 떼어 낼 VIP·경로 (keepalived.conf 의 virtual_ipaddress·virtual_routes 와 같게)
+HA_VIP_CLEAN='ip addr del 192.0.2.251/28 dev enp1s0 2>/dev/null; ip route del default via 192.0.2.254 dev enp1s0 metric 2000 2>/dev/null; true'

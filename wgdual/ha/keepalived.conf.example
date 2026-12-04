@@ -1,0 +1,28 @@
+# /etc/keepalived/keepalived.conf — 장비 M 예. 장비 B 는 priority 100, unicast_src_ip / unicast_peer 를 서로 바꾼다.
+# 두 장비 모두 state BACKUP + nopreempt: 먼저 뜬 쪽이 MASTER, 복귀는 사람이 정한다(상대 keepalived 재시작).
+global_defs {
+    script_user root
+    enable_script_security
+}
+vrrp_script chk_wgdual {
+    script "/etc/keepalived/chk-wgdual.sh"
+    interval 2
+    fall 3
+    rise 2
+}
+vrrp_instance wan {
+    state BACKUP
+    nopreempt
+    interface enp1s0
+    virtual_router_id 100
+    priority 110
+    advert_int 1
+    garp_master_delay 1
+    authentication { auth_type PASS  auth_pass CHANGEME }
+    unicast_src_ip 192.0.2.252
+    unicast_peer { 192.0.2.253 }
+    virtual_ipaddress { 192.0.2.251/28 dev enp1s0 label enp1s0:vip }
+    virtual_routes { 0.0.0.0/0 via 192.0.2.254 dev enp1s0 metric 2000 }
+    track_script { chk_wgdual }
+    notify /etc/keepalived/notify-wgdual.sh
+}

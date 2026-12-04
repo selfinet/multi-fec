@@ -1,0 +1,12 @@
+[2026-12-02 14:11:06.988][INFO] wgdual 0.3.2 ha-B: 2 paths, 1 routes, table 254, interval 100 ms, down 600 ms, up 3000 ms, loss off, status /root/rq/ha/B/st
+[2026-12-02 14:11:06.989][INFO] line L1 (lineA) up: rule fwmark 81 -> table 101, blackhole, default lineA via 172.31.10.1 src 172.31.10.13
+[2026-12-02 14:11:06.990][INFO] line L2 (lineB) up: rule fwmark 82 -> table 102, blackhole, default lineB via 172.31.20.1 src 172.31.20.13
+[2026-12-02 14:11:06.991][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 14:11:39.189][WARN] line L1 (lineA) down
+[2026-12-02 14:11:39.190][WARN] line L2 (lineB) down
+[2026-12-02 14:11:39.689][WARN] path A (wgdA) DOWN — no reply for 669 ms
+[2026-12-02 14:11:39.690][INFO] route 10.90.0.0/24 -> B
+[2026-12-02 14:11:39.789][WARN] path B (wgdB) DOWN — no reply for 689 ms
+[2026-12-02 14:11:39.789][WARN] all paths look dead — keeping every existing tunnel in the routes
+[2026-12-02 14:11:39.790][INFO] route 10.90.0.0/24 -> A,B
+[2026-12-02 14:11:44.739][INFO] stopping — routes left as they are (2 tunnel(s))
