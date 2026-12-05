@@ -1,0 +1,13 @@
+# /etc/wgdual/nfhq-nf01.conf (chmod 600) — 본사 쪽. 지사 NF01M·NF01B 의 nf01-nfhq.conf 와 짝.
+# probe.key 는 지사의 /etc/wgdual/probe.key 와 같은 파일이어야 한다.
+key-file    = /etc/wgdual/probe.key
+# 지사 쪽 대역(터널로 보낼 목적지). 줄을 여러 번 쓸 수 있다. 0.0.0.0/0 과 지사 공인 주소는 넣지 않는다.
+@ROUTES@
+path = A    dev NFHQ-NF01-A local 10.7.1.1 peer 10.7.1.2 weight 2
+path = B    dev NFHQ-NF01-B local 10.7.2.1 peer 10.7.2.2
+# wgdual 이 건드리면 안 되는 다른 WireGuard 인터페이스(관리 터널 등)
+@EXCLUDES@
+loss-down-pct = 0
+down-ms = 600
+interval-ms = 100
+up-ms = 3000

@@ -1,0 +1,12 @@
+[Unit]
+Description=wgdual 0.3.2 — NFHQ-NF01 A/B ECMP
+After=network-online.target wg-quick@NFHQ-NF01-A.service wg-quick@NFHQ-NF01-B.service
+Wants=network-online.target wg-quick@NFHQ-NF01-A.service wg-quick@NFHQ-NF01-B.service
+[Service]
+Type=simple
+ExecStartPre=/usr/sbin/wgdual --config /etc/wgdual/nfhq-nf01.conf --check
+ExecStart=/usr/sbin/wgdual --config /etc/wgdual/nfhq-nf01.conf
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

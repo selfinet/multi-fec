@@ -1,0 +1,11 @@
+# /etc/wireguard/NFHQ-NF01-B.conf (chmod 600) — 본사 쪽 터널 B. 지사의 NF01-NFHQ-B.conf 와 짝.
+# 지사 두 장비(NF01M·NF01B)가 같은 키를 쓰므로 피어는 하나다. Endpoint 는 적지 않는다(지사가 먼저 붙고, 절체하면 주소가 따라온다).
+[Interface]
+ListenPort = 51922
+MTU = 1300
+Table = off
+PostUp = wg set %i private-key /etc/wgdual/b.key peer @BRANCH_PUB_B@ preshared-key /etc/wgdual/b.psk
+PostUp = ip addr add 10.7.2.1 peer 10.7.2.2/32 dev %i
+[Peer]
+PublicKey = @BRANCH_PUB_B@
+AllowedIPs = 10.7.2.2/32@ALLOWED@

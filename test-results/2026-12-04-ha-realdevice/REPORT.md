@@ -35,3 +35,12 @@ keepalived 2.2.4 + wgdual 0.3.2. 두 장비 `state BACKUP` · `nopreempt` · `ad
 - 내려간 장비의 `pppoe-isp` 유닛이 failed 로 보인다(pppd 가 SIGTERM 에 종료 코드 5). 기능 영향 없음, `SuccessExitStatus=5` 로 정리 가능.
 - 수동 복귀 전에 받을 장비가 BACKUP 인지 확인할 것 — FAULT(HOLD) 중에 넘기면 MASTER 공백이 생긴다(2-4 복구에서 4.6초).
 - 두 장비가 같은 회선(같은 방화벽·같은 모뎀·같은 본사)을 쓰므로 상류 장애는 절체로 살아나지 않고, 두 장비가 약 80초마다 MASTER 를 주고받는다.
+
+## 후속 (2026-12-04 오후 ~ 12-05)
+
+- NF01M 보안 패치·재부팅(커널 5.15.0-204): NF01B 로 넘김 → 업그레이드 → 재부팅(관리 접속 35초 뒤 복귀, BACKUP 으로 뜸) → 되돌림. 넘길 때마다 끊김 0.8초.
+- 재부팅에서 본 것: MASTER 일 때만 생기는 enp1s0 default 에 기대던 유닛은 BACKUP 에서 기동하지 못한다. 관리 회선이 DHCP 주소를 받기 전에 뜨는 oneshot 유닛은 실패한다(재시도 설정으로 해결).
+- `pppoe-isp` failed 표시는 `SuccessExitStatus=5` 드롭인으로 정리(`ha/pppoe-isp-exit5.conf`).
+- 시험 주소용 dummy 인터페이스 이름을 `wgdtest` → `wgdual` 로 바꿨다(위 본문의 표기는 시험 당시 이름).
+- 12-04 15:00 부터 20시간: 절체 0회, 본사 → 지사 ping(1초) 손실 — ECMP 0.075 %, 터널 A 단독 0.57 %, 터널 B 단독 0.09 %. 회선 A 가 분당 26~39개씩 빠진 구간에도 ECMP 는 분당 5개 이하.
+- 본사 쪽 설치 스크립트 `wgdual/server/` 추가(실서버 적용 전, 임시 폴더 설치로만 확인).
